@@ -1,0 +1,13 @@
+{
+  "source": "synthetic_contract_example_not_google_capture",
+  "width": 4,
+  "height": 4,
+  "initial_body": [[0, 2], [0, 1], [0, 0]],
+  "initial_idle_steps": 0,
+  "frames": [
+    {"timestamp": 0.0, "head": [0, 2], "occupied": [[0, 2], [0, 1], [0, 0]], "food": [0, 3], "score": 0},
+    {"timestamp": 0.1, "head": [0, 3], "occupied": [[0, 3], [0, 2], [0, 1], [0, 0]], "food": [3, 3], "score": 1},
+    {"timestamp": 0.15, "head": [0, 3], "occupied": [[0, 3], [0, 2], [0, 1], [0, 0]], "food": [3, 3], "score": 1},
+    {"timestamp": 0.2, "head": [1, 3], "occupied": [[1, 3], [0, 3], [0, 2], [0, 1]], "food": [3, 3], "score": 1}
+  ]
+}
