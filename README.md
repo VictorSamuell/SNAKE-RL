@@ -2,6 +2,8 @@
 
 Um laboratório de aprendizado por reforço: construir um Snake confiável, treinar uma rede neural e medir o que ela realmente aprendeu.
 
+Para estudar a implementação, siga o [guia de leitura do código](docs/COMO-FUNCIONA.md). Funções, classes, testes e configurações possuem comentários explicativos em português.
+
 **Estado do projeto:** primeira versão funcional. O agente de ciclo é uma estratégia programada que preenche o tabuleiro nas regras atuais. O DQN é um experimento de aprendizado; a existência de um modelo salvo não significa que ele aprendeu a vencer.
 
 ## Comece aqui
@@ -106,6 +108,10 @@ A meta de engenharia desta etapa é ter uma experiência reproduzível de ponta 
 
 ## GitHub
 
-Esta pasta contém um projeto independente e pode ser movida inteira para um repositório próprio. Enquanto estiver dentro do bot de Telegram, o workflow interno não é executado como workflow daquele repositório. Na raiz de um repositório próprio ele passa a funcionar. `.venv/` e `runs/` ficam fora do controle de versão. Escolha a licença antes da publicação.
+Esta pasta tem seu próprio repositório Git local e histórico de commits, separado do histórico do bot de Telegram. Ela ainda está fisicamente dentro da pasta do bot. Execute os comandos Git a partir de `snake-rl/` para operar no projeto correto. Nenhum remoto do Snake foi configurado e os commits ainda não foram enviados ao GitHub.
+
+Nesta instalação, o Git do bot ignora `/snake-rl/` por meio de sua configuração local `.git/info/exclude`. Essa exclusão não altera os arquivos versionados do bot nem o controle de versão interno do Snake.
+
+O workflow interno será executado quando este repositório for publicado no GitHub; ele não é um workflow do bot. `.venv/` e `runs/` ficam fora do controle de versão. Se mover o projeto, recrie o ambiente virtual no novo caminho, pois a instalação editável e os executáveis podem guardar caminhos absolutos. Escolha a licença antes da publicação.
 
 Referências: [Gymnasium: ambientes próprios](https://gymnasium.farama.org/introduction/create_custom_env/) · [Stable-Baselines3: DQN](https://stable-baselines3.readthedocs.io/en/master/modules/dqn.html).

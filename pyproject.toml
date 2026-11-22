@@ -1,4 +1,5 @@
 [build-system]
+# Ferramenta que instala o pacote, inclusive no modo editável usado no desenvolvimento.
 requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
@@ -7,10 +8,14 @@ name = "snake-rl-lab"
 version = "0.1.0"
 description = "A reproducible Snake reinforcement learning laboratory"
 requires-python = ">=3.11"
+# NumPy representa observações; Gymnasium padroniza o ambiente; SB3 fornece DQN
+# e instala PyTorch como dependência. Não é necessário instalar uma GPU.
 dependencies = ["numpy>=1.26,<3", "gymnasium>=1.0,<2", "stable-baselines3>=2.4,<3"]
 
 [project.scripts]
+# Cria o executável snake-rl, que encaminha as opções para a função main.
 snake-rl = "snake_rl.cli:main"
 
 [tool.setuptools.packages.find]
+# O layout src/ evita confundir arquivos de trabalho com módulos instaláveis.
 where = ["src"]

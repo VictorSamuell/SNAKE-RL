@@ -1,9 +1,11 @@
 name: Tests
+# Executa quando o código deste repositório é enviado ou proposto em um PR.
 on: [push, pull_request]
 jobs:
   test:
     strategy:
       matrix:
+        # Verifica dois sistemas e duas versões do Python; não abre a janela Tk.
         include:
           - os: ubuntu-latest
             python: '3.11'
@@ -16,8 +18,11 @@ jobs:
         with:
           python-version: ${{ matrix.python }}
           cache: pip
+          # Mudanças nas dependências invalidam a chave do cache de downloads.
           cache-dependency-path: pyproject.toml
       - run: python -m pip install -e .
       - run: python -m unittest discover -s tests -v
+      # Teste de integração: aprender por poucos passos, salvar e carregar a rede.
+      # Zero vitórias neste treino curto não é uma falha do pipeline.
       - run: snake-rl train --size 4 --steps 1200 --learning-starts 256 --out runs/ci-smoke
       - run: snake-rl evaluate --agent dqn --size 4 --model runs/ci-smoke/model.zip --episodes 3

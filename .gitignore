@@ -1,8 +1,11 @@
+# Ambiente instalado e caches locais não fazem parte do código do projeto.
 .venv/
 __pycache__/
 *.py[cod]
 *.egg-info/
 build/
 dist/
+# Modelos e logs de treino podem ser grandes; só resultados selecionados entram
+# em benchmarks/, acompanhados de configuração e interpretação no README.
 runs/
 .pytest_cache/

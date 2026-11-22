@@ -1,4 +1,8 @@
-"""Command line entry points. Run `snake-rl --help`."""
+"""Comandos do laboratório: treino, avaliação e visualização.
+
+Execute ``snake-rl --help`` para consultar as opções. O arquivo coordena as
+bibliotecas; as regras do jogo permanecem em core.py e a observação em env.py.
+"""
 
 import argparse
 from datetime import datetime, timezone
@@ -14,6 +18,7 @@ from snake_rl.env import SnakeEnv
 
 
 def positive(value):
+    """Valida opções numéricas do terminal antes de iniciar uma execução."""
     number = int(value)
     if number < 1:
         raise argparse.ArgumentTypeError("Use um inteiro positivo.")
@@ -21,7 +26,13 @@ def positive(value):
 
 
 def make_policy(agent, env, seed, model_path=None):
+    """Retorna uma função que recebe observação e escolhe uma ação.
+
+    Cada jogador usa a mesma interface: o aleatório sorteia, o ciclo consulta
+    o estado do jogo e o DQN usa o vetor de observação como entrada da rede.
+    """
     if agent == "random":
+        # RNG separado: sortear ações não interfere no sorteio das frutas.
         rng = random.Random(seed)
         return lambda obs: rng.randrange(3)
     if agent == "cycle":
@@ -29,19 +40,29 @@ def make_policy(agent, env, seed, model_path=None):
         return lambda obs: cycle.act(env.game)
     if model_path is None:
         raise ValueError("Informe --model com o caminho do modelo DQN.")
+    # Importação adiada: jogadores sem rede não precisam carregar o PyTorch.
     from stable_baselines3 import DQN
+    # Passar env ao load também verifica compatibilidade, incluindo o tamanho.
     model = DQN.load(model_path, env=env, device="cpu")
+    # Na avaliação, escolhemos a maior estimativa Q sem exploração aleatória.
     return lambda obs: int(model.predict(obs, deterministic=True)[0])
 
 
 def evaluate(agent, size, episodes, seed, model_path=None):
+    """Executa partidas sem treino e devolve um relatório agregado e por seed.
+
+    Comparações devem usar as mesmas regras e tamanho. Uma seed define o fluxo
+    aleatório, mas trajetórias diferentes podem gerar posições de fruta
+    diferentes, pois as casas livres também mudam com as decisões do agente.
+    """
     env = SnakeEnv(size)
     policy = make_policy(agent, env, seed, model_path)
     rows = []
     try:
         for episode in range(episodes):
             episode_seed = seed + episode
-            # Re-seed random actions too, so each episode is independently replayable.
+            # Reiniciar também o RNG das ações permite reproduzir uma partida
+            # aleatória isolada sem executar as partidas anteriores do relatório.
             if agent == "random":
                 policy = make_policy(agent, env, episode_seed)
             obs, info = env.reset(seed=episode_seed)
@@ -51,10 +72,13 @@ def evaluate(agent, size, episodes, seed, model_path=None):
                 episode_return += reward
                 if terminated or truncated:
                     break
+            # Guardar cada partida ajuda a investigar falhas escondidas na média.
             rows.append({"seed": episode_seed, **info, "return": episode_return})
     finally:
         env.close()
     wins = sum(row["is_success"] for row in rows)
+    # mean_steps considera todas as partidas: morrer cedo também reduz a média.
+    # Portanto, sempre examine essa métrica junto com vitórias e ocupação.
     return {
         "agent": agent, "size": size, "episodes": episodes,
         "first_seed": seed, "model": str(model_path) if model_path else None,
@@ -67,6 +91,11 @@ def evaluate(agent, size, episodes, seed, model_path=None):
 
 
 def train(args):
+    """Treina DQN em CPU, registra os episódios e salva configuração e modelo.
+
+    Checkpoints preservam pesos e parâmetros do modelo, não o replay buffer.
+    Interromper com Ctrl+C salva a rede atual, mas não oferece retomada exata.
+    """
     import torch
     from stable_baselines3 import DQN
     from stable_baselines3.common.callbacks import CheckpointCallback
@@ -75,9 +104,11 @@ def train(args):
 
     torch.set_num_threads(args.threads)
     output = args.out or Path("runs") / datetime.now().strftime("dqn-%Y%m%d-%H%M%S")
-    output.mkdir(parents=True, exist_ok=False)
+    output.mkdir(parents=True, exist_ok=False)  # Protege treinos anteriores.
     env = SnakeEnv(args.size)
+    # Descobre incompatibilidades com a biblioteca antes de gastar tempo treinando.
     check_env(env)
+    # Monitor gera uma linha por episódio, incluindo resultado e recompensa.
     env = Monitor(env, str(output / "train.monitor.csv"),
                   info_keywords=("score", "is_success", "reason"))
     config = {
@@ -92,6 +123,15 @@ def train(args):
     }
     config_path = output / "config.json"
     config_path.write_text(json.dumps(config, indent=2), encoding="utf-8")
+    # A MLP estima um valor Q para cada ação: retorno futuro descontado, não
+    # probabilidade de vitória. Não recebe demonstrações do agente de ciclo.
+    # buffer_size limita experiências armazenadas; batch_size define quantas
+    # transições sorteamos por atualização. learning_starts adia os ajustes até
+    # termos experiências suficientes. A cada 4 passos, fazemos uma atualização.
+    # gamma desconta recompensas distantes. A rede-alvo é sincronizada a cada
+    # 1000 passos para estabilizar os alvos usados no aprendizado.
+    # A exploração cai de 1 (padrão da biblioteca) para 0,05 nos primeiros 40%
+    # do orçamento de treino. A avaliação posterior não usa essa exploração.
     model = DQN(
         "MlpPolicy", env, learning_rate=1e-4, buffer_size=50_000,
         learning_starts=args.learning_starts, batch_size=64, gamma=0.99,
@@ -101,6 +141,8 @@ def train(args):
         device="cpu", verbose=1,
     )
     try:
+        # log_interval conta episódios; save_freq conta chamadas de step neste
+        # treino com um único ambiente. Os checkpoints permitem comparar fases.
         model.learn(total_timesteps=args.steps, log_interval=100,
                     callback=CheckpointCallback(save_freq=10_000,
                                                 save_path=str(output / "checkpoints")))
@@ -112,6 +154,7 @@ def train(args):
         config["status"] = "failed"
         raise
     finally:
+        # Mesmo após interrupção, deixamos registrado quanto foi executado.
         config["actual_steps"] = model.num_timesteps
         model.save(output / "model")
         config_path.write_text(json.dumps(config, indent=2), encoding="utf-8")
@@ -120,6 +163,7 @@ def train(args):
 
 
 def main():
+    """Interpreta o terminal, valida as opções e encaminha ao comando escolhido."""
     parser = argparse.ArgumentParser(description="Snake RL Lab: jogar, treinar e medir.")
     commands = parser.add_subparsers(dest="command", required=True)
     training = commands.add_parser("train", help="Treinar DQN sem janela")
@@ -130,6 +174,7 @@ def main():
     training.add_argument("--threads", type=positive, default=1)
     training.add_argument("--out", type=Path)
     for name in ("evaluate", "watch"):
+        # Os dois comandos usam os mesmos agentes, seeds e arquivos de modelo.
         command = commands.add_parser(name, help="Avaliar agentes" if name == "evaluate"
                                       else "Assistir ao agente em uma janela")
         command.add_argument("--agent", choices=("random", "cycle", "dqn"),
@@ -156,9 +201,11 @@ def main():
             args.out.parent.mkdir(parents=True, exist_ok=True)
             args.out.write_text(json.dumps(report, indent=2), encoding="utf-8")
     else:
+        # Treinos e avaliações não precisam de Tkinter nem de uma tela disponível.
         from snake_rl.viewer import watch
         watch(args)
 
 
 if __name__ == "__main__":
+    # Também permite executar: python -m snake_rl.cli ...
     main()
