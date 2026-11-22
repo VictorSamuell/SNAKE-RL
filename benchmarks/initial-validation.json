@@ -1,0 +1,2266 @@
+{
+  "purpose": "Initial engineering validation; not a trained-agent performance claim.",
+  "tests_passed": 14,
+  "random_8x8": {
+    "agent": "random",
+    "size": 8,
+    "episodes": 100,
+    "first_seed": 10000,
+    "model": null,
+    "wins": 0,
+    "win_rate": 0.0,
+    "mean_score": 0.07,
+    "mean_occupancy": 0.04796875,
+    "mean_steps": 7.14,
+    "results": [
+      {
+        "seed": 10000,
+        "score": 0,
+        "length": 3,
+        "steps": 1,
+        "is_success": false,
+        "reason": "wall",
+        "occupancy": 0.046875,
+        "return": -1.0
+      },
+      {
+        "seed": 10001,
+        "score": 0,
+        "length": 3,
+        "steps": 11,
+        "is_success": false,
+        "reason": "wall",
+        "occupancy": 0.046875,
+        "return": -1.0
+      },
+      {
+        "seed": 10002,
+        "score": 0,
+        "length": 3,
+        "steps": 20,
+        "is_success": false,
+        "reason": "wall",
+        "occupancy": 0.046875,
+        "return": -1.0
+      },
+      {
+        "seed": 10003,
+        "score": 0,
+        "length": 3,
+        "steps": 13,
+        "is_success": false,
+        "reason": "wall",
+        "occupancy": 0.046875,
+        "return": -1.0
+      },
+      {
+        "seed": 10004,
+        "score": 0,
+        "length": 3,
+        "steps": 1,
+        "is_success": false,
+        "reason": "wall",
+        "occupancy": 0.046875,
+        "return": -1.0
+      },
+      {
+        "seed": 10005,
+        "score": 0,
+        "length": 3,
+        "steps": 1,
+        "is_success": false,
+        "reason": "wall",
+        "occupancy": 0.046875,
+        "return": -1.0
+      },
+      {
+        "seed": 10006,
+        "score": 0,
+        "length": 3,
+        "steps": 4,
+        "is_success": false,
+        "reason": "wall",
+        "occupancy": 0.046875,
+        "return": -1.0
+      },
+      {
+        "seed": 10007,
+        "score": 0,
+        "length": 3,
+        "steps": 6,
+        "is_success": false,
+        "reason": "wall",
+        "occupancy": 0.046875,
+        "return": -1.0
+      },
+      {
+        "seed": 10008,
+        "score": 0,
+        "length": 3,
+        "steps": 30,
+        "is_success": false,
+        "reason": "wall",
+        "occupancy": 0.046875,
+        "return": -1.0
+      },
+      {
+        "seed": 10009,
+        "score": 0,
+        "length": 3,
+        "steps": 5,
+        "is_success": false,
+        "reason": "wall",
+        "occupancy": 0.046875,
+        "return": -1.0
+      },
+      {
+        "seed": 10010,
+        "score": 0,
+        "length": 3,
+        "steps": 1,
+        "is_success": false,
+        "reason": "wall",
+        "occupancy": 0.046875,
+        "return": -1.0
+      },
+      {
+        "seed": 10011,
+        "score": 0,
+        "length": 3,
+        "steps": 2,
+        "is_success": false,
+        "reason": "wall",
+        "occupancy": 0.046875,
+        "return": -1.0
+      },
+      {
+        "seed": 10012,
+        "score": 0,
+        "length": 3,
+        "steps": 4,
+        "is_success": false,
+        "reason": "wall",
+        "occupancy": 0.046875,
+        "return": -1.0
+      },
+      {
+        "seed": 10013,
+        "score": 0,
+        "length": 3,
+        "steps": 5,
+        "is_success": false,
+        "reason": "wall",
+        "occupancy": 0.046875,
+        "return": -1.0
+      },
+      {
+        "seed": 10014,
+        "score": 0,
+        "length": 3,
+        "steps": 11,
+        "is_success": false,
+        "reason": "wall",
+        "occupancy": 0.046875,
+        "return": -1.0
+      },
+      {
+        "seed": 10015,
+        "score": 0,
+        "length": 3,
+        "steps": 3,
+        "is_success": false,
+        "reason": "wall",
+        "occupancy": 0.046875,
+        "return": -1.0
+      },
+      {
+        "seed": 10016,
+        "score": 0,
+        "length": 3,
+        "steps": 15,
+        "is_success": false,
+        "reason": "wall",
+        "occupancy": 0.046875,
+        "return": -1.0
+      },
+      {
+        "seed": 10017,
+        "score": 0,
+        "length": 3,
+        "steps": 1,
+        "is_success": false,
+        "reason": "wall",
+        "occupancy": 0.046875,
+        "return": -1.0
+      },
+      {
+        "seed": 10018,
+        "score": 0,
+        "length": 3,
+        "steps": 1,
+        "is_success": false,
+        "reason": "wall",
+        "occupancy": 0.046875,
+        "return": -1.0
+      },
+      {
+        "seed": 10019,
+        "score": 1,
+        "length": 4,
+        "steps": 56,
+        "is_success": false,
+        "reason": "wall",
+        "occupancy": 0.0625,
+        "return": 0.0
+      },
+      {
+        "seed": 10020,
+        "score": 0,
+        "length": 3,
+        "steps": 1,
+        "is_success": false,
+        "reason": "wall",
+        "occupancy": 0.046875,
+        "return": -1.0
+      },
+      {
+        "seed": 10021,
+        "score": 0,
+        "length": 3,
+        "steps": 1,
+        "is_success": false,
+        "reason": "wall",
+        "occupancy": 0.046875,
+        "return": -1.0
+      },
+      {
+        "seed": 10022,
+        "score": 0,
+        "length": 3,
+        "steps": 1,
+        "is_success": false,
+        "reason": "wall",
+        "occupancy": 0.046875,
+        "return": -1.0
+      },
+      {
+        "seed": 10023,
+        "score": 0,
+        "length": 3,
+        "steps": 1,
+        "is_success": false,
+        "reason": "wall",
+        "occupancy": 0.046875,
+        "return": -1.0
+      },
+      {
+        "seed": 10024,
+        "score": 0,
+        "length": 3,
+        "steps": 2,
+        "is_success": false,
+        "reason": "wall",
+        "occupancy": 0.046875,
+        "return": -1.0
+      },
+      {
+        "seed": 10025,
+        "score": 0,
+        "length": 3,
+        "steps": 11,
+        "is_success": false,
+        "reason": "wall",
+        "occupancy": 0.046875,
+        "return": -1.0
+      },
+      {
+        "seed": 10026,
+        "score": 0,
+        "length": 3,
+        "steps": 1,
+        "is_success": false,
+        "reason": "wall",
+        "occupancy": 0.046875,
+        "return": -1.0
+      },
+      {
+        "seed": 10027,
+        "score": 0,
+        "length": 3,
+        "steps": 2,
+        "is_success": false,
+        "reason": "wall",
+        "occupancy": 0.046875,
+        "return": -1.0
+      },
+      {
+        "seed": 10028,
+        "score": 1,
+        "length": 4,
+        "steps": 22,
+        "is_success": false,
+        "reason": "wall",
+        "occupancy": 0.0625,
+        "return": 0.0
+      },
+      {
+        "seed": 10029,
+        "score": 0,
+        "length": 3,
+        "steps": 10,
+        "is_success": false,
+        "reason": "wall",
+        "occupancy": 0.046875,
+        "return": -1.0
+      },
+      {
+        "seed": 10030,
+        "score": 0,
+        "length": 3,
+        "steps": 1,
+        "is_success": false,
+        "reason": "wall",
+        "occupancy": 0.046875,
+        "return": -1.0
+      },
+      {
+        "seed": 10031,
+        "score": 1,
+        "length": 4,
+        "steps": 6,
+        "is_success": false,
+        "reason": "wall",
+        "occupancy": 0.0625,
+        "return": 0.0
+      },
+      {
+        "seed": 10032,
+        "score": 0,
+        "length": 3,
+        "steps": 2,
+        "is_success": false,
+        "reason": "wall",
+        "occupancy": 0.046875,
+        "return": -1.0
+      },
+      {
+        "seed": 10033,
+        "score": 0,
+        "length": 3,
+        "steps": 1,
+        "is_success": false,
+        "reason": "wall",
+        "occupancy": 0.046875,
+        "return": -1.0
+      },
+      {
+        "seed": 10034,
+        "score": 0,
+        "length": 3,
+        "steps": 1,
+        "is_success": false,
+        "reason": "wall",
+        "occupancy": 0.046875,
+        "return": -1.0
+      },
+      {
+        "seed": 10035,
+        "score": 0,
+        "length": 3,
+        "steps": 1,
+        "is_success": false,
+        "reason": "wall",
+        "occupancy": 0.046875,
+        "return": -1.0
+      },
+      {
+        "seed": 10036,
+        "score": 0,
+        "length": 3,
+        "steps": 11,
+        "is_success": false,
+        "reason": "wall",
+        "occupancy": 0.046875,
+        "return": -1.0
+      },
+      {
+        "seed": 10037,
+        "score": 0,
+        "length": 3,
+        "steps": 11,
+        "is_success": false,
+        "reason": "wall",
+        "occupancy": 0.046875,
+        "return": -1.0
+      },
+      {
+        "seed": 10038,
+        "score": 0,
+        "length": 3,
+        "steps": 13,
+        "is_success": false,
+        "reason": "wall",
+        "occupancy": 0.046875,
+        "return": -1.0
+      },
+      {
+        "seed": 10039,
+        "score": 0,
+        "length": 3,
+        "steps": 9,
+        "is_success": false,
+        "reason": "wall",
+        "occupancy": 0.046875,
+        "return": -1.0
+      },
+      {
+        "seed": 10040,
+        "score": 0,
+        "length": 3,
+        "steps": 1,
+        "is_success": false,
+        "reason": "wall",
+        "occupancy": 0.046875,
+        "return": -1.0
+      },
+      {
+        "seed": 10041,
+        "score": 0,
+        "length": 3,
+        "steps": 8,
+        "is_success": false,
+        "reason": "wall",
+        "occupancy": 0.046875,
+        "return": -1.0
+      },
+      {
+        "seed": 10042,
+        "score": 0,
+        "length": 3,
+        "steps": 19,
+        "is_success": false,
+        "reason": "wall",
+        "occupancy": 0.046875,
+        "return": -1.0
+      },
+      {
+        "seed": 10043,
+        "score": 0,
+        "length": 3,
+        "steps": 9,
+        "is_success": false,
+        "reason": "wall",
+        "occupancy": 0.046875,
+        "return": -1.0
+      },
+      {
+        "seed": 10044,
+        "score": 0,
+        "length": 3,
+        "steps": 7,
+        "is_success": false,
+        "reason": "wall",
+        "occupancy": 0.046875,
+        "return": -1.0
+      },
+      {
+        "seed": 10045,
+        "score": 0,
+        "length": 3,
+        "steps": 4,
+        "is_success": false,
+        "reason": "wall",
+        "occupancy": 0.046875,
+        "return": -1.0
+      },
+      {
+        "seed": 10046,
+        "score": 1,
+        "length": 4,
+        "steps": 5,
+        "is_success": false,
+        "reason": "wall",
+        "occupancy": 0.0625,
+        "return": 0.0
+      },
+      {
+        "seed": 10047,
+        "score": 2,
+        "length": 5,
+        "steps": 21,
+        "is_success": false,
+        "reason": "body",
+        "occupancy": 0.078125,
+        "return": 1.0
+      },
+      {
+        "seed": 10048,
+        "score": 0,
+        "length": 3,
+        "steps": 1,
+        "is_success": false,
+        "reason": "wall",
+        "occupancy": 0.046875,
+        "return": -1.0
+      },
+      {
+        "seed": 10049,
+        "score": 0,
+        "length": 3,
+        "steps": 17,
+        "is_success": false,
+        "reason": "wall",
+        "occupancy": 0.046875,
+        "return": -1.0
+      },
+      {
+        "seed": 10050,
+        "score": 0,
+        "length": 3,
+        "steps": 14,
+        "is_success": false,
+        "reason": "wall",
+        "occupancy": 0.046875,
+        "return": -1.0
+      },
+      {
+        "seed": 10051,
+        "score": 1,
+        "length": 4,
+        "steps": 5,
+        "is_success": false,
+        "reason": "wall",
+        "occupancy": 0.0625,
+        "return": 0.0
+      },
+      {
+        "seed": 10052,
+        "score": 0,
+        "length": 3,
+        "steps": 11,
+        "is_success": false,
+        "reason": "wall",
+        "occupancy": 0.046875,
+        "return": -1.0
+      },
+      {
+        "seed": 10053,
+        "score": 0,
+        "length": 3,
+        "steps": 9,
+        "is_success": false,
+        "reason": "wall",
+        "occupancy": 0.046875,
+        "return": -1.0
+      },
+      {
+        "seed": 10054,
+        "score": 0,
+        "length": 3,
+        "steps": 1,
+        "is_success": false,
+        "reason": "wall",
+        "occupancy": 0.046875,
+        "return": -1.0
+      },
+      {
+        "seed": 10055,
+        "score": 0,
+        "length": 3,
+        "steps": 1,
+        "is_success": false,
+        "reason": "wall",
+        "occupancy": 0.046875,
+        "return": -1.0
+      },
+      {
+        "seed": 10056,
+        "score": 0,
+        "length": 3,
+        "steps": 2,
+        "is_success": false,
+        "reason": "wall",
+        "occupancy": 0.046875,
+        "return": -1.0
+      },
+      {
+        "seed": 10057,
+        "score": 0,
+        "length": 3,
+        "steps": 2,
+        "is_success": false,
+        "reason": "wall",
+        "occupancy": 0.046875,
+        "return": -1.0
+      },
+      {
+        "seed": 10058,
+        "score": 0,
+        "length": 3,
+        "steps": 39,
+        "is_success": false,
+        "reason": "wall",
+        "occupancy": 0.046875,
+        "return": -1.0
+      },
+      {
+        "seed": 10059,
+        "score": 0,
+        "length": 3,
+        "steps": 5,
+        "is_success": false,
+        "reason": "wall",
+        "occupancy": 0.046875,
+        "return": -1.0
+      },
+      {
+        "seed": 10060,
+        "score": 0,
+        "length": 3,
+        "steps": 15,
+        "is_success": false,
+        "reason": "wall",
+        "occupancy": 0.046875,
+        "return": -1.0
+      },
+      {
+        "seed": 10061,
+        "score": 0,
+        "length": 3,
+        "steps": 1,
+        "is_success": false,
+        "reason": "wall",
+        "occupancy": 0.046875,
+        "return": -1.0
+      },
+      {
+        "seed": 10062,
+        "score": 0,
+        "length": 3,
+        "steps": 19,
+        "is_success": false,
+        "reason": "wall",
+        "occupancy": 0.046875,
+        "return": -1.0
+      },
+      {
+        "seed": 10063,
+        "score": 0,
+        "length": 3,
+        "steps": 12,
+        "is_success": false,
+        "reason": "wall",
+        "occupancy": 0.046875,
+        "return": -1.0
+      },
+      {
+        "seed": 10064,
+        "score": 0,
+        "length": 3,
+        "steps": 1,
+        "is_success": false,
+        "reason": "wall",
+        "occupancy": 0.046875,
+        "return": -1.0
+      },
+      {
+        "seed": 10065,
+        "score": 0,
+        "length": 3,
+        "steps": 1,
+        "is_success": false,
+        "reason": "wall",
+        "occupancy": 0.046875,
+        "return": -1.0
+      },
+      {
+        "seed": 10066,
+        "score": 0,
+        "length": 3,
+        "steps": 4,
+        "is_success": false,
+        "reason": "wall",
+        "occupancy": 0.046875,
+        "return": -1.0
+      },
+      {
+        "seed": 10067,
+        "score": 0,
+        "length": 3,
+        "steps": 9,
+        "is_success": false,
+        "reason": "wall",
+        "occupancy": 0.046875,
+        "return": -1.0
+      },
+      {
+        "seed": 10068,
+        "score": 0,
+        "length": 3,
+        "steps": 9,
+        "is_success": false,
+        "reason": "wall",
+        "occupancy": 0.046875,
+        "return": -1.0
+      },
+      {
+        "seed": 10069,
+        "score": 0,
+        "length": 3,
+        "steps": 10,
+        "is_success": false,
+        "reason": "wall",
+        "occupancy": 0.046875,
+        "return": -1.0
+      },
+      {
+        "seed": 10070,
+        "score": 0,
+        "length": 3,
+        "steps": 10,
+        "is_success": false,
+        "reason": "wall",
+        "occupancy": 0.046875,
+        "return": -1.0
+      },
+      {
+        "seed": 10071,
+        "score": 0,
+        "length": 3,
+        "steps": 2,
+        "is_success": false,
+        "reason": "wall",
+        "occupancy": 0.046875,
+        "return": -1.0
+      },
+      {
+        "seed": 10072,
+        "score": 0,
+        "length": 3,
+        "steps": 5,
+        "is_success": false,
+        "reason": "wall",
+        "occupancy": 0.046875,
+        "return": -1.0
+      },
+      {
+        "seed": 10073,
+        "score": 0,
+        "length": 3,
+        "steps": 1,
+        "is_success": false,
+        "reason": "wall",
+        "occupancy": 0.046875,
+        "return": -1.0
+      },
+      {
+        "seed": 10074,
+        "score": 0,
+        "length": 3,
+        "steps": 4,
+        "is_success": false,
+        "reason": "wall",
+        "occupancy": 0.046875,
+        "return": -1.0
+      },
+      {
+        "seed": 10075,
+        "score": 0,
+        "length": 3,
+        "steps": 1,
+        "is_success": false,
+        "reason": "wall",
+        "occupancy": 0.046875,
+        "return": -1.0
+      },
+      {
+        "seed": 10076,
+        "score": 0,
+        "length": 3,
+        "steps": 1,
+        "is_success": false,
+        "reason": "wall",
+        "occupancy": 0.046875,
+        "return": -1.0
+      },
+      {
+        "seed": 10077,
+        "score": 0,
+        "length": 3,
+        "steps": 15,
+        "is_success": false,
+        "reason": "wall",
+        "occupancy": 0.046875,
+        "return": -1.0
+      },
+      {
+        "seed": 10078,
+        "score": 0,
+        "length": 3,
+        "steps": 4,
+        "is_success": false,
+        "reason": "wall",
+        "occupancy": 0.046875,
+        "return": -1.0
+      },
+      {
+        "seed": 10079,
+        "score": 0,
+        "length": 3,
+        "steps": 13,
+        "is_success": false,
+        "reason": "wall",
+        "occupancy": 0.046875,
+        "return": -1.0
+      },
+      {
+        "seed": 10080,
+        "score": 0,
+        "length": 3,
+        "steps": 9,
+        "is_success": false,
+        "reason": "wall",
+        "occupancy": 0.046875,
+        "return": -1.0
+      },
+      {
+        "seed": 10081,
+        "score": 0,
+        "length": 3,
+        "steps": 2,
+        "is_success": false,
+        "reason": "wall",
+        "occupancy": 0.046875,
+        "return": -1.0
+      },
+      {
+        "seed": 10082,
+        "score": 0,
+        "length": 3,
+        "steps": 6,
+        "is_success": false,
+        "reason": "wall",
+        "occupancy": 0.046875,
+        "return": -1.0
+      },
+      {
+        "seed": 10083,
+        "score": 0,
+        "length": 3,
+        "steps": 6,
+        "is_success": false,
+        "reason": "wall",
+        "occupancy": 0.046875,
+        "return": -1.0
+      },
+      {
+        "seed": 10084,
+        "score": 0,
+        "length": 3,
+        "steps": 1,
+        "is_success": false,
+        "reason": "wall",
+        "occupancy": 0.046875,
+        "return": -1.0
+      },
+      {
+        "seed": 10085,
+        "score": 0,
+        "length": 3,
+        "steps": 1,
+        "is_success": false,
+        "reason": "wall",
+        "occupancy": 0.046875,
+        "return": -1.0
+      },
+      {
+        "seed": 10086,
+        "score": 0,
+        "length": 3,
+        "steps": 11,
+        "is_success": false,
+        "reason": "wall",
+        "occupancy": 0.046875,
+        "return": -1.0
+      },
+      {
+        "seed": 10087,
+        "score": 0,
+        "length": 3,
+        "steps": 1,
+        "is_success": false,
+        "reason": "wall",
+        "occupancy": 0.046875,
+        "return": -1.0
+      },
+      {
+        "seed": 10088,
+        "score": 0,
+        "length": 3,
+        "steps": 9,
+        "is_success": false,
+        "reason": "wall",
+        "occupancy": 0.046875,
+        "return": -1.0
+      },
+      {
+        "seed": 10089,
+        "score": 0,
+        "length": 3,
+        "steps": 2,
+        "is_success": false,
+        "reason": "wall",
+        "occupancy": 0.046875,
+        "return": -1.0
+      },
+      {
+        "seed": 10090,
+        "score": 0,
+        "length": 3,
+        "steps": 1,
+        "is_success": false,
+        "reason": "wall",
+        "occupancy": 0.046875,
+        "return": -1.0
+      },
+      {
+        "seed": 10091,
+        "score": 0,
+        "length": 3,
+        "steps": 6,
+        "is_success": false,
+        "reason": "wall",
+        "occupancy": 0.046875,
+        "return": -1.0
+      },
+      {
+        "seed": 10092,
+        "score": 0,
+        "length": 3,
+        "steps": 8,
+        "is_success": false,
+        "reason": "wall",
+        "occupancy": 0.046875,
+        "return": -1.0
+      },
+      {
+        "seed": 10093,
+        "score": 0,
+        "length": 3,
+        "steps": 2,
+        "is_success": false,
+        "reason": "wall",
+        "occupancy": 0.046875,
+        "return": -1.0
+      },
+      {
+        "seed": 10094,
+        "score": 0,
+        "length": 3,
+        "steps": 1,
+        "is_success": false,
+        "reason": "wall",
+        "occupancy": 0.046875,
+        "return": -1.0
+      },
+      {
+        "seed": 10095,
+        "score": 0,
+        "length": 3,
+        "steps": 2,
+        "is_success": false,
+        "reason": "wall",
+        "occupancy": 0.046875,
+        "return": -1.0
+      },
+      {
+        "seed": 10096,
+        "score": 0,
+        "length": 3,
+        "steps": 7,
+        "is_success": false,
+        "reason": "wall",
+        "occupancy": 0.046875,
+        "return": -1.0
+      },
+      {
+        "seed": 10097,
+        "score": 0,
+        "length": 3,
+        "steps": 16,
+        "is_success": false,
+        "reason": "wall",
+        "occupancy": 0.046875,
+        "return": -1.0
+      },
+      {
+        "seed": 10098,
+        "score": 0,
+        "length": 3,
+        "steps": 1,
+        "is_success": false,
+        "reason": "wall",
+        "occupancy": 0.046875,
+        "return": -1.0
+      },
+      {
+        "seed": 10099,
+        "score": 0,
+        "length": 3,
+        "steps": 5,
+        "is_success": false,
+        "reason": "wall",
+        "occupancy": 0.046875,
+        "return": -1.0
+      }
+    ]
+  },
+  "cycle_8x8": {
+    "agent": "cycle",
+    "size": 8,
+    "episodes": 100,
+    "first_seed": 10000,
+    "model": null,
+    "wins": 100,
+    "win_rate": 1.0,
+    "mean_score": 61,
+    "mean_occupancy": 1.0,
+    "mean_steps": 960.48,
+    "results": [
+      {
+        "seed": 10000,
+        "score": 61,
+        "length": 64,
+        "steps": 977,
+        "is_success": true,
+        "reason": "win",
+        "occupancy": 1.0,
+        "return": 70.0
+      },
+      {
+        "seed": 10001,
+        "score": 61,
+        "length": 64,
+        "steps": 878,
+        "is_success": true,
+        "reason": "win",
+        "occupancy": 1.0,
+        "return": 70.0
+      },
+      {
+        "seed": 10002,
+        "score": 61,
+        "length": 64,
+        "steps": 968,
+        "is_success": true,
+        "reason": "win",
+        "occupancy": 1.0,
+        "return": 70.0
+      },
+      {
+        "seed": 10003,
+        "score": 61,
+        "length": 64,
+        "steps": 954,
+        "is_success": true,
+        "reason": "win",
+        "occupancy": 1.0,
+        "return": 70.0
+      },
+      {
+        "seed": 10004,
+        "score": 61,
+        "length": 64,
+        "steps": 897,
+        "is_success": true,
+        "reason": "win",
+        "occupancy": 1.0,
+        "return": 70.0
+      },
+      {
+        "seed": 10005,
+        "score": 61,
+        "length": 64,
+        "steps": 930,
+        "is_success": true,
+        "reason": "win",
+        "occupancy": 1.0,
+        "return": 70.0
+      },
+      {
+        "seed": 10006,
+        "score": 61,
+        "length": 64,
+        "steps": 913,
+        "is_success": true,
+        "reason": "win",
+        "occupancy": 1.0,
+        "return": 70.0
+      },
+      {
+        "seed": 10007,
+        "score": 61,
+        "length": 64,
+        "steps": 999,
+        "is_success": true,
+        "reason": "win",
+        "occupancy": 1.0,
+        "return": 70.0
+      },
+      {
+        "seed": 10008,
+        "score": 61,
+        "length": 64,
+        "steps": 1030,
+        "is_success": true,
+        "reason": "win",
+        "occupancy": 1.0,
+        "return": 70.0
+      },
+      {
+        "seed": 10009,
+        "score": 61,
+        "length": 64,
+        "steps": 898,
+        "is_success": true,
+        "reason": "win",
+        "occupancy": 1.0,
+        "return": 70.0
+      },
+      {
+        "seed": 10010,
+        "score": 61,
+        "length": 64,
+        "steps": 897,
+        "is_success": true,
+        "reason": "win",
+        "occupancy": 1.0,
+        "return": 70.0
+      },
+      {
+        "seed": 10011,
+        "score": 61,
+        "length": 64,
+        "steps": 863,
+        "is_success": true,
+        "reason": "win",
+        "occupancy": 1.0,
+        "return": 70.0
+      },
+      {
+        "seed": 10012,
+        "score": 61,
+        "length": 64,
+        "steps": 928,
+        "is_success": true,
+        "reason": "win",
+        "occupancy": 1.0,
+        "return": 70.0
+      },
+      {
+        "seed": 10013,
+        "score": 61,
+        "length": 64,
+        "steps": 982,
+        "is_success": true,
+        "reason": "win",
+        "occupancy": 1.0,
+        "return": 70.0
+      },
+      {
+        "seed": 10014,
+        "score": 61,
+        "length": 64,
+        "steps": 1127,
+        "is_success": true,
+        "reason": "win",
+        "occupancy": 1.0,
+        "return": 70.0
+      },
+      {
+        "seed": 10015,
+        "score": 61,
+        "length": 64,
+        "steps": 956,
+        "is_success": true,
+        "reason": "win",
+        "occupancy": 1.0,
+        "return": 70.0
+      },
+      {
+        "seed": 10016,
+        "score": 61,
+        "length": 64,
+        "steps": 959,
+        "is_success": true,
+        "reason": "win",
+        "occupancy": 1.0,
+        "return": 70.0
+      },
+      {
+        "seed": 10017,
+        "score": 61,
+        "length": 64,
+        "steps": 886,
+        "is_success": true,
+        "reason": "win",
+        "occupancy": 1.0,
+        "return": 70.0
+      },
+      {
+        "seed": 10018,
+        "score": 61,
+        "length": 64,
+        "steps": 941,
+        "is_success": true,
+        "reason": "win",
+        "occupancy": 1.0,
+        "return": 70.0
+      },
+      {
+        "seed": 10019,
+        "score": 61,
+        "length": 64,
+        "steps": 1023,
+        "is_success": true,
+        "reason": "win",
+        "occupancy": 1.0,
+        "return": 70.0
+      },
+      {
+        "seed": 10020,
+        "score": 61,
+        "length": 64,
+        "steps": 993,
+        "is_success": true,
+        "reason": "win",
+        "occupancy": 1.0,
+        "return": 70.0
+      },
+      {
+        "seed": 10021,
+        "score": 61,
+        "length": 64,
+        "steps": 1117,
+        "is_success": true,
+        "reason": "win",
+        "occupancy": 1.0,
+        "return": 70.0
+      },
+      {
+        "seed": 10022,
+        "score": 61,
+        "length": 64,
+        "steps": 899,
+        "is_success": true,
+        "reason": "win",
+        "occupancy": 1.0,
+        "return": 70.0
+      },
+      {
+        "seed": 10023,
+        "score": 61,
+        "length": 64,
+        "steps": 932,
+        "is_success": true,
+        "reason": "win",
+        "occupancy": 1.0,
+        "return": 70.0
+      },
+      {
+        "seed": 10024,
+        "score": 61,
+        "length": 64,
+        "steps": 922,
+        "is_success": true,
+        "reason": "win",
+        "occupancy": 1.0,
+        "return": 70.0
+      },
+      {
+        "seed": 10025,
+        "score": 61,
+        "length": 64,
+        "steps": 1024,
+        "is_success": true,
+        "reason": "win",
+        "occupancy": 1.0,
+        "return": 70.0
+      },
+      {
+        "seed": 10026,
+        "score": 61,
+        "length": 64,
+        "steps": 779,
+        "is_success": true,
+        "reason": "win",
+        "occupancy": 1.0,
+        "return": 70.0
+      },
+      {
+        "seed": 10027,
+        "score": 61,
+        "length": 64,
+        "steps": 1035,
+        "is_success": true,
+        "reason": "win",
+        "occupancy": 1.0,
+        "return": 70.0
+      },
+      {
+        "seed": 10028,
+        "score": 61,
+        "length": 64,
+        "steps": 1055,
+        "is_success": true,
+        "reason": "win",
+        "occupancy": 1.0,
+        "return": 70.0
+      },
+      {
+        "seed": 10029,
+        "score": 61,
+        "length": 64,
+        "steps": 953,
+        "is_success": true,
+        "reason": "win",
+        "occupancy": 1.0,
+        "return": 70.0
+      },
+      {
+        "seed": 10030,
+        "score": 61,
+        "length": 64,
+        "steps": 1007,
+        "is_success": true,
+        "reason": "win",
+        "occupancy": 1.0,
+        "return": 70.0
+      },
+      {
+        "seed": 10031,
+        "score": 61,
+        "length": 64,
+        "steps": 900,
+        "is_success": true,
+        "reason": "win",
+        "occupancy": 1.0,
+        "return": 70.0
+      },
+      {
+        "seed": 10032,
+        "score": 61,
+        "length": 64,
+        "steps": 857,
+        "is_success": true,
+        "reason": "win",
+        "occupancy": 1.0,
+        "return": 70.0
+      },
+      {
+        "seed": 10033,
+        "score": 61,
+        "length": 64,
+        "steps": 1077,
+        "is_success": true,
+        "reason": "win",
+        "occupancy": 1.0,
+        "return": 70.0
+      },
+      {
+        "seed": 10034,
+        "score": 61,
+        "length": 64,
+        "steps": 1148,
+        "is_success": true,
+        "reason": "win",
+        "occupancy": 1.0,
+        "return": 70.0
+      },
+      {
+        "seed": 10035,
+        "score": 61,
+        "length": 64,
+        "steps": 968,
+        "is_success": true,
+        "reason": "win",
+        "occupancy": 1.0,
+        "return": 70.0
+      },
+      {
+        "seed": 10036,
+        "score": 61,
+        "length": 64,
+        "steps": 875,
+        "is_success": true,
+        "reason": "win",
+        "occupancy": 1.0,
+        "return": 70.0
+      },
+      {
+        "seed": 10037,
+        "score": 61,
+        "length": 64,
+        "steps": 1112,
+        "is_success": true,
+        "reason": "win",
+        "occupancy": 1.0,
+        "return": 70.0
+      },
+      {
+        "seed": 10038,
+        "score": 61,
+        "length": 64,
+        "steps": 1079,
+        "is_success": true,
+        "reason": "win",
+        "occupancy": 1.0,
+        "return": 70.0
+      },
+      {
+        "seed": 10039,
+        "score": 61,
+        "length": 64,
+        "steps": 942,
+        "is_success": true,
+        "reason": "win",
+        "occupancy": 1.0,
+        "return": 70.0
+      },
+      {
+        "seed": 10040,
+        "score": 61,
+        "length": 64,
+        "steps": 915,
+        "is_success": true,
+        "reason": "win",
+        "occupancy": 1.0,
+        "return": 70.0
+      },
+      {
+        "seed": 10041,
+        "score": 61,
+        "length": 64,
+        "steps": 834,
+        "is_success": true,
+        "reason": "win",
+        "occupancy": 1.0,
+        "return": 70.0
+      },
+      {
+        "seed": 10042,
+        "score": 61,
+        "length": 64,
+        "steps": 854,
+        "is_success": true,
+        "reason": "win",
+        "occupancy": 1.0,
+        "return": 70.0
+      },
+      {
+        "seed": 10043,
+        "score": 61,
+        "length": 64,
+        "steps": 1063,
+        "is_success": true,
+        "reason": "win",
+        "occupancy": 1.0,
+        "return": 70.0
+      },
+      {
+        "seed": 10044,
+        "score": 61,
+        "length": 64,
+        "steps": 885,
+        "is_success": true,
+        "reason": "win",
+        "occupancy": 1.0,
+        "return": 70.0
+      },
+      {
+        "seed": 10045,
+        "score": 61,
+        "length": 64,
+        "steps": 856,
+        "is_success": true,
+        "reason": "win",
+        "occupancy": 1.0,
+        "return": 70.0
+      },
+      {
+        "seed": 10046,
+        "score": 61,
+        "length": 64,
+        "steps": 1045,
+        "is_success": true,
+        "reason": "win",
+        "occupancy": 1.0,
+        "return": 70.0
+      },
+      {
+        "seed": 10047,
+        "score": 61,
+        "length": 64,
+        "steps": 883,
+        "is_success": true,
+        "reason": "win",
+        "occupancy": 1.0,
+        "return": 70.0
+      },
+      {
+        "seed": 10048,
+        "score": 61,
+        "length": 64,
+        "steps": 961,
+        "is_success": true,
+        "reason": "win",
+        "occupancy": 1.0,
+        "return": 70.0
+      },
+      {
+        "seed": 10049,
+        "score": 61,
+        "length": 64,
+        "steps": 1024,
+        "is_success": true,
+        "reason": "win",
+        "occupancy": 1.0,
+        "return": 70.0
+      },
+      {
+        "seed": 10050,
+        "score": 61,
+        "length": 64,
+        "steps": 972,
+        "is_success": true,
+        "reason": "win",
+        "occupancy": 1.0,
+        "return": 70.0
+      },
+      {
+        "seed": 10051,
+        "score": 61,
+        "length": 64,
+        "steps": 954,
+        "is_success": true,
+        "reason": "win",
+        "occupancy": 1.0,
+        "return": 70.0
+      },
+      {
+        "seed": 10052,
+        "score": 61,
+        "length": 64,
+        "steps": 1031,
+        "is_success": true,
+        "reason": "win",
+        "occupancy": 1.0,
+        "return": 70.0
+      },
+      {
+        "seed": 10053,
+        "score": 61,
+        "length": 64,
+        "steps": 1027,
+        "is_success": true,
+        "reason": "win",
+        "occupancy": 1.0,
+        "return": 70.0
+      },
+      {
+        "seed": 10054,
+        "score": 61,
+        "length": 64,
+        "steps": 1003,
+        "is_success": true,
+        "reason": "win",
+        "occupancy": 1.0,
+        "return": 70.0
+      },
+      {
+        "seed": 10055,
+        "score": 61,
+        "length": 64,
+        "steps": 1044,
+        "is_success": true,
+        "reason": "win",
+        "occupancy": 1.0,
+        "return": 70.0
+      },
+      {
+        "seed": 10056,
+        "score": 61,
+        "length": 64,
+        "steps": 1019,
+        "is_success": true,
+        "reason": "win",
+        "occupancy": 1.0,
+        "return": 70.0
+      },
+      {
+        "seed": 10057,
+        "score": 61,
+        "length": 64,
+        "steps": 986,
+        "is_success": true,
+        "reason": "win",
+        "occupancy": 1.0,
+        "return": 70.0
+      },
+      {
+        "seed": 10058,
+        "score": 61,
+        "length": 64,
+        "steps": 919,
+        "is_success": true,
+        "reason": "win",
+        "occupancy": 1.0,
+        "return": 70.0
+      },
+      {
+        "seed": 10059,
+        "score": 61,
+        "length": 64,
+        "steps": 923,
+        "is_success": true,
+        "reason": "win",
+        "occupancy": 1.0,
+        "return": 70.0
+      },
+      {
+        "seed": 10060,
+        "score": 61,
+        "length": 64,
+        "steps": 917,
+        "is_success": true,
+        "reason": "win",
+        "occupancy": 1.0,
+        "return": 70.0
+      },
+      {
+        "seed": 10061,
+        "score": 61,
+        "length": 64,
+        "steps": 980,
+        "is_success": true,
+        "reason": "win",
+        "occupancy": 1.0,
+        "return": 70.0
+      },
+      {
+        "seed": 10062,
+        "score": 61,
+        "length": 64,
+        "steps": 827,
+        "is_success": true,
+        "reason": "win",
+        "occupancy": 1.0,
+        "return": 70.0
+      },
+      {
+        "seed": 10063,
+        "score": 61,
+        "length": 64,
+        "steps": 881,
+        "is_success": true,
+        "reason": "win",
+        "occupancy": 1.0,
+        "return": 70.0
+      },
+      {
+        "seed": 10064,
+        "score": 61,
+        "length": 64,
+        "steps": 1017,
+        "is_success": true,
+        "reason": "win",
+        "occupancy": 1.0,
+        "return": 70.0
+      },
+      {
+        "seed": 10065,
+        "score": 61,
+        "length": 64,
+        "steps": 859,
+        "is_success": true,
+        "reason": "win",
+        "occupancy": 1.0,
+        "return": 70.0
+      },
+      {
+        "seed": 10066,
+        "score": 61,
+        "length": 64,
+        "steps": 1035,
+        "is_success": true,
+        "reason": "win",
+        "occupancy": 1.0,
+        "return": 70.0
+      },
+      {
+        "seed": 10067,
+        "score": 61,
+        "length": 64,
+        "steps": 821,
+        "is_success": true,
+        "reason": "win",
+        "occupancy": 1.0,
+        "return": 70.0
+      },
+      {
+        "seed": 10068,
+        "score": 61,
+        "length": 64,
+        "steps": 985,
+        "is_success": true,
+        "reason": "win",
+        "occupancy": 1.0,
+        "return": 70.0
+      },
+      {
+        "seed": 10069,
+        "score": 61,
+        "length": 64,
+        "steps": 1094,
+        "is_success": true,
+        "reason": "win",
+        "occupancy": 1.0,
+        "return": 70.0
+      },
+      {
+        "seed": 10070,
+        "score": 61,
+        "length": 64,
+        "steps": 944,
+        "is_success": true,
+        "reason": "win",
+        "occupancy": 1.0,
+        "return": 70.0
+      },
+      {
+        "seed": 10071,
+        "score": 61,
+        "length": 64,
+        "steps": 917,
+        "is_success": true,
+        "reason": "win",
+        "occupancy": 1.0,
+        "return": 70.0
+      },
+      {
+        "seed": 10072,
+        "score": 61,
+        "length": 64,
+        "steps": 841,
+        "is_success": true,
+        "reason": "win",
+        "occupancy": 1.0,
+        "return": 70.0
+      },
+      {
+        "seed": 10073,
+        "score": 61,
+        "length": 64,
+        "steps": 937,
+        "is_success": true,
+        "reason": "win",
+        "occupancy": 1.0,
+        "return": 70.0
+      },
+      {
+        "seed": 10074,
+        "score": 61,
+        "length": 64,
+        "steps": 1072,
+        "is_success": true,
+        "reason": "win",
+        "occupancy": 1.0,
+        "return": 70.0
+      },
+      {
+        "seed": 10075,
+        "score": 61,
+        "length": 64,
+        "steps": 827,
+        "is_success": true,
+        "reason": "win",
+        "occupancy": 1.0,
+        "return": 70.0
+      },
+      {
+        "seed": 10076,
+        "score": 61,
+        "length": 64,
+        "steps": 1008,
+        "is_success": true,
+        "reason": "win",
+        "occupancy": 1.0,
+        "return": 70.0
+      },
+      {
+        "seed": 10077,
+        "score": 61,
+        "length": 64,
+        "steps": 1066,
+        "is_success": true,
+        "reason": "win",
+        "occupancy": 1.0,
+        "return": 70.0
+      },
+      {
+        "seed": 10078,
+        "score": 61,
+        "length": 64,
+        "steps": 978,
+        "is_success": true,
+        "reason": "win",
+        "occupancy": 1.0,
+        "return": 70.0
+      },
+      {
+        "seed": 10079,
+        "score": 61,
+        "length": 64,
+        "steps": 946,
+        "is_success": true,
+        "reason": "win",
+        "occupancy": 1.0,
+        "return": 70.0
+      },
+      {
+        "seed": 10080,
+        "score": 61,
+        "length": 64,
+        "steps": 931,
+        "is_success": true,
+        "reason": "win",
+        "occupancy": 1.0,
+        "return": 70.0
+      },
+      {
+        "seed": 10081,
+        "score": 61,
+        "length": 64,
+        "steps": 876,
+        "is_success": true,
+        "reason": "win",
+        "occupancy": 1.0,
+        "return": 70.0
+      },
+      {
+        "seed": 10082,
+        "score": 61,
+        "length": 64,
+        "steps": 980,
+        "is_success": true,
+        "reason": "win",
+        "occupancy": 1.0,
+        "return": 70.0
+      },
+      {
+        "seed": 10083,
+        "score": 61,
+        "length": 64,
+        "steps": 886,
+        "is_success": true,
+        "reason": "win",
+        "occupancy": 1.0,
+        "return": 70.0
+      },
+      {
+        "seed": 10084,
+        "score": 61,
+        "length": 64,
+        "steps": 1042,
+        "is_success": true,
+        "reason": "win",
+        "occupancy": 1.0,
+        "return": 70.0
+      },
+      {
+        "seed": 10085,
+        "score": 61,
+        "length": 64,
+        "steps": 938,
+        "is_success": true,
+        "reason": "win",
+        "occupancy": 1.0,
+        "return": 70.0
+      },
+      {
+        "seed": 10086,
+        "score": 61,
+        "length": 64,
+        "steps": 876,
+        "is_success": true,
+        "reason": "win",
+        "occupancy": 1.0,
+        "return": 70.0
+      },
+      {
+        "seed": 10087,
+        "score": 61,
+        "length": 64,
+        "steps": 1051,
+        "is_success": true,
+        "reason": "win",
+        "occupancy": 1.0,
+        "return": 70.0
+      },
+      {
+        "seed": 10088,
+        "score": 61,
+        "length": 64,
+        "steps": 1076,
+        "is_success": true,
+        "reason": "win",
+        "occupancy": 1.0,
+        "return": 70.0
+      },
+      {
+        "seed": 10089,
+        "score": 61,
+        "length": 64,
+        "steps": 1020,
+        "is_success": true,
+        "reason": "win",
+        "occupancy": 1.0,
+        "return": 70.0
+      },
+      {
+        "seed": 10090,
+        "score": 61,
+        "length": 64,
+        "steps": 945,
+        "is_success": true,
+        "reason": "win",
+        "occupancy": 1.0,
+        "return": 70.0
+      },
+      {
+        "seed": 10091,
+        "score": 61,
+        "length": 64,
+        "steps": 919,
+        "is_success": true,
+        "reason": "win",
+        "occupancy": 1.0,
+        "return": 70.0
+      },
+      {
+        "seed": 10092,
+        "score": 61,
+        "length": 64,
+        "steps": 980,
+        "is_success": true,
+        "reason": "win",
+        "occupancy": 1.0,
+        "return": 70.0
+      },
+      {
+        "seed": 10093,
+        "score": 61,
+        "length": 64,
+        "steps": 912,
+        "is_success": true,
+        "reason": "win",
+        "occupancy": 1.0,
+        "return": 70.0
+      },
+      {
+        "seed": 10094,
+        "score": 61,
+        "length": 64,
+        "steps": 1009,
+        "is_success": true,
+        "reason": "win",
+        "occupancy": 1.0,
+        "return": 70.0
+      },
+      {
+        "seed": 10095,
+        "score": 61,
+        "length": 64,
+        "steps": 1017,
+        "is_success": true,
+        "reason": "win",
+        "occupancy": 1.0,
+        "return": 70.0
+      },
+      {
+        "seed": 10096,
+        "score": 61,
+        "length": 64,
+        "steps": 993,
+        "is_success": true,
+        "reason": "win",
+        "occupancy": 1.0,
+        "return": 70.0
+      },
+      {
+        "seed": 10097,
+        "score": 61,
+        "length": 64,
+        "steps": 1042,
+        "is_success": true,
+        "reason": "win",
+        "occupancy": 1.0,
+        "return": 70.0
+      },
+      {
+        "seed": 10098,
+        "score": 61,
+        "length": 64,
+        "steps": 878,
+        "is_success": true,
+        "reason": "win",
+        "occupancy": 1.0,
+        "return": 70.0
+      },
+      {
+        "seed": 10099,
+        "score": 61,
+        "length": 64,
+        "steps": 847,
+        "is_success": true,
+        "reason": "win",
+        "occupancy": 1.0,
+        "return": 70.0
+      }
+    ]
+  },
+  "dqn_4x4_smoke": {
+    "agent": "dqn",
+    "size": 4,
+    "episodes": 20,
+    "first_seed": 10000,
+    "model": "runs\\initial-smoke\\model.zip",
+    "wins": 0,
+    "win_rate": 0.0,
+    "mean_score": 0.05,
+    "mean_occupancy": 0.190625,
+    "mean_steps": 64.05,
+    "results": [
+      {
+        "seed": 10000,
+        "score": 0,
+        "length": 3,
+        "steps": 64,
+        "is_success": false,
+        "reason": "timeout",
+        "occupancy": 0.1875,
+        "return": 0.0
+      },
+      {
+        "seed": 10001,
+        "score": 0,
+        "length": 3,
+        "steps": 64,
+        "is_success": false,
+        "reason": "timeout",
+        "occupancy": 0.1875,
+        "return": 0.0
+      },
+      {
+        "seed": 10002,
+        "score": 0,
+        "length": 3,
+        "steps": 64,
+        "is_success": false,
+        "reason": "timeout",
+        "occupancy": 0.1875,
+        "return": 0.0
+      },
+      {
+        "seed": 10003,
+        "score": 0,
+        "length": 3,
+        "steps": 64,
+        "is_success": false,
+        "reason": "timeout",
+        "occupancy": 0.1875,
+        "return": 0.0
+      },
+      {
+        "seed": 10004,
+        "score": 0,
+        "length": 3,
+        "steps": 64,
+        "is_success": false,
+        "reason": "timeout",
+        "occupancy": 0.1875,
+        "return": 0.0
+      },
+      {
+        "seed": 10005,
+        "score": 0,
+        "length": 3,
+        "steps": 64,
+        "is_success": false,
+        "reason": "timeout",
+        "occupancy": 0.1875,
+        "return": 0.0
+      },
+      {
+        "seed": 10006,
+        "score": 0,
+        "length": 3,
+        "steps": 64,
+        "is_success": false,
+        "reason": "timeout",
+        "occupancy": 0.1875,
+        "return": 0.0
+      },
+      {
+        "seed": 10007,
+        "score": 0,
+        "length": 3,
+        "steps": 64,
+        "is_success": false,
+        "reason": "timeout",
+        "occupancy": 0.1875,
+        "return": 0.0
+      },
+      {
+        "seed": 10008,
+        "score": 0,
+        "length": 3,
+        "steps": 64,
+        "is_success": false,
+        "reason": "timeout",
+        "occupancy": 0.1875,
+        "return": 0.0
+      },
+      {
+        "seed": 10009,
+        "score": 0,
+        "length": 3,
+        "steps": 64,
+        "is_success": false,
+        "reason": "timeout",
+        "occupancy": 0.1875,
+        "return": 0.0
+      },
+      {
+        "seed": 10010,
+        "score": 0,
+        "length": 3,
+        "steps": 64,
+        "is_success": false,
+        "reason": "timeout",
+        "occupancy": 0.1875,
+        "return": 0.0
+      },
+      {
+        "seed": 10011,
+        "score": 0,
+        "length": 3,
+        "steps": 64,
+        "is_success": false,
+        "reason": "timeout",
+        "occupancy": 0.1875,
+        "return": 0.0
+      },
+      {
+        "seed": 10012,
+        "score": 0,
+        "length": 3,
+        "steps": 64,
+        "is_success": false,
+        "reason": "timeout",
+        "occupancy": 0.1875,
+        "return": 0.0
+      },
+      {
+        "seed": 10013,
+        "score": 0,
+        "length": 3,
+        "steps": 64,
+        "is_success": false,
+        "reason": "timeout",
+        "occupancy": 0.1875,
+        "return": 0.0
+      },
+      {
+        "seed": 10014,
+        "score": 0,
+        "length": 3,
+        "steps": 64,
+        "is_success": false,
+        "reason": "timeout",
+        "occupancy": 0.1875,
+        "return": 0.0
+      },
+      {
+        "seed": 10015,
+        "score": 0,
+        "length": 3,
+        "steps": 64,
+        "is_success": false,
+        "reason": "timeout",
+        "occupancy": 0.1875,
+        "return": 0.0
+      },
+      {
+        "seed": 10016,
+        "score": 0,
+        "length": 3,
+        "steps": 64,
+        "is_success": false,
+        "reason": "timeout",
+        "occupancy": 0.1875,
+        "return": 0.0
+      },
+      {
+        "seed": 10017,
+        "score": 0,
+        "length": 3,
+        "steps": 64,
+        "is_success": false,
+        "reason": "timeout",
+        "occupancy": 0.1875,
+        "return": 0.0
+      },
+      {
+        "seed": 10018,
+        "score": 0,
+        "length": 3,
+        "steps": 64,
+        "is_success": false,
+        "reason": "timeout",
+        "occupancy": 0.1875,
+        "return": 0.0
+      },
+      {
+        "seed": 10019,
+        "score": 1,
+        "length": 4,
+        "steps": 65,
+        "is_success": false,
+        "reason": "timeout",
+        "occupancy": 0.25,
+        "return": 1.0
+      }
+    ]
+  },
+  "smoke_training_config": {
+    "algorithm": "DQN",
+    "size": 4,
+    "seed": 42,
+    "requested_steps": 1200,
+    "learning_starts": 256,
+    "threads": 1,
+    "device": "cpu",
+    "created_at": "2026-11-22T14:51:23.209094+00:00",
+    "python": "3.13.14",
+    "versions": {
+      "snake-rl-lab": "0.1.0",
+      "numpy": "2.5.5",
+      "gymnasium": "1.4.0",
+      "stable-baselines3": "2.9.2",
+      "torch": "2.15.0"
+    },
+    "status": "completed",
+    "actual_steps": 1200
+  }
+}
