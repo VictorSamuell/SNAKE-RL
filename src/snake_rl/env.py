@@ -10,6 +10,7 @@ import numpy as np
 
 from snake_rl.core import SnakeGame
 from snake_rl.boards import Board
+from snake_rl.observation import encode_observation
 
 
 class SnakeEnv(gym.Env):
@@ -56,23 +57,7 @@ class SnakeEnv(gym.Env):
     def _observation(self):
         """Codifica corpo, cabeça, fruta, direção e tempo sem comer num vetor."""
         g = self.game
-        board = np.zeros((3, g.height, g.width), dtype=np.float32)
-        # Plano 0: cauda recebe 1/área, o próximo segmento 2/área, e assim por
-        # diante. Isso distingue a ordem do corpo, não apenas casas ocupadas.
-        for rank, (x, y) in enumerate(reversed(g.snake), start=1):
-            board[0, y, x] = rank / g.board.area
-        # Planos 1 e 2: indicadores separados para cabeça e comida.
-        x, y = g.snake[0]
-        board[1, y, x] = 1
-        if g.food is not None:
-            x, y = g.food
-            board[2, y, x] = 1
-        extra = np.zeros(5, dtype=np.float32)
-        # Direção em one-hot: só a posição correspondente à direção atual vale 1.
-        extra[g.direction] = 1
-        # Incluir o relógio evita esconder da rede a proximidade da interrupção.
-        extra[4] = g.idle_steps / g.max_idle_steps
-        return np.concatenate((board.ravel(), extra))  # Vetor para a MLP do DQN.
+        return encode_observation(g.board, g.snake, g.food, g.direction, g.idle_steps)
 
     def render(self):
         """Produz texto para inspeção; a janela gráfica fica em viewer.py."""
