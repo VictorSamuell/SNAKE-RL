@@ -8,6 +8,9 @@ A [primeira validação no Google Snake real](docs/GOOGLE-SNAKE.md) registra cap
 uma maçã obtida por controle programado e a análise visual da arena. O controle
 autônomo pela rede no navegador ainda está em desenvolvimento.
 
+A etapa seguinte já permite [rastrear estados e reproduzir decisões do modelo](docs/RASTREAMENTO.md)
+sem enviar teclas, com bloqueio em caso de inconsistência entre capturas.
+
 **Estado do projeto:** simulador com tabuleiros quadrados e retangulares, incluindo presets dos tamanhos do Google Snake. O ciclo é uma estratégia programada que preenche tabuleiros compatíveis, com pelo menos um lado par e início alinhado. O DQN é um experimento de aprendizado; a existência de um modelo salvo não significa que ele aprendeu a vencer.
 
 ## Primeiro exemplo: vitória no laboratório 8×8

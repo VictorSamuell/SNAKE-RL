@@ -81,3 +81,11 @@ O início do Google também é diferente do início padrão do nosso simulador.
 
 Portanto, **a integração autônoma ainda não está concluída**. As evidências deste
 documento comprovam abertura, captura, análise inicial e controle de teclado.
+
+## Continuação: reconstrução e consulta à rede
+
+O [rastreador e reprodutor de decisões](RASTREAMENTO.md) já reconstrói corpo,
+direção e crescimento a partir de detecções completas, verifica consistência e
+gera o vetor do modelo. O teste com o modelo 4×4 salvo é offline e usa dados
+sintéticos declarados. O detector que deve fornecer essas posições a partir
+dos pixels reais e o laço de controle online ainda não estão conectados.

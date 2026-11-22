@@ -1,0 +1,47 @@
+{
+  "source": "synthetic_contract_example_not_google_capture",
+  "mode": "offline_replay_no_keyboard",
+  "width": 4,
+  "height": 4,
+  "model": "runs\\dqn-20261122-173846\\model.zip",
+  "processed_frames": 4,
+  "input_frames": 4,
+  "blocked": false,
+  "events": [
+    {
+      "frame": 0,
+      "timestamp": 0.0,
+      "key": "ArrowDown",
+      "status": "initialized",
+      "moves": 0,
+      "score": 0,
+      "action": 0
+    },
+    {
+      "frame": 1,
+      "timestamp": 0.1,
+      "key": "ArrowRight",
+      "status": "move_confirmed",
+      "moves": 1,
+      "score": 1,
+      "action": 1
+    },
+    {
+      "frame": 2,
+      "timestamp": 0.15,
+      "key": null,
+      "status": "duplicate_frame",
+      "moves": 1,
+      "score": 1
+    },
+    {
+      "frame": 3,
+      "timestamp": 0.2,
+      "key": "ArrowRight",
+      "status": "move_confirmed",
+      "moves": 2,
+      "score": 1,
+      "action": 0
+    }
+  ]
+}
