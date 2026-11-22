@@ -12,6 +12,10 @@ requires-python = ">=3.11"
 # e instala PyTorch como dependência. Não é necessário instalar uma GPU.
 dependencies = ["numpy>=1.26,<3", "gymnasium>=1.0,<2", "stable-baselines3>=2.4,<3"]
 
+[project.optional-dependencies]
+# Leitura de PNG/JPEG para a etapa de calibração da integração com navegador.
+browser = ["pillow>=10,<14"]
+
 [project.scripts]
 # Cria o executável snake-rl, que encaminha as opções para a função main.
 snake-rl = "snake_rl.cli:main"
