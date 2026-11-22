@@ -4,6 +4,10 @@ Um laboratório de aprendizado por reforço: construir um Snake confiável, trei
 
 Para estudar a implementação, siga o [guia de leitura do código](docs/COMO-FUNCIONA.md). Funções, classes, testes e configurações possuem comentários explicativos em português.
 
+A [primeira validação no Google Snake real](docs/GOOGLE-SNAKE.md) registra capturas,
+uma maçã obtida por controle programado e a análise visual da arena. O controle
+autônomo pela rede no navegador ainda está em desenvolvimento.
+
 **Estado do projeto:** simulador com tabuleiros quadrados e retangulares, incluindo presets dos tamanhos do Google Snake. O ciclo é uma estratégia programada que preenche tabuleiros compatíveis, com pelo menos um lado par e início alinhado. O DQN é um experimento de aprendizado; a existência de um modelo salvo não significa que ele aprendeu a vencer.
 
 ## Primeiro exemplo: vitória no laboratório 8×8
