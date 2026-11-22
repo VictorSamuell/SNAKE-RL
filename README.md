@@ -4,7 +4,13 @@ Um laboratório de aprendizado por reforço: construir um Snake confiável, trei
 
 Para estudar a implementação, siga o [guia de leitura do código](docs/COMO-FUNCIONA.md). Funções, classes, testes e configurações possuem comentários explicativos em português.
 
-**Estado do projeto:** primeira versão funcional. O agente de ciclo é uma estratégia programada que preenche o tabuleiro nas regras atuais. O DQN é um experimento de aprendizado; a existência de um modelo salvo não significa que ele aprendeu a vencer.
+**Estado do projeto:** simulador com tabuleiros quadrados e retangulares, incluindo presets dos tamanhos do Google Snake. O ciclo é uma estratégia programada que preenche tabuleiros compatíveis, com pelo menos um lado par e início alinhado. O DQN é um experimento de aprendizado; a existência de um modelo salvo não significa que ele aprendeu a vencer.
+
+## Primeiro exemplo: vitória no laboratório 8×8
+
+![Ciclo programado preenchendo 64 casas, com 61 frutas, 977 movimentos e seed 10000](docs/images/cycle-victory-8x8-seed10000.png)
+
+Captura enviada pelo usuário na versão inicial do visualizador. É **uma partida vencida pelo agente de ciclo**, sem treinamento: 61 frutas, 64/64 casas e 977 movimentos. **Seed 10000 não significa dez mil treinos.** É o valor que permite repetir o sorteio dessa partida. A janela atual identifica esse campo como “Seed do sorteio”.
 
 ## Comece aqui
 
@@ -19,6 +25,82 @@ python -m venv .venv
 A janela permite pausar com **Espaço**, iniciar outra partida com **R** e sair com **Esc**. O ciclo percorre um caminho seguro, sem aprendizado. Depois experimente `watch --agent random` para observar a referência inicial.
 
 Os comandos abaixo usam `snake-rl`. No Windows, você pode substituí-lo por `.\.venv\Scripts\snake-rl.exe`, sem ativar o ambiente. Em Linux/macOS, ative com `source .venv/bin/activate`. O visualizador usa Tkinter, incluído normalmente no instalador oficial do Python para Windows; no Linux pode ser necessário instalar o pacote do sistema `python3-tk`.
+
+## Seed, movimentos e partidas são coisas diferentes
+
+| Opção | Significado | Como aumentar a quantidade |
+| --- | --- | --- |
+| `--seed 10000` | Identificador do sorteio, usado para reprodução | Não controla quantidade nem força do jogador |
+| `train --steps 200000` | Orçamento total de movimentos de treinamento, distribuídos por várias partidas | Aumente `--steps` para treinar por mais movimentos |
+| `evaluate --episodes 1000` | Quantidade de partidas de avaliação com pesos fixos | Aumente `--episodes` para medir mais partidas |
+| `watch --fps 30` | Velocidade da demonstração na janela | Muda só o ritmo de exibição |
+
+Uma partida de 977 movimentos é um episódio com 977 passos. A seed 10000 pode
+ser usada em uma ou em mil partidas; numa avaliação, as sementes são 10000,
+10001, 10002 e assim por diante. `watch` não treina o modelo nem salva avaliações.
+
+Para repetir a captura:
+
+```powershell
+.\.venv\Scripts\snake-rl.exe watch --agent cycle --size 8 --seed 10000
+```
+
+Para avaliar **mil partidas**, sem alterar o código:
+
+```powershell
+.\.venv\Scripts\snake-rl.exe evaluate --agent cycle --episodes 1000 --seed 10000
+```
+
+Para comparar uma rede treinada, troque o agente e informe o tamanho correto:
+
+```powershell
+.\.venv\Scripts\snake-rl.exe evaluate --agent dqn --size 4 --model runs/dqn-4-seed42/model.zip --episodes 1000 --seed 20000
+```
+
+Avaliar mais vezes melhora a medida do desempenho; não ensina a rede. Para
+ensinar, use `train --steps ...`. Não existe um número universal de passos que
+garanta um bom jogador. Comece pelo 4×4, acompanhe a evolução em sementes
+reservadas e repita o treino com sementes diferentes antes de aumentar o mapa.
+
+## Presets com os tamanhos do Google Snake
+
+| Preset | Colunas × linhas | Casas | Frutas para preencher, começando com 3 segmentos | Agentes disponíveis |
+| --- | --- | --- | --- | --- |
+| `lab-8` (padrão) | 8×8 | 64 | 61 | `cycle`, `random`, `dqn` |
+| `google-small` | 10×9 | 90 | 87 | `cycle`, `random`, `dqn` |
+| `google-normal` | 17×15 | 255 | 252 | `random`, `dqn` |
+| `google-large` | 24×21 | 504 | 501 | `cycle`, `random`, `dqn` |
+
+Dimensões conferidas na documentação do projeto comunitário
+[Google Snake Wall Solver](https://github.com/DarkSnakeGang/GoogleSnakeWallSolver/blob/main/README.md#board-sizes).
+São **presets do nosso simulador local**, com paredes e uma fruta por vez. Eles
+não controlam o Google Snake no navegador nem reproduzem seus modos especiais,
+gráficos, posição inicial ou gerador de frutas. A mesma seed não corresponde a
+uma partida do jogo do Google.
+
+```powershell
+.\.venv\Scripts\snake-rl.exe watch --preset google-small --agent cycle
+.\.venv\Scripts\snake-rl.exe watch --preset google-large --agent cycle --fps 60
+.\.venv\Scripts\snake-rl.exe watch --preset google-normal --agent random
+```
+
+**O Normal é ímpar × ímpar:** não existe ciclo Hamiltoniano nesse retângulo com
+essas regras. O jogo e o treino funcionam, mas o agente `cycle` é recusado com
+uma explicação. Preencher 255 casas por outro percurso é possível; ainda não
+demonstramos um agente que faça isso consistentemente. Os algoritmos de busca
+e atalhos discutidos continuam como próximos experimentos.
+
+Para iniciar um experimento no Normal, depois de entender o laboratório menor:
+
+```powershell
+.\.venv\Scripts\snake-rl.exe train --preset google-normal --steps 200000 --seed 42 --out runs/google-normal-seed42
+.\.venv\Scripts\snake-rl.exe evaluate --preset google-normal --agent dqn --model runs/google-normal-seed42/model.zip --episodes 100
+```
+
+O modelo guarda largura e altura e precisa ser avaliado no mesmo tabuleiro.
+Alterar `--size` ou `--preset` exige um treino novo nesta versão. `--size` e
+`--preset` são alternativas; não use os dois no mesmo comando. A memória de
+treino cresce com a área do mapa, assim como a dificuldade do problema.
 
 ## Primeiro experimento
 
@@ -63,27 +145,51 @@ flowchart LR
     D --> A
 ```
 
-- **Observação:** três planos achatados com ordem dos segmentos, cabeça e comida; mais direção e contador de passos sem comer. A cauda tem valor `1 / tamanho²`, e cada segmento seguinte aumenta esse valor. Isso permite distinguir a ordem em que o corpo libera espaço.
+- **Observação:** três planos achatados com ordem dos segmentos, cabeça e comida; mais direção e contador de passos sem comer. A cauda tem valor `1 / (largura × altura)`, e cada segmento seguinte aumenta esse valor. Isso permite distinguir a ordem em que o corpo libera espaço.
 - **Ações relativas:** `0` frente, `1` esquerda, `2` direita. Não existe meia-volta instantânea. Não usamos máscara de ações: o agente pode colidir e aprender com a penalidade.
 - **Recompensas:** +1 por fruta, −1 por colisão, +10 pela última fruta que preenche o tabuleiro, zero pelos demais movimentos. O bônus final substitui o +1 daquela fruta.
-- **Fim natural:** colisão ou vitória (`terminated`). Após `4 × tamanho²` movimentos sem comer, interrompemos o episódio por limite (`truncated`). Não damos recompensa por sobreviver parado em ciclos.
-- **Regras iniciais:** tabuleiros quadrados pares a partir de 4×4, paredes fechadas, três segmentos iniciais, uma fruta por vez e início fixo alinhado ao ciclo. A fruta nasce somente em casas livres.
+- **Fim natural:** colisão ou vitória (`terminated`). Após `4 × largura × altura` movimentos sem comer, interrompemos o episódio por limite (`truncated`). Não damos recompensa por sobreviver parado em ciclos.
+- **Regras iniciais:** tabuleiros com largura e altura de pelo menos 4, paredes fechadas, três segmentos iniciais e uma fruta por vez. Nos tabuleiros que admitem ciclo, o início já é alinhado a ele. A fruta nasce somente em casas livres.
 - **Treino:** DQN do Stable-Baselines3, MLP com duas camadas de 128 unidades, memória de 50 mil transições e execução em CPU. Não há adversário nem self-play.
 
 O limite sem comer encerra loops, mas o agente ainda pode aprender comportamentos ruins. Caso isso aconteça, avalie as trajetórias e as métricas antes de mudar as recompensas.
 
 ## O que medir
 
-`evaluate` salva resultados por partida e informa média de frutas, ocupação do tabuleiro, passos e taxa de vitória. Vitória significa ocupação de 100%. O retorno de recompensa sozinho não basta para comparar competência.
+`evaluate` salva resultados por partida e informa média de frutas, ocupação do tabuleiro, passos e taxa de vitória. Vitória significa ocupação de 100%. O retorno de recompensa sozinho não basta para comparar competência. `mean_steps` inclui derrotas e interrupções: menos passos pode significar apenas morrer antes.
 
 As sementes de avaliação começam em 10000 por padrão. Para comparar versões, mantenha as mesmas regras, tamanho e sementes. Separe um novo conjunto final, por exemplo a partir de 20000, depois de ajustar os experimentos; consultar o mesmo conjunto repetidamente o transforma em validação.
 
 Cada treino salva `config.json` com versões e configuração, `train.monitor.csv` com resultados dos episódios, checkpoints a cada 10 mil passos e `model.zip`. Interromper com Ctrl+C salva o progresso. A primeira versão não implementa retomada exata do treino nem salva o replay buffer. Sementes ajudam a reproduzir resultados, mas versões e hardware também podem influenciar o treinamento.
 
+## Onde os resultados são salvos
+
+| Arquivo ou pasta | Conteúdo | Atualização |
+| --- | --- | --- |
+| `benchmarks/initial-validation.json` | Registro consolidado da primeira validação: aleatório, ciclo e treino DQN curto | Histórico versionado; novos comandos não o atualizam |
+| `runs/evaluations/<data>-<agente>-<largura>x<altura>.json` | Relatório de uma nova avaliação, com cada partida e suas métricas | Criado automaticamente por `evaluate` sem `--out` |
+| Caminho passado em `evaluate --out ...` | Mesmo relatório, com nome escolhido por você | Cria arquivo novo; recusa sobrescrever outro |
+| Pasta passada em `train --out ...` | Modelo, configuração, logs por episódio e checkpoints | Pertence àquela execução de treino |
+
+Exemplo com nome escolhido:
+
+```powershell
+.\.venv\Scripts\snake-rl.exe evaluate --preset google-small --agent cycle --episodes 1000 --out runs/evaluations/google-small-1000.json
+```
+
+O terminal imprime o caminho completo do JSON ao terminar. Os relatórios novos
+usam `schema_version: 2` e incluem `width`, `height` e `preset`. O campo legado
+`size` só tem valor para quadrados. Dentro de `results` ficam a seed, frutas
+(`score`), movimentos (`steps`), resultado (`reason`), vitória (`is_success`) e
+outras métricas de cada partida. O registro inicial permanece em seu formato
+original. `runs/` é ignorada pelo Git; só resultados escolhidos para publicação
+devem ser promovidos a `benchmarks/`.
+
 ## Estrutura
 
 ```text
 src/snake_rl/core.py     Regras independentes de bibliotecas de IA
+src/snake_rl/boards.py   Dimensões, presets e compatibilidade com ciclos
 src/snake_rl/env.py      Interface Gymnasium e observações
 src/snake_rl/cli.py      Treinamento, avaliação e comandos
 src/snake_rl/viewer.py   Visualização em Tkinter
@@ -98,6 +204,7 @@ Validação inicial local: **14 testes passaram**. Nas sementes de avaliação 1
 - [x] Simulador sem gráficos, seeds e testes dos casos críticos.
 - [x] Agentes aleatório e ciclo seguro para comparação.
 - [x] Interface DQN, avaliação em JSON e visualizador.
+- [x] Presets locais de tamanhos do Google Snake e relatórios automáticos separados.
 - [ ] Demonstrar aprendizado consistente no 4×4 com três sementes de treino.
 - [ ] Publicar curvas de aprendizado e resultados, incluindo falhas.
 - [ ] Evoluir para 6×6 e 8×8 e investigar onde o DQN falha.

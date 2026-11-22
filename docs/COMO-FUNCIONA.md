@@ -21,6 +21,12 @@ exibir ou registrar uma partida. Trocar um jogador não muda as regras.
 Todas as funções e classes Python têm docstrings em português. Os comentários
 nos blocos explicam decisões, convenções e casos especiais.
 
+[`boards.py`](../src/snake_rl/boards.py) centraliza largura, altura e presets.
+`SnakeGame` e `SnakeEnv` continuam aceitando `size=8` para os exemplos antigos;
+um `Board` explícito permite retângulos. Se só a altura for par, a construção do
+ciclo é transposta e a cobra começa na direção correta. Com dois lados ímpares,
+o jogo é válido, mas o jogador `cycle` não é oferecido.
+
 ## Um movimento do começo ao fim
 
 Considere `snake = [(0, 2), (0, 1), (0, 0)]`, com a cabeça apontando para baixo.
@@ -52,6 +58,10 @@ rede a distinguir quais partes poderão liberar espaço antes.
 
 O dicionário `info` contém pontuação, ocupação e motivo de término para avaliação;
 ele não é uma entrada adicional da rede. A recompensa é outro retorno separado.
+
+Para retângulos, a regra geral é `3 × largura × altura + 5`: são 275 números no
+Pequeno, 770 no Normal e 1517 no Grande. Guardamos também as dimensões no modelo:
+dois tabuleiros de mesma área, mas com formas diferentes, não são intercambiáveis.
 
 ## O que o DQN aprende
 
@@ -92,6 +102,11 @@ atalhos precisa preservar uma condição de segurança ao crescer e continuar
 alcançando as frutas. Não basta verificar se a próxima casa está vazia ou
 decidir voltar ao ciclo quando a ocupação atingir uma porcentagem fixa.
 
+O preset `google-normal` tem 17×15 casas, portanto não admite o ciclo. A vitória
+por um caminho aberto continua possível. Ainda precisamos desenvolver e avaliar
+um jogador competente para esse tamanho; o suporte ao tabuleiro não implica
+que a rede já aprendeu a vencê-lo.
+
 ## Como interpretar resultados
 
 `mean_steps` inclui derrotas e interrupções: morrer cedo também produz uma média
@@ -102,6 +117,15 @@ vencidas e informe também quantas partidas falharam.
 Use o mesmo tamanho e conjunto de sementes para comparar agentes. As sementes
 reproduzem cada agente, mas não forçam frutas nas mesmas posições entre trajetórias
 diferentes: a lista de casas livres depende das ações.
+
+`--seed 10000` escolhe o sorteio; `--episodes 1000` pede mil partidas de avaliação;
+`--steps 200000` pede duzentos mil movimentos de treinamento, repartidos entre
+várias partidas. A janela `watch` apenas mostra um jogador em ação.
+
+O comando `evaluate` usa `save_report()` para criar um novo JSON. Sem `--out`,
+o nome inclui data e agente dentro de `runs/evaluations/`. A função Python
+`evaluate()` apenas devolve o dicionário; não salva por conta própria. O modo
+de escrita exclusivo impede sobrescrever outro experimento por acidente.
 
 Os 100 sucessos do ciclo registrados em `benchmarks/` pertencem à estratégia
 programada. O treino DQN inicial só validou a integração; não demonstrou um
