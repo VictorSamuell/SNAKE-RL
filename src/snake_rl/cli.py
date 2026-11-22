@@ -13,7 +13,8 @@ import platform
 import random
 import statistics
 
-from snake_rl.core import CycleAgent
+from snake_rl.boards import Board, PRESETS, resolve_board
+from snake_rl.core import CycleAgent, hamiltonian_cycle
 from snake_rl.env import SnakeEnv
 
 
@@ -36,7 +37,7 @@ def make_policy(agent, env, seed, model_path=None):
         rng = random.Random(seed)
         return lambda obs: rng.randrange(3)
     if agent == "cycle":
-        cycle = CycleAgent(env.game.size)
+        cycle = CycleAgent(board=env.game.board)
         return lambda obs: cycle.act(env.game)
     if model_path is None:
         raise ValueError("Informe --model com o caminho do modelo DQN.")
@@ -44,18 +45,28 @@ def make_policy(agent, env, seed, model_path=None):
     from stable_baselines3 import DQN
     # Passar env ao load também verifica compatibilidade, incluindo o tamanho.
     model = DQN.load(model_path, env=env, device="cpu")
+    # Igualdade de área não basta: 4×6 e 6×4 têm o mesmo tamanho de vetor,
+    # mas vizinhanças diferentes. Modelos novos guardam também a geometria.
+    geometry = {"width": env.game.width, "height": env.game.height}
+    saved_geometry = getattr(model, "snake_board", None)
+    if saved_geometry is not None and saved_geometry != geometry:
+        raise ValueError("O modelo foi treinado para outras dimensoes de tabuleiro.")
+    if saved_geometry is None and env.game.board.square_size is None:
+        raise ValueError("Modelo antigo sem dimensoes: use o tabuleiro quadrado original.")
     # Na avaliação, escolhemos a maior estimativa Q sem exploração aleatória.
     return lambda obs: int(model.predict(obs, deterministic=True)[0])
 
 
-def evaluate(agent, size, episodes, seed, model_path=None):
+def evaluate(agent, size, episodes, seed, model_path=None, *, board: Board | None = None):
     """Executa partidas sem treino e devolve um relatório agregado e por seed.
 
     Comparações devem usar as mesmas regras e tamanho. Uma seed define o fluxo
     aleatório, mas trajetórias diferentes podem gerar posições de fruta
     diferentes, pois as casas livres também mudam com as decisões do agente.
     """
-    env = SnakeEnv(size)
+    if episodes < 1:
+        raise ValueError("A avaliacao precisa de pelo menos uma partida.")
+    env = SnakeEnv(size, board=board)
     policy = make_policy(agent, env, seed, model_path)
     rows = []
     try:
@@ -80,7 +91,9 @@ def evaluate(agent, size, episodes, seed, model_path=None):
     # mean_steps considera todas as partidas: morrer cedo também reduz a média.
     # Portanto, sempre examine essa métrica junto com vitórias e ocupação.
     return {
-        "agent": agent, "size": size, "episodes": episodes,
+        "schema_version": 2, "agent": agent, "size": env.game.board.square_size,
+        "width": env.game.width, "height": env.game.height,
+        "preset": env.game.board.preset, "episodes": episodes,
         "first_seed": seed, "model": str(model_path) if model_path else None,
         "wins": wins, "win_rate": wins / episodes,
         "mean_score": statistics.mean(row["score"] for row in rows),
@@ -88,6 +101,31 @@ def evaluate(agent, size, episodes, seed, model_path=None):
         "mean_steps": statistics.mean(row["steps"] for row in rows),
         "results": rows,
     }
+
+
+def save_report(report, output: Path | None = None) -> Path:
+    """Salva uma avaliação nova sem sobrescrever registros históricos.
+
+    Sem --out, cada execução recebe seu próprio nome dentro de runs/evaluations.
+    Esta função é chamada pelo comando evaluate; watch não salva relatórios.
+    """
+    if output is None:
+        stamp = datetime.now().strftime("%Y%m%d-%H%M%S-%f")
+        geometry = f"{report['width']}x{report['height']}"
+        output = Path("runs/evaluations") / f"{stamp}-{report['agent']}-{geometry}.json"
+    output.parent.mkdir(parents=True, exist_ok=True)
+    # O modo x exige um arquivo novo, inclusive se duas execuções competirem.
+    with output.open("x", encoding="utf-8") as handle:
+        json.dump(report, handle, indent=2)
+    return output.resolve()
+
+
+def add_board_options(parser):
+    """Permite escolher um preset ou manter --size para quadrados de laboratório."""
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--size", type=positive, help="Lado do tabuleiro quadrado (minimo 4)")
+    group.add_argument("--preset", choices=PRESETS,
+                       help="Tamanho predefinido; padrao: lab-8 (8x8)")
 
 
 def train(args):
@@ -105,14 +143,16 @@ def train(args):
     torch.set_num_threads(args.threads)
     output = args.out or Path("runs") / datetime.now().strftime("dqn-%Y%m%d-%H%M%S")
     output.mkdir(parents=True, exist_ok=False)  # Protege treinos anteriores.
-    env = SnakeEnv(args.size)
+    env = SnakeEnv(board=args.board)
     # Descobre incompatibilidades com a biblioteca antes de gastar tempo treinando.
     check_env(env)
     # Monitor gera uma linha por episódio, incluindo resultado e recompensa.
     env = Monitor(env, str(output / "train.monitor.csv"),
                   info_keywords=("score", "is_success", "reason"))
     config = {
-        "algorithm": "DQN", "size": args.size, "seed": args.seed,
+        "algorithm": "DQN", "size": args.board.square_size, "seed": args.seed,
+        "width": args.board.width, "height": args.board.height,
+        "preset": args.board.preset,
         "requested_steps": args.steps, "learning_starts": args.learning_starts,
         "threads": args.threads, "device": "cpu",
         "created_at": datetime.now(timezone.utc).isoformat(),
@@ -140,6 +180,8 @@ def train(args):
         policy_kwargs={"net_arch": [128, 128]}, seed=args.seed,
         device="cpu", verbose=1,
     )
+    # O SB3 salva atributos personalizados junto com o modelo e os checkpoints.
+    model.snake_board = {"width": args.board.width, "height": args.board.height}
     try:
         # log_interval conta episódios; save_freq conta chamadas de step neste
         # treino com um único ambiente. Os checkpoints permitem comparar fases.
@@ -167,9 +209,11 @@ def main():
     parser = argparse.ArgumentParser(description="Snake RL Lab: jogar, treinar e medir.")
     commands = parser.add_subparsers(dest="command", required=True)
     training = commands.add_parser("train", help="Treinar DQN sem janela")
-    training.add_argument("--size", type=positive, default=8)
-    training.add_argument("--steps", type=positive, default=200_000)
-    training.add_argument("--seed", type=int, default=42)
+    add_board_options(training)
+    training.add_argument("--steps", type=positive, default=200_000,
+                          help="Total de movimentos de treino, somando todas as partidas")
+    training.add_argument("--seed", type=int, default=42,
+                          help="Seed de reproducao do treino; nao e uma quantidade")
     training.add_argument("--learning-starts", type=positive, default=2000)
     training.add_argument("--threads", type=positive, default=1)
     training.add_argument("--out", type=Path)
@@ -179,27 +223,36 @@ def main():
                                       else "Assistir ao agente em uma janela")
         command.add_argument("--agent", choices=("random", "cycle", "dqn"),
                              default="cycle" if name == "watch" else "random")
-        command.add_argument("--size", type=positive, default=8)
+        add_board_options(command)
         command.add_argument("--model", type=Path)
-        command.add_argument("--seed", type=int, default=10_000)
+        command.add_argument("--seed", type=int, default=10_000,
+                             help="Seed do sorteio (padrao 10000); nao conta treinos")
         if name == "evaluate":
-            command.add_argument("--episodes", type=positive, default=100)
-            command.add_argument("--out", type=Path)
+            command.add_argument("--episodes", type=positive, default=100,
+                                 help="Quantidade de partidas de avaliacao, sem treinar")
+            command.add_argument("--out", type=Path,
+                                 help="JSON novo; sem esta opcao salva em runs/evaluations/")
         else:
             command.add_argument("--fps", type=positive, default=12)
     args = parser.parse_args()
-    if args.size < 4 or args.size % 2:
-        parser.error("--size deve ser par e maior ou igual a 4.")
+    try:
+        args.board = resolve_board(args.size, args.preset)
+        if args.command != "train" and args.agent == "cycle":
+            hamiltonian_cycle(board=args.board)  # Erro claro antes de abrir a janela.
+    except ValueError as error:
+        parser.error(str(error))
     if args.command != "train" and args.agent == "dqn" and args.model is None:
         parser.error("O agente dqn exige --model.")
     if args.command == "train":
         train(args)
     elif args.command == "evaluate":
-        report = evaluate(args.agent, args.size, args.episodes, args.seed, args.model)
+        if args.out and args.out.exists():
+            parser.error("O arquivo de saida ja existe. Escolha outro --out para preservar o historico.")
+        report = evaluate(args.agent, args.size, args.episodes, args.seed, args.model,
+                          board=args.board)
         print(json.dumps({k: v for k, v in report.items() if k != "results"}, indent=2))
-        if args.out:
-            args.out.parent.mkdir(parents=True, exist_ok=True)
-            args.out.write_text(json.dumps(report, indent=2), encoding="utf-8")
+        output = save_report(report, args.out)
+        print(f"Relatorio salvo em: {output}")
     else:
         # Treinos e avaliações não precisam de Tkinter nem de uma tela disponível.
         from snake_rl.viewer import watch

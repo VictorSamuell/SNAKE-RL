@@ -9,24 +9,25 @@ from gymnasium import spaces
 import numpy as np
 
 from snake_rl.core import SnakeGame
+from snake_rl.boards import Board
 
 
 class SnakeEnv(gym.Env):
     """Ambiente com três ações e observação que inclui a ordem inteira do corpo."""
     metadata = {"render_modes": ["ansi"], "render_fps": 12}
 
-    def __init__(self, size: int = 8, render_mode: str | None = None):
+    def __init__(self, size: int = 8, render_mode: str | None = None, *, board: Board | None = None):
         """Declara previamente os formatos de ações e observações aceitos."""
         super().__init__()
         if render_mode not in (None, "ansi"):
             raise ValueError("render_mode deve ser None ou ansi.")
-        self.game = SnakeGame(size)
+        self.game = SnakeGame(size, board=board)
         self.render_mode = render_mode
         self.action_space = spaces.Discrete(3)
-        # Três mapas com size² casas + quatro direções + um contador normalizado.
+        # Três mapas com largura × altura casas + direções + contador normalizado.
         # Todos os valores ficam entre 0 e 1; float32 é o formato usado pela rede.
         self.observation_space = spaces.Box(
-            0.0, 1.0, shape=(3 * size * size + 5,), dtype=np.float32
+            0.0, 1.0, shape=(3 * self.game.board.area + 5,), dtype=np.float32
         )
 
     def reset(self, *, seed=None, options=None):
@@ -50,16 +51,16 @@ class SnakeEnv(gym.Env):
         g = self.game
         return {"score": g.score, "length": len(g.snake), "steps": g.steps,
                 "is_success": g.reason == "win", "reason": g.reason,
-                "occupancy": len(g.snake) / g.size**2}
+                "occupancy": len(g.snake) / g.board.area}
 
     def _observation(self):
         """Codifica corpo, cabeça, fruta, direção e tempo sem comer num vetor."""
         g = self.game
-        board = np.zeros((3, g.size, g.size), dtype=np.float32)
+        board = np.zeros((3, g.height, g.width), dtype=np.float32)
         # Plano 0: cauda recebe 1/área, o próximo segmento 2/área, e assim por
         # diante. Isso distingue a ordem do corpo, não apenas casas ocupadas.
         for rank, (x, y) in enumerate(reversed(g.snake), start=1):
-            board[0, y, x] = rank / g.size**2
+            board[0, y, x] = rank / g.board.area
         # Planos 1 e 2: indicadores separados para cabeça e comida.
         x, y = g.snake[0]
         board[1, y, x] = 1
@@ -78,7 +79,7 @@ class SnakeEnv(gym.Env):
         if self.render_mode != "ansi":
             return None
         g = self.game
-        cells = [["." for _ in range(g.size)] for _ in range(g.size)]
+        cells = [["." for _ in range(g.width)] for _ in range(g.height)]
         for x, y in g.snake:
             cells[y][x] = "o"
         x, y = g.snake[0]

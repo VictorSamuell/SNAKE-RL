@@ -7,6 +7,8 @@ para a direita e y para baixo. Mesma seed e mesmas ações reproduzem a partida.
 from dataclasses import dataclass
 import random
 
+from snake_rl.boards import Board
+
 # Índices em sentido horário: cima, direita, baixo e esquerda.
 # Somar uma volta e usar módulo 4 converte uma ação relativa em direção absoluta.
 DIRECTIONS = ((0, -1), (1, 0), (0, 1), (-1, 0))
@@ -27,33 +29,50 @@ class Transition:
     reason: str
 
 
-def hamiltonian_cycle(size: int) -> list[tuple[int, int]]:
-    """Numera um ciclo que visita todas as casas de um quadrado de lado par.
+def hamiltonian_cycle(size: int = 8, *, board: Board | None = None) -> list[tuple[int, int]]:
+    """Numera um ciclo que visita todas as casas de um retângulo compatível.
 
     A primeira linha fica reservada para o retorno. Nas outras linhas, cada
     coluna é percorrida no sentido oposto ao da anterior, formando o zigue-zague.
     O último ponto é vizinho do primeiro: não repetimos a origem na lista.
     """
-    if size < 4 or size % 2:
-        raise ValueError("Use um tamanho par maior ou igual a 4.")
+    board = board or Board(size, size)
+    if not board.supports_cycle:
+        raise ValueError(
+            f"O tabuleiro {board.width}x{board.height} tem dois lados impares e nao "
+            "admite ciclo Hamiltoniano. Use --agent random ou --agent dqn; "
+            "para cycle, escolha google-small, google-large ou --size par."
+        )
+    # A construção por colunas exige largura par. Se só a altura for par,
+    # construímos no retângulo transposto e trocamos x por y ao final.
+    if board.width % 2:
+        transposed = hamiltonian_cycle(board=Board(board.height, board.width))
+        return [(y, x) for x, y in transposed]
     cycle = [(0, 0)]
-    for x in range(size):
-        rows = range(1, size) if x % 2 == 0 else range(size - 1, 0, -1)
+    for x in range(board.width):
+        rows = range(1, board.height) if x % 2 == 0 else range(board.height - 1, 0, -1)
         cycle.extend((x, y) for y in rows)
     # Fecha o percurso pela linha superior, voltando em direção à origem.
-    cycle.extend((x, 0) for x in range(size - 1, 0, -1))
+    cycle.extend((x, 0) for x in range(board.width - 1, 0, -1))
     return cycle
 
 
 class SnakeGame:
     """Estado de uma partida e suas transições, sem escolher as ações do jogador."""
 
-    def __init__(self, size: int = 8):
+    def __init__(self, size: int = 8, *, board: Board | None = None):
         """Valida o tabuleiro e cria um gerador aleatório exclusivo desta partida."""
-        hamiltonian_cycle(size)  # Restringe esta versão aos tabuleiros suportados.
-        self.size = size
+        self.board = board or Board(size, size)
+        self.width, self.height = self.board.width, self.board.height
+        self.size = self.board.square_size  # Compatibilidade com quadrados antigos.
+        # Retângulos com altura par podem ter um ciclo que começa horizontalmente.
+        # O corpo inicial precisa respeitar essa orientação. No ímpar × ímpar,
+        # o jogo continua válido, mas o jogador de ciclo não está disponível.
+        initial_path = (hamiltonian_cycle(board=self.board)[:3]
+                        if self.board.supports_cycle else [(0, 0), (0, 1), (0, 2)])
+        self._initial_snake = list(reversed(initial_path))
         # Evita episódios infinitos de agentes que circulam sem procurar comida.
-        self.max_idle_steps = 4 * size * size
+        self.max_idle_steps = 4 * self.board.area
         self.rng = random.Random()
         self.reset()
 
@@ -63,8 +82,9 @@ class SnakeGame:
             self.rng.seed(seed)
         # A lista começa pela cabeça; o último elemento é a cauda.
         # Esta posição já respeita a ordem do ciclo, necessária ao agente básico.
-        self.snake = [(0, 2), (0, 1), (0, 0)]
-        self.direction = 2
+        self.snake = self._initial_snake.copy()
+        head, neck = self.snake[:2]
+        self.direction = DIRECTIONS.index((head[0] - neck[0], head[1] - neck[1]))
         self.score = self.steps = self.idle_steps = 0
         self.done = False
         self.reason = "playing"
@@ -73,7 +93,7 @@ class SnakeGame:
     def _spawn_food(self) -> None:
         """Sorteia uniformemente uma casa livre; None significa tabuleiro cheio."""
         occupied = set(self.snake)
-        free = [(x, y) for y in range(self.size) for x in range(self.size)
+        free = [(x, y) for y in range(self.height) for x in range(self.width)
                 if (x, y) not in occupied]
         self.food = self.rng.choice(free) if free else None
 
@@ -96,7 +116,7 @@ class SnakeGame:
         # é permitido. Ao crescer, a cauda fica e todo o corpo continua ocupado.
         occupied = self.snake if growing else self.snake[:-1]
         self.steps += 1
-        if not (0 <= head[0] < self.size and 0 <= head[1] < self.size):
+        if not (0 <= head[0] < self.width and 0 <= head[1] < self.height):
             return self._finish(-1.0, "wall")
         if head in occupied:
             return self._finish(-1.0, "body")
@@ -131,9 +151,9 @@ class CycleAgent:
     Deve começar no reset padrão, com o corpo alinhado. O agente não valida
     todas as configurações possíveis do corpo nem implementa atalhos.
     """
-    def __init__(self, size: int):
+    def __init__(self, size: int = 8, *, board: Board | None = None):
         """Pré-calcula a próxima casa de cada posição, incluindo o fechamento."""
-        cycle = hamiltonian_cycle(size)
+        cycle = hamiltonian_cycle(size, board=board)
         # Consulta direta: decidir não exige buscar caminhos a cada movimento.
         self.successors = dict(zip(cycle, cycle[1:] + cycle[:1]))
 

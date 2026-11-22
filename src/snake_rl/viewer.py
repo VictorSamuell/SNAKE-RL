@@ -16,25 +16,28 @@ class Viewer:
     def __init__(self, root, args):
         """Monta a janela, associa os atalhos e prepara a primeira partida."""
         self.root, self.args = root, args
-        self.env = SnakeEnv(args.size)
+        self.env = SnakeEnv(args.size, board=getattr(args, "board", None))
+        self.board = self.env.game.board
         self.seed = args.seed
+        self.episode = 1
         self.paused = False
         self.timer = None
         # Ajusta as células ao tabuleiro para limitar a área gráfica usual.
-        self.cell = max(4, min(64, 560 // args.size))
+        self.cell = max(4, min(64, 560 // max(self.board.width, self.board.height)))
         self.margin = 16
         root.title("Snake RL Lab")
         root.configure(bg="#101827")
         root.resizable(False, False)
         tk.Label(root, text="SNAKE / RL LAB", font=("Segoe UI", 20, "bold"),
                  bg="#101827", fg="#e9f2ff").pack(padx=20, pady=(18, 3))
-        subtitle = {"cycle": "Ciclo seguro | estrategia programada",
-                    "random": "Aleatorio | referencia inicial",
-                    "dqn": "DQN | rede neural treinada"}[args.agent]
+        subtitle = {"cycle": "Ciclo seguro | sem treinamento",
+                    "random": "Aleatorio | sem treinamento",
+                    "dqn": "DQN | executando modelo salvo"}[args.agent]
+        subtitle += f"\n{self.board.preset or 'Personalizado'} | {self.board.width} x {self.board.height}"
         tk.Label(root, text=subtitle, font=("Segoe UI", 11),
                  bg="#101827", fg="#9caec7").pack()
-        extent = args.size * self.cell + 2 * self.margin
-        self.canvas = tk.Canvas(root, width=extent, height=extent,
+        self.canvas = tk.Canvas(root, width=self.board.width * self.cell + 2 * self.margin,
+                                height=self.board.height * self.cell + 2 * self.margin,
                                 bg="#101827", highlightthickness=0)
         self.canvas.pack(padx=12, pady=12)
         self.status = tk.Label(root, font=("Segoe UI", 11), bg="#101827", fg="#e9f2ff")
@@ -65,6 +68,7 @@ class Viewer:
     def restart(self, event=None):
         """Avança a seed para mostrar outra partida, preservando a pausa atual."""
         self.seed += 1
+        self.episode += 1
         self._reset()
 
     def tick(self):
@@ -80,8 +84,8 @@ class Viewer:
         """Redesenha o tabuleiro e as métricas sem mudar o estado do jogo."""
         c, g = self.canvas, self.env.game
         c.delete("all")
-        for y in range(g.size):
-            for x in range(g.size):
+        for y in range(g.height):
+            for x in range(g.width):
                 self._cell(x, y, "#192538", inset=1)
         # Corpo primeiro; a cabeça recebe destaque por cima da mesma célula.
         for x, y in reversed(g.snake):
@@ -98,8 +102,9 @@ class Viewer:
                    "timeout": "Limite sem comer", "playing": "Jogando"}[g.reason]
         if self.paused:
             outcome += " | PAUSADO"
-        self.status.configure(text=f"Frutas: {g.score}   Ocupacao: {len(g.snake)}/{g.size**2}"
-                                   f"   Passos: {g.steps}\n{outcome} | Seed: {self.seed}")
+        self.status.configure(text=f"Frutas: {g.score}   Ocupacao: {len(g.snake)}/{g.board.area}"
+                                   f"   Movimentos: {g.steps}\n{outcome} | Partida {self.episode}"
+                                   f"\nSeed do sorteio: {self.seed} (nao conta treinos)")
 
     def _cell(self, x, y, color, inset):
         """Converte coordenadas do jogo em pixels; inset cria o espaço interno."""

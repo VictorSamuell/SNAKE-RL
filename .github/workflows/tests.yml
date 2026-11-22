@@ -26,3 +26,6 @@ jobs:
       # Zero vitórias neste treino curto não é uma falha do pipeline.
       - run: snake-rl train --size 4 --steps 1200 --learning-starts 256 --out runs/ci-smoke
       - run: snake-rl evaluate --agent dqn --size 4 --model runs/ci-smoke/model.zip --episodes 3
+      # O Normal tem dois lados ímpares: valida o DQN retangular sem usar ciclo.
+      - run: snake-rl train --preset google-normal --steps 300 --learning-starts 64 --out runs/ci-google-normal
+      - run: snake-rl evaluate --preset google-normal --agent dqn --model runs/ci-google-normal/model.zip --episodes 3
