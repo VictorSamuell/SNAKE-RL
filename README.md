@@ -219,6 +219,13 @@ Esta pasta tem seu próprio repositório Git local e histórico de commits, sepa
 
 Nesta instalação, o Git do bot ignora `/snake-rl/` por meio de sua configuração local `.git/info/exclude`. Essa exclusão não altera os arquivos versionados do bot nem o controle de versão interno do Snake.
 
+No VS Code, abra a pasta `snake-rl` como projeto. O arquivo `.vscode/settings.json`
+impede a abertura automática de repositórios das pastas superiores e inclui o
+repositório atual na busca. Se uma janela já aberta ainda mostrar os commits do
+Telegram, execute **Developer: Reload Window** pela paleta (`Ctrl+Shift+P`).
+Na barra inferior deve aparecer a branch do Snake, atualmente `codex/initial-lab`.
+Não é necessário remover remotos, apagar `.git` ou reescrever o histórico.
+
 O workflow interno será executado quando este repositório for publicado no GitHub; ele não é um workflow do bot. `.venv/` e `runs/` ficam fora do controle de versão. Se mover o projeto, recrie o ambiente virtual no novo caminho, pois a instalação editável e os executáveis podem guardar caminhos absolutos. Escolha a licença antes da publicação.
 
 Referências: [Gymnasium: ambientes próprios](https://gymnasium.farama.org/introduction/create_custom_env/) · [Stable-Baselines3: DQN](https://stable-baselines3.readthedocs.io/en/master/modules/dqn.html).
