@@ -87,5 +87,7 @@ documento comprovam abertura, captura, análise inicial e controle de teclado.
 O [rastreador e reprodutor de decisões](RASTREAMENTO.md) já reconstrói corpo,
 direção e crescimento a partir de detecções completas, verifica consistência e
 gera o vetor do modelo. O teste com o modelo 4×4 salvo é offline e usa dados
-sintéticos declarados. O detector que deve fornecer essas posições a partir
-dos pixels reais e o laço de controle online ainda não estão conectados.
+sintéticos declarados. A [ponte visual experimental](VISAO-COMPUTACIONAL.md)
+agora liga pixels aceitos ao rastreador e registra nove novas capturas reais.
+Todas foram recusadas por ambiguidade do corpo; falta calibrar a interpolação
+e implementar o laço de controle online.

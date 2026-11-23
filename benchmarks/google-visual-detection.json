@@ -1,0 +1,598 @@
+{
+  "source": "real_google_screenshots",
+  "control": "one_programmed_Right_key_no_DQN",
+  "score_source": "supplied_from_visible_score_0_not_OCR",
+  "timestamps": "relative_capture_end_times_not_game_ticks; initial_frame_time_is_reference_only",
+  "total_images": 9,
+  "accepted_frames": 0,
+  "reports": [
+    {
+      "source_image": "docs/images/google/03-deteccao-inicial.jpg",
+      "schema_version": 1,
+      "mode": "experimental_pixels_no_keyboard",
+      "board": {
+        "width": 17,
+        "height": 15,
+        "preset": "google-normal"
+      },
+      "arena_pixels": [
+        255,
+        220,
+        595,
+        525
+      ],
+      "timestamp": 0.0,
+      "score_supplied": 0,
+      "initial_length_assumption": 3,
+      "accepted": false,
+      "ready_for_dqn": false,
+      "reasons": [
+        "partial_body_cells",
+        "body_length_score_mismatch"
+      ],
+      "eye_pairs": [
+        {
+          "center_cells": [
+            3.5761904761904764,
+            7.466830870279146
+          ],
+          "direction_candidate": 1
+        }
+      ],
+      "head_candidate": [
+        3,
+        7
+      ],
+      "occupied_candidates": [
+        [
+          2,
+          7
+        ],
+        [
+          3,
+          7
+        ]
+      ],
+      "partial_cells": [
+        [
+          1,
+          7
+        ],
+        [
+          4,
+          7
+        ]
+      ],
+      "food_candidates": [
+        [
+          12,
+          7
+        ]
+      ]
+    },
+    {
+      "source_image": "docs/images/google/04-movimento-00.jpg",
+      "schema_version": 1,
+      "mode": "experimental_pixels_no_keyboard",
+      "board": {
+        "width": 17,
+        "height": 15,
+        "preset": "google-normal"
+      },
+      "arena_pixels": [
+        255,
+        220,
+        595,
+        525
+      ],
+      "timestamp": 0.027,
+      "score_supplied": 0,
+      "initial_length_assumption": 3,
+      "accepted": false,
+      "ready_for_dqn": false,
+      "reasons": [
+        "head_between_cells",
+        "partial_body_cells",
+        "body_length_score_mismatch"
+      ],
+      "eye_pairs": [
+        {
+          "center_cells": [
+            3.7245050829320494,
+            7.462048016016846
+          ],
+          "direction_candidate": 1
+        }
+      ],
+      "head_candidate": [
+        3,
+        7
+      ],
+      "occupied_candidates": [
+        [
+          2,
+          7
+        ],
+        [
+          3,
+          7
+        ]
+      ],
+      "partial_cells": [
+        [
+          1,
+          7
+        ],
+        [
+          4,
+          7
+        ]
+      ],
+      "food_candidates": [
+        [
+          12,
+          7
+        ]
+      ]
+    },
+    {
+      "source_image": "docs/images/google/04-movimento-01.jpg",
+      "schema_version": 1,
+      "mode": "experimental_pixels_no_keyboard",
+      "board": {
+        "width": 17,
+        "height": 15,
+        "preset": "google-normal"
+      },
+      "arena_pixels": [
+        255,
+        220,
+        595,
+        525
+      ],
+      "timestamp": 0.056,
+      "score_supplied": 0,
+      "initial_length_assumption": 3,
+      "accepted": false,
+      "ready_for_dqn": false,
+      "reasons": [
+        "head_between_cells",
+        "partial_body_cells",
+        "body_length_score_mismatch"
+      ],
+      "eye_pairs": [
+        {
+          "center_cells": [
+            3.8868677905944984,
+            7.460359361135758
+          ],
+          "direction_candidate": 1
+        }
+      ],
+      "head_candidate": [
+        3,
+        7
+      ],
+      "occupied_candidates": [
+        [
+          2,
+          7
+        ],
+        [
+          3,
+          7
+        ]
+      ],
+      "partial_cells": [
+        [
+          1,
+          7
+        ],
+        [
+          4,
+          7
+        ]
+      ],
+      "food_candidates": [
+        [
+          12,
+          7
+        ]
+      ]
+    },
+    {
+      "source_image": "docs/images/google/04-movimento-02.jpg",
+      "schema_version": 1,
+      "mode": "experimental_pixels_no_keyboard",
+      "board": {
+        "width": 17,
+        "height": 15,
+        "preset": "google-normal"
+      },
+      "arena_pixels": [
+        255,
+        220,
+        595,
+        525
+      ],
+      "timestamp": 0.085,
+      "score_supplied": 0,
+      "initial_length_assumption": 3,
+      "accepted": false,
+      "ready_for_dqn": false,
+      "reasons": [
+        "head_between_cells",
+        "partial_body_cells"
+      ],
+      "eye_pairs": [
+        {
+          "center_cells": [
+            4.041459627329193,
+            7.462267080745341
+          ],
+          "direction_candidate": 1
+        }
+      ],
+      "head_candidate": [
+        4,
+        7
+      ],
+      "occupied_candidates": [
+        [
+          2,
+          7
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          4,
+          7
+        ]
+      ],
+      "partial_cells": [
+        [
+          1,
+          7
+        ]
+      ],
+      "food_candidates": [
+        [
+          12,
+          7
+        ]
+      ]
+    },
+    {
+      "source_image": "docs/images/google/04-movimento-03.jpg",
+      "schema_version": 1,
+      "mode": "experimental_pixels_no_keyboard",
+      "board": {
+        "width": 17,
+        "height": 15,
+        "preset": "google-normal"
+      },
+      "arena_pixels": [
+        255,
+        220,
+        595,
+        525
+      ],
+      "timestamp": 0.113,
+      "score_supplied": 0,
+      "initial_length_assumption": 3,
+      "accepted": false,
+      "ready_for_dqn": false,
+      "reasons": [
+        "head_between_cells",
+        "partial_body_cells"
+      ],
+      "eye_pairs": [
+        {
+          "center_cells": [
+            4.3541925465838505,
+            7.463354037267081
+          ],
+          "direction_candidate": 1
+        }
+      ],
+      "head_candidate": [
+        4,
+        7
+      ],
+      "occupied_candidates": [
+        [
+          2,
+          7
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          4,
+          7
+        ]
+      ],
+      "partial_cells": [
+        [
+          1,
+          7
+        ],
+        [
+          5,
+          7
+        ]
+      ],
+      "food_candidates": [
+        [
+          12,
+          7
+        ]
+      ]
+    },
+    {
+      "source_image": "docs/images/google/04-movimento-04.jpg",
+      "schema_version": 1,
+      "mode": "experimental_pixels_no_keyboard",
+      "board": {
+        "width": 17,
+        "height": 15,
+        "preset": "google-normal"
+      },
+      "arena_pixels": [
+        255,
+        220,
+        595,
+        525
+      ],
+      "timestamp": 0.143,
+      "score_supplied": 0,
+      "initial_length_assumption": 3,
+      "accepted": false,
+      "ready_for_dqn": false,
+      "reasons": [
+        "partial_body_cells"
+      ],
+      "eye_pairs": [
+        {
+          "center_cells": [
+            4.517305259182324,
+            7.465268624303654
+          ],
+          "direction_candidate": 1
+        }
+      ],
+      "head_candidate": [
+        4,
+        7
+      ],
+      "occupied_candidates": [
+        [
+          2,
+          7
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          4,
+          7
+        ]
+      ],
+      "partial_cells": [
+        [
+          1,
+          7
+        ],
+        [
+          5,
+          7
+        ]
+      ],
+      "food_candidates": [
+        [
+          12,
+          7
+        ]
+      ]
+    },
+    {
+      "source_image": "docs/images/google/04-movimento-05.jpg",
+      "schema_version": 1,
+      "mode": "experimental_pixels_no_keyboard",
+      "board": {
+        "width": 17,
+        "height": 15,
+        "preset": "google-normal"
+      },
+      "arena_pixels": [
+        255,
+        220,
+        595,
+        525
+      ],
+      "timestamp": 0.174,
+      "score_supplied": 0,
+      "initial_length_assumption": 3,
+      "accepted": false,
+      "ready_for_dqn": false,
+      "reasons": [
+        "head_between_cells",
+        "partial_body_cells"
+      ],
+      "eye_pairs": [
+        {
+          "center_cells": [
+            4.674697699304441,
+            7.4623506331371505
+          ],
+          "direction_candidate": 1
+        }
+      ],
+      "head_candidate": [
+        4,
+        7
+      ],
+      "occupied_candidates": [
+        [
+          2,
+          7
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          4,
+          7
+        ]
+      ],
+      "partial_cells": [
+        [
+          1,
+          7
+        ],
+        [
+          5,
+          7
+        ]
+      ],
+      "food_candidates": [
+        [
+          12,
+          7
+        ]
+      ]
+    },
+    {
+      "source_image": "docs/images/google/04-movimento-06.jpg",
+      "schema_version": 1,
+      "mode": "experimental_pixels_no_keyboard",
+      "board": {
+        "width": 17,
+        "height": 15,
+        "preset": "google-normal"
+      },
+      "arena_pixels": [
+        255,
+        220,
+        595,
+        525
+      ],
+      "timestamp": 0.205,
+      "score_supplied": 0,
+      "initial_length_assumption": 3,
+      "accepted": false,
+      "ready_for_dqn": false,
+      "reasons": [
+        "head_between_cells",
+        "body_length_score_mismatch"
+      ],
+      "eye_pairs": [
+        {
+          "center_cells": [
+            5.027848150225299,
+            7.4612098474153425
+          ],
+          "direction_candidate": 1
+        }
+      ],
+      "head_candidate": [
+        5,
+        7
+      ],
+      "occupied_candidates": [
+        [
+          2,
+          7
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          5,
+          7
+        ]
+      ],
+      "partial_cells": [],
+      "food_candidates": [
+        [
+          12,
+          7
+        ]
+      ]
+    },
+    {
+      "source_image": "docs/images/google/04-movimento-07.jpg",
+      "schema_version": 1,
+      "mode": "experimental_pixels_no_keyboard",
+      "board": {
+        "width": 17,
+        "height": 15,
+        "preset": "google-normal"
+      },
+      "arena_pixels": [
+        255,
+        220,
+        595,
+        525
+      ],
+      "timestamp": 0.237,
+      "score_supplied": 0,
+      "initial_length_assumption": 3,
+      "accepted": false,
+      "ready_for_dqn": false,
+      "reasons": [
+        "head_between_cells",
+        "partial_body_cells"
+      ],
+      "eye_pairs": [
+        {
+          "center_cells": [
+            5.184156243142418,
+            7.462363903377728
+          ],
+          "direction_candidate": 1
+        }
+      ],
+      "head_candidate": [
+        5,
+        7
+      ],
+      "occupied_candidates": [
+        [
+          3,
+          7
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          5,
+          7
+        ]
+      ],
+      "partial_cells": [
+        [
+          2,
+          7
+        ]
+      ],
+      "food_candidates": [
+        [
+          12,
+          7
+        ]
+      ]
+    }
+  ]
+}

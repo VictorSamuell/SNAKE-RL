@@ -1,9 +1,10 @@
 # Rastreamento e reprodução de decisões
 
 Esta etapa conecta **detecções discretas confirmadas** ao formato do DQN.
-Ainda não conecta automaticamente as frações de cor da imagem a essas detecções.
-Essa distinção impede que estimativas ambíguas de pixels sejam tratadas como
-posições e ordem do corpo já conhecidas.
+A ponte experimental `VisualTracker` agora conecta detecções aceitas por pixels
+ao rastreador. Ela funciona nos testes sintéticos; as capturas reais coletadas
+ainda são recusadas por ambiguidade do corpo. Veja os resultados e os limites
+em [Visão computacional](VISAO-COMPUTACIONAL.md).
 
 ## Fluxo implementado
 
@@ -84,6 +85,6 @@ novo. Ao encontrar inconsistência, a execução grava o bloqueio e sai com cód
 - Resultado: [tracking-replay-model4x4.json](../benchmarks/tracking-replay-model4x4.json).
 
 Esses testes validam lógica e formato de entrada, não visão em tempo real.
-O próximo componente é um detector temporal de cabeça e células a partir de
-capturas reais, seguido da calibração do transporte de teclado. Os prints do
-teste anterior continuam sendo as únicas evidências de interação real com Google.
+A etapa seguinte de [visão computacional](VISAO-COMPUTACIONAL.md) acrescenta
+nove capturas reais e um detector experimental. Falta resolver a interpolação
+do corpo e calibrar o transporte de teclado para obter controle autônomo.

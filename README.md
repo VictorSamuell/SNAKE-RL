@@ -194,6 +194,10 @@ devem ser promovidos a `benchmarks/`.
 
 ## Estrutura
 
+Integração visual em andamento: [detector por pixels, capturas reais e
+limites medidos](docs/VISAO-COMPUTACIONAL.md). A leitura do corpo no Google
+ainda é ambígua; os testes sintéticos não representam uma partida autônoma.
+
 ```text
 src/snake_rl/core.py     Regras independentes de bibliotecas de IA
 src/snake_rl/boards.py   Dimensões, presets e compatibilidade com ciclos
