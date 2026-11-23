@@ -50,10 +50,14 @@ class SnakeTracker:
         self.idle_steps = 0
         self.moves = 0
 
-    def _fail(self, reason):
-        """Invalida a autorização de agir, preservando o último estado aceito."""
+    def invalidate(self, reason):
+        """Revoga o estado quando o detector não consegue entregar um novo Frame."""
         self.synced = False
         self.reason = reason
+
+    def _fail(self, reason):
+        """Invalida a autorização de agir, preservando o último estado aceito."""
+        self.invalidate(reason)
         raise TrackingLost(reason)
 
     def _validate_frame(self, frame):
