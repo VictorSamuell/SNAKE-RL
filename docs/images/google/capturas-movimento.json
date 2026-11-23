@@ -1,0 +1,42 @@
+[
+  {
+    "file": "04-movimento-00.jpg",
+    "start_ms": 1795400400388,
+    "end_ms": 1795400400415
+  },
+  {
+    "file": "04-movimento-01.jpg",
+    "start_ms": 1795400400416,
+    "end_ms": 1795400400444
+  },
+  {
+    "file": "04-movimento-02.jpg",
+    "start_ms": 1795400400445,
+    "end_ms": 1795400400473
+  },
+  {
+    "file": "04-movimento-03.jpg",
+    "start_ms": 1795400400474,
+    "end_ms": 1795400400501
+  },
+  {
+    "file": "04-movimento-04.jpg",
+    "start_ms": 1795400400501,
+    "end_ms": 1795400400531
+  },
+  {
+    "file": "04-movimento-05.jpg",
+    "start_ms": 1795400400532,
+    "end_ms": 1795400400562
+  },
+  {
+    "file": "04-movimento-06.jpg",
+    "start_ms": 1795400400563,
+    "end_ms": 1795400400593
+  },
+  {
+    "file": "04-movimento-07.jpg",
+    "start_ms": 1795400400594,
+    "end_ms": 1795400400625
+  }
+]
