@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "method": "calibrated_white_digit_templates",
+  "capture_size": [
+    1105,
+    893
+  ],
+  "rect": [
+    286,
+    145,
+    64,
+    32
+  ],
+  "white_threshold": 170,
+  "matching": "exact_binary_mask",
+  "label_basis": "Inspecao visual manual dos prints 000 (zero) e 017 (um). Somente estes dois digitos foram calibrados; nao usar score_after como rotulo.",
+  "calibration_samples": [
+    {
+      "image": "../docs/images/google/continuous-01/000.jpg",
+      "score": 0,
+      "sha256": "07858b8f060b88f2807890a7cef39e74b60c9252b61a6ea015b1d64cea14d245"
+    },
+    {
+      "image": "../docs/images/google/continuous-01/017.jpg",
+      "score": 1,
+      "sha256": "2adabe824a5b8d5d5998c2a5f24a003c4dc037817c4707c20de5366c88953d28"
+    }
+  ],
+  "supported_digits": [
+    "0",
+    "1"
+  ],
+  "templates": {
+    "0": [
+      [
+        "0001111000",
+        "0011011100",
+        "0110000110",
+        "0110000110",
+        "1100000010",
+        "1100000010",
+        "1100000010",
+        "1100000011",
+        "1100000011",
+        "1100000011",
+        "1100000011",
+        "0110000110",
+        "0110000110",
+        "0011111100",
+        "0001111000"
+      ]
+    ],
+    "1": [
+      [
+        "00011",
+        "00011",
+        "00111",
+        "11111",
+        "11011",
+        "10011",
+        "00011",
+        "00011",
+        "00011",
+        "00011",
+        "00011",
+        "00011",
+        "00011",
+        "00011",
+        "00011"
+      ]
+    ]
+  }
+}

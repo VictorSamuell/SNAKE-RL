@@ -1,0 +1,9 @@
+{
+  "label_basis": "Inspecao visual manual dos prints 000 (zero) e 017 (um). Somente estes dois digitos foram calibrados; nao usar score_after como rotulo.",
+  "rect": [286, 145, 64, 32],
+  "white_threshold": 170,
+  "samples": [
+    {"image": "../docs/images/google/continuous-01/000.jpg", "score": 0},
+    {"image": "../docs/images/google/continuous-01/017.jpg", "score": 1}
+  ]
+}
