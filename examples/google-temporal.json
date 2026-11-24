@@ -1,0 +1,75 @@
+{
+  "source": "real_google_images_with_manual_initial_hypothesis",
+  "initial_body_basis": "Hipotese manual [(3,7),(2,7),(1,7)], nao confirmada pela logica do Google. Replay experimental, sem teclado.",
+  "timing_basis": "Tempos relativos do fim das oito capturas. Tempo inicial zero convencional; intervalo ate a imagem inicial nao foi medido.",
+  "width": 17,
+  "height": 15,
+  "rect": [
+    255,
+    220,
+    595,
+    525
+  ],
+  "initial_body": [
+    [
+      3,
+      7
+    ],
+    [
+      2,
+      7
+    ],
+    [
+      1,
+      7
+    ]
+  ],
+  "initial_idle_steps": 0,
+  "frames": [
+    {
+      "image": "../docs/images/google/03-deteccao-inicial.jpg",
+      "timestamp": 0,
+      "score": 0
+    },
+    {
+      "image": "../docs/images/google/04-movimento-00.jpg",
+      "timestamp": 0.027,
+      "score": 0
+    },
+    {
+      "image": "../docs/images/google/04-movimento-01.jpg",
+      "timestamp": 0.056,
+      "score": 0
+    },
+    {
+      "image": "../docs/images/google/04-movimento-02.jpg",
+      "timestamp": 0.085,
+      "score": 0
+    },
+    {
+      "image": "../docs/images/google/04-movimento-03.jpg",
+      "timestamp": 0.113,
+      "score": 0
+    },
+    {
+      "image": "../docs/images/google/04-movimento-04.jpg",
+      "timestamp": 0.143,
+      "score": 0
+    },
+    {
+      "image": "../docs/images/google/04-movimento-05.jpg",
+      "timestamp": 0.174,
+      "score": 0
+    },
+    {
+      "image": "../docs/images/google/04-movimento-06.jpg",
+      "timestamp": 0.205,
+      "score": 0
+    },
+    {
+      "image": "../docs/images/google/04-movimento-07.jpg",
+      "timestamp": 0.237,
+      "score": 0
+    }
+  ]
+}
