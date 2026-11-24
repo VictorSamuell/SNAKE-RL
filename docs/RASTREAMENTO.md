@@ -1,5 +1,9 @@
 # Rastreamento e reprodução de decisões
 
+Para a reconstrução a partir de sequências de pixels, veja também a
+[leitura temporal calibrada](LEITURA-TEMPORAL.md), com replay das capturas reais
+e testes de espera, curvas e crescimento em imagens sintéticas.
+
 Esta etapa conecta **detecções discretas confirmadas** ao formato do DQN.
 A ponte experimental `VisualTracker` agora conecta detecções aceitas por pixels
 ao rastreador. Ela funciona nos testes sintéticos; as capturas reais coletadas

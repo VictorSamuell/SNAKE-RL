@@ -91,3 +91,8 @@ sintéticos declarados. A [ponte visual experimental](VISAO-COMPUTACIONAL.md)
 agora liga pixels aceitos ao rastreador e registra nove novas capturas reais.
 Todas foram recusadas por ambiguidade do corpo; falta calibrar a interpolação
 e implementar o laço de controle online.
+
+A [leitura temporal calibrada](LEITURA-TEMPORAL.md) já reconstrói um movimento
+nessa sequência sob uma hipótese inicial manual. O relatório diferencia
+interpolação de movimento confirmado; ainda falta validar a calibração e
+curvas/crescimento em capturas contínuas reais antes do controle online.

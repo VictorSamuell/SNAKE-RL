@@ -1,5 +1,9 @@
 # Dos pixels ao rastreador
 
+Continuação: a [leitura temporal calibrada](LEITURA-TEMPORAL.md) processa esses
+prints em sequência e reconstrói um movimento sob uma hipótese inicial explícita.
+O detector estrito de imagens isoladas descrito abaixo permanece inalterado.
+
 O módulo `vision.py` identifica **candidatos** à cabeça, direção, corpo e maçã
 na aparência azul padrão. `VisualTracker` conecta uma detecção aceita ao
 `SnakeTracker`. Esta versão ainda não consegue reconstruir o corpo nas capturas

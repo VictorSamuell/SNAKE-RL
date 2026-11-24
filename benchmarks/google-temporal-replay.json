@@ -1,0 +1,274 @@
+{
+  "schema_version": 1,
+  "mode": "calibrated_image_replay_no_keyboard",
+  "source": "real_google_images_with_manual_initial_hypothesis",
+  "initial_body_basis": "Hipotese manual [(3,7),(2,7),(1,7)], nao confirmada pela logica do Google. Replay experimental, sem teclado.",
+  "timing_basis": "Tempos relativos do fim das oito capturas. Tempo inicial zero convencional; intervalo ate a imagem inicial nao foi medido.",
+  "board": {
+    "width": 17,
+    "height": 15
+  },
+  "rect": [
+    255,
+    220,
+    595,
+    525
+  ],
+  "input_frames": 9,
+  "processed_frames": 9,
+  "blocked": false,
+  "events": [
+    {
+      "image": "../docs/images/google/03-deteccao-inicial.jpg",
+      "timestamp": 0,
+      "status": "initialized",
+      "moves": 0,
+      "body_hypothesis": [
+        [
+          3,
+          7
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          1,
+          7
+        ]
+      ],
+      "eye_center_cells": [
+        3.5761904761904764,
+        7.466830870279146
+      ],
+      "progress_cells": null,
+      "observation_available": true,
+      "decision_due": false,
+      "ready_for_online_control": false
+    },
+    {
+      "image": "../docs/images/google/04-movimento-00.jpg",
+      "timestamp": 0.027,
+      "status": "duplicate_frame",
+      "moves": 0,
+      "body_hypothesis": [
+        [
+          3,
+          7
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          1,
+          7
+        ]
+      ],
+      "eye_center_cells": [
+        3.7245050829320494,
+        7.462048016016846
+      ],
+      "progress_cells": 0.14831460674157304,
+      "observation_available": true,
+      "decision_due": false,
+      "ready_for_online_control": false
+    },
+    {
+      "image": "../docs/images/google/04-movimento-01.jpg",
+      "timestamp": 0.056,
+      "status": "interpolating",
+      "moves": 0,
+      "body_hypothesis": [
+        [
+          3,
+          7
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          1,
+          7
+        ]
+      ],
+      "eye_center_cells": [
+        3.8868677905944984,
+        7.460359361135758
+      ],
+      "progress_cells": 0.310677314404022,
+      "observation_available": false,
+      "decision_due": false,
+      "ready_for_online_control": false
+    },
+    {
+      "image": "../docs/images/google/04-movimento-02.jpg",
+      "timestamp": 0.085,
+      "status": "interpolating",
+      "moves": 0,
+      "body_hypothesis": [
+        [
+          3,
+          7
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          1,
+          7
+        ]
+      ],
+      "eye_center_cells": [
+        4.041459627329193,
+        7.462267080745341
+      ],
+      "progress_cells": 0.46526915113871636,
+      "observation_available": false,
+      "decision_due": false,
+      "ready_for_online_control": false
+    },
+    {
+      "image": "../docs/images/google/04-movimento-03.jpg",
+      "timestamp": 0.113,
+      "status": "interpolating",
+      "moves": 0,
+      "body_hypothesis": [
+        [
+          3,
+          7
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          1,
+          7
+        ]
+      ],
+      "eye_center_cells": [
+        4.3541925465838505,
+        7.463354037267081
+      ],
+      "progress_cells": 0.7780020703933741,
+      "observation_available": false,
+      "decision_due": false,
+      "ready_for_online_control": false
+    },
+    {
+      "image": "../docs/images/google/04-movimento-04.jpg",
+      "timestamp": 0.143,
+      "status": "interpolating",
+      "moves": 0,
+      "body_hypothesis": [
+        [
+          3,
+          7
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          1,
+          7
+        ]
+      ],
+      "eye_center_cells": [
+        4.517305259182324,
+        7.465268624303654
+      ],
+      "progress_cells": 0.9411147829918476,
+      "observation_available": false,
+      "decision_due": false,
+      "ready_for_online_control": false
+    },
+    {
+      "image": "../docs/images/google/04-movimento-05.jpg",
+      "timestamp": 0.174,
+      "status": "move_confirmed",
+      "moves": 1,
+      "body_hypothesis": [
+        [
+          4,
+          7
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          2,
+          7
+        ]
+      ],
+      "eye_center_cells": [
+        4.674697699304441,
+        7.4623506331371505
+      ],
+      "progress_cells": 1.0985072231139643,
+      "observation_available": true,
+      "decision_due": true,
+      "ready_for_online_control": false
+    },
+    {
+      "image": "../docs/images/google/04-movimento-06.jpg",
+      "timestamp": 0.205,
+      "status": "interpolating",
+      "moves": 1,
+      "body_hypothesis": [
+        [
+          4,
+          7
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          2,
+          7
+        ]
+      ],
+      "eye_center_cells": [
+        5.027848150225299,
+        7.4612098474153425
+      ],
+      "progress_cells": 0.4516576740348235,
+      "observation_available": false,
+      "decision_due": false,
+      "ready_for_online_control": false
+    },
+    {
+      "image": "../docs/images/google/04-movimento-07.jpg",
+      "timestamp": 0.237,
+      "status": "interpolating",
+      "moves": 1,
+      "body_hypothesis": [
+        [
+          4,
+          7
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          2,
+          7
+        ]
+      ],
+      "eye_center_cells": [
+        5.184156243142418,
+        7.462363903377728
+      ],
+      "progress_cells": 0.607965766951942,
+      "observation_available": false,
+      "decision_due": false,
+      "ready_for_online_control": false
+    }
+  ]
+}

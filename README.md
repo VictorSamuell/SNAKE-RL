@@ -194,9 +194,10 @@ devem ser promovidos a `benchmarks/`.
 
 ## Estrutura
 
-Integração visual em andamento: [detector por pixels, capturas reais e
-limites medidos](docs/VISAO-COMPUTACIONAL.md). A leitura do corpo no Google
-ainda é ambígua; os testes sintéticos não representam uma partida autônoma.
+Integração visual em andamento: [detector por pixels](docs/VISAO-COMPUTACIONAL.md)
+e [reconstrução temporal calibrada](docs/LEITURA-TEMPORAL.md). O novo replay
+reconstrói um movimento nas capturas reais, condicionado a uma hipótese inicial
+declarada. Ainda não representa uma partida autônoma no Google.
 
 ```text
 src/snake_rl/core.py     Regras independentes de bibliotecas de IA
