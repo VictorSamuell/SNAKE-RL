@@ -49,7 +49,7 @@ def audit_timing(records, max_gap=.20):
             "gap_violations": issues}
 
 
-def audit_capture(document, base_dir, board, rect, max_gap=.20):
+def audit_capture(document, base_dir, board, rect, max_gap=.20, *, score_profile=None):
     """Analisa todos os prints, inclusive após lacunas, apenas para diagnóstico."""
     from PIL import Image
     timing = audit_timing(document["records"], max_gap)
@@ -60,13 +60,20 @@ def audit_capture(document, base_dir, board, rect, max_gap=.20):
         # O zero é apenas argumento exigido pelo detector estático: não usamos
         # sua validação de comprimento/placar nem emitimos um Frame nesta auditoria.
         detection = detect_frame(rgb, rect, board, timestamp=record["end"], score=0).report
-        events.append({"image": record["image"], "capture_start": record["start"],
+        event = {"image": record["image"], "capture_start": record["start"],
                        "capture_end": record["end"], "score_after": record["score_after"],
                        "score_read_end": record.get("score_read_end"),
                        "score_synchronized_with_pixels": False,
                        "eye_pairs": detection["eye_pairs"],
                        "food_candidates": detection["food_candidates"],
-                       "ready_for_online_control": False})
+                       "ready_for_online_control": False}
+        if score_profile is not None:
+            from snake_rl.scoreboard import read_score
+            reading = read_score(rgb, score_profile, max_score=board.area-3)
+            event.update(pixel_score=reading,
+                         score_after_disagrees=(reading["value"] != record["score_after"]
+                                                if reading["accepted"] else None))
+        events.append(event)
     return {"schema_version": 1, "mode": "capture_diagnostics_no_tracking_no_keyboard",
             "source": document["source"], "clock": document["clock"],
             "board": {"width": board.width, "height": board.height}, "rect": list(rect),
@@ -82,10 +89,16 @@ def main():
     parser.add_argument("--rect", nargs=4, required=True, type=int)
     parser.add_argument("--preset", choices=PRESETS, default="google-normal")
     parser.add_argument("--max-gap", type=float, default=.20)
+    parser.add_argument("--score-profile", type=Path)
     parser.add_argument("--out", required=True, type=Path)
     args = parser.parse_args()
     document = json.loads(args.capture.read_text(encoding="utf-8"))
-    report = audit_capture(document, args.capture.parent, PRESETS[args.preset], args.rect, args.max_gap)
+    profile = (json.loads(args.score_profile.read_text(encoding="utf-8"))
+               if args.score_profile else None)
+    report = audit_capture(document, args.capture.parent, PRESETS[args.preset], args.rect,
+                           args.max_gap, score_profile=profile)
+    if profile is not None:
+        report["score_profile"] = args.score_profile.as_posix()
     report["source_capture"] = args.capture.as_posix()
     args.out.parent.mkdir(parents=True, exist_ok=True)
     with args.out.open("x", encoding="utf-8") as output:

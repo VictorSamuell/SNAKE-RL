@@ -22,7 +22,7 @@ from snake_rl.vision import _eye_pairs
 class TemporalVision:
     """Mantém uma hipótese calibrada e impede decisões durante a interpolação."""
 
-    def __init__(self, board, rect, max_capture_gap=.20, max_pending_seconds=.35):
+    def __init__(self, board, rect, max_capture_gap=.20, max_pending_seconds=.35, *, score_profile=None):
         """Separa atraso entre capturas do prazo para confirmar um estado discreto."""
         if any(not math.isfinite(v) or v <= 0 for v in (max_capture_gap, max_pending_seconds)):
             raise ValueError("Os limites de tempo devem ser positivos e finitos.")
@@ -35,6 +35,19 @@ class TemporalVision:
         self.offset = None
         self.last_position = None
         self.last_direction = None
+        self.score_profile = score_profile
+
+    def _resolve_score(self, rgb, supplied):
+        """Com perfil ativo, só aceita placar dos pixels; não recorre ao valor posterior."""
+        if self.score_profile is None:
+            return supplied
+        if supplied is not None:
+            self._fail("external_score_conflicts_with_pixel_mode")
+        from snake_rl.scoreboard import read_score
+        reading = read_score(rgb, self.score_profile, max_score=self.board.area-3)
+        if not reading["accepted"]:
+            self._fail("unreadable_pixel_score:" + reading["reason"])
+        return reading["value"]
 
     def _fail(self, reason):
         """Revoga também o acesso ao vetor antigo quando perde a calibração."""
@@ -84,12 +97,13 @@ class TemporalVision:
                 if cell not in spill or fraction > .45:
                     self._fail("unexplained_blue_pixels")
 
-    def initialize(self, rgb, *, timestamp, score, ordered_body, idle_steps=0, clear=True):
+    def initialize(self, rgb, *, timestamp, score=None, ordered_body, idle_steps=0, clear=True):
         """Calibra olhos contra um corpo inicial declarado pelo operador ou fixture."""
         self.settled = False
         self._tracker.invalidate("initializing")
         self.last_capture = None
         try:
+            score = self._resolve_score(rgb, score)
             eyes, food, fractions = self._read(rgb, timestamp, score, clear)
             body = tuple(tuple(point) for point in ordered_body)
             if not body:
@@ -122,14 +136,17 @@ class TemporalVision:
                 "eye_center_cells": eyes["center_cells"], "progress_cells": progress,
                 "observation_available": self.settled,
                 "decision_due": status == "move_confirmed" and not self._tracker.won,
+                "score_source": "same_image_pixels" if self.score_profile is not None else "supplied",
+                "last_confirmed_score": self._tracker.last_frame.score,
                 "ready_for_online_control": False}
 
-    def observe(self, rgb, *, timestamp, score, clear=True):
+    def observe(self, rgb, *, timestamp, score=None, clear=True):
         """Confirma no máximo um passo; interpolação suspende acesso à observação."""
         self.settled = False
         try:
             if not self._tracker.synced:
                 self._fail("explicit_reinitialization_required")
+            score = self._resolve_score(rgb, score)
             if (not math.isfinite(timestamp) or timestamp <= self.last_capture
                     or timestamp-self.last_capture > self.max_capture_gap):
                 self._fail("invalid_capture_interval")
@@ -178,7 +195,7 @@ class TemporalVision:
         return self._tracker.observation()
 
 
-def replay_images(document, base_dir):
+def replay_images(document, base_dir, *, score_profile=None):
     """Reproduz imagens de um manifesto com procedência e calibração explícitas."""
     from PIL import Image
     if not document.get("source") or not document.get("initial_body_basis") or not document["frames"]:
@@ -186,14 +203,15 @@ def replay_images(document, base_dir):
     board = Board(document["width"], document["height"])
     tracker = TemporalVision(board, document["rect"],
                              document.get("max_capture_gap", .20),
-                             document.get("max_pending_seconds", .35))
+                             document.get("max_pending_seconds", .35), score_profile=score_profile)
     events = []
     for index, record in enumerate(document["frames"]):
         event = {"image": record["image"], "timestamp": record["timestamp"]}
         try:
             with Image.open(Path(base_dir)/record["image"]) as capture:
                 rgb = np.asarray(capture.convert("RGB"))
-            kwargs = {"timestamp": record["timestamp"], "score": record["score"],
+            kwargs = {"timestamp": record["timestamp"],
+                      "score": None if score_profile is not None else record["score"],
                       "clear": record.get("clear", True)}
             if index == 0:
                 result = tracker.initialize(rgb, **kwargs, ordered_body=document["initial_body"],
@@ -209,6 +227,7 @@ def replay_images(document, base_dir):
         events.append(event)
     return {"schema_version": 1, "mode": "calibrated_image_replay_no_keyboard",
             "source": document["source"], "initial_body_basis": document["initial_body_basis"],
+            "score_source": "same_image_pixels" if score_profile is not None else "supplied",
             "timing_basis": document.get("timing_basis", "timestamps supplied by caller"),
             "board": {"width": board.width, "height": board.height}, "rect": document["rect"],
             "input_frames": len(document["frames"]), "processed_frames": len(events),
@@ -220,9 +239,12 @@ def main():
     parser = argparse.ArgumentParser(description="Reproduzir capturas com calibracao temporal")
     parser.add_argument("manifest", type=Path)
     parser.add_argument("--out", required=True, type=Path)
+    parser.add_argument("--score-profile", type=Path)
     args = parser.parse_args()
     document = json.loads(args.manifest.read_text(encoding="utf-8"))
-    report = replay_images(document, args.manifest.parent)
+    profile = (json.loads(args.score_profile.read_text(encoding="utf-8"))
+               if args.score_profile else None)
+    report = replay_images(document, args.manifest.parent, score_profile=profile)
     args.out.parent.mkdir(parents=True, exist_ok=True)
     with args.out.open("x", encoding="utf-8") as output:
         json.dump(report, output, indent=2, allow_nan=False)
