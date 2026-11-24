@@ -36,11 +36,15 @@ def _components(mask):
 
 
 def _eye_pairs(arena, cell_width, cell_height):
-    """Busca dois olhos semelhantes, rodeados de azul, com pupilas concordantes."""
+    """Localiza olhos e estima orientação pelo pescoço, nunca pelo olhar.
+
+    No Google, as pupilas olham para a fruta mesmo quando a cobra anda para
+    outro lado. O eixo do par e o azul atrás da cabeça dão uma hipótese de
+    direção; azul dos dois lados deixa essa hipótese explicitamente ambígua.
+    """
     red, green, blue = arena[..., 0], arena[..., 1], arena[..., 2]
     white = (red > 210) & (green > 210) & (blue > 210)
     snake = (blue > 140) & (blue > red * 1.3) & (blue > green * 1.2)
-    pupil = (red < 90) & (green < 110) & (blue > 70)
     cell = min(cell_width, cell_height)
     eyes = []
     for points in _components(white):
@@ -50,12 +54,10 @@ def _eye_pairs(arena, cell_width, cell_height):
         bottom, right = points.max(axis=0) + 1
         margin = max(1, round(.15 * cell))
         surround = snake[max(0, top-margin):bottom+margin, max(0, left-margin):right+margin]
-        py, px = np.nonzero(pupil[top:bottom, left:right])
-        if surround.mean() < .20 or len(px) < .004 * cell**2:
+        if surround.mean() < .20:
             continue
         cy, cx = points.mean(axis=0)
-        eyes.append((float(cx), float(cy), len(points),
-                     float((px+left).mean()-cx), float((py+top).mean()-cy)))
+        eyes.append((float(cx), float(cy), len(points)))
     pairs = []
     for a, b in combinations(eyes, 2):
         dx, dy = abs(a[0]-b[0]), abs(a[1]-b[1])
@@ -63,20 +65,28 @@ def _eye_pairs(arena, cell_width, cell_height):
             continue
         # Olhos empilhados indicam direção horizontal; lado a lado, vertical.
         if dx < .15*cell and .4*cell < dy < .8*cell:
-            axis = 3
+            horizontal = True
             positive, negative = 1, 3
         elif dy < .15*cell and .4*cell < dx < .8*cell:
-            axis = 4
+            horizontal = False
             positive, negative = 2, 0
         else:
             continue
-        other = 4 if axis == 3 else 3
-        if (a[axis]*b[axis] <= 0 or min(abs(a[axis]), abs(b[axis])) < .04*cell
-                or max(abs(a[other]), abs(b[other])) > .10*cell):
-            continue
-        pairs.append({"center_cells": [(a[0]+b[0])/2/cell_width,
-                                       (a[1]+b[1])/2/cell_height],
-                      "direction_candidate": positive if a[axis] > 0 else negative})
+        cx, cy = (a[0]+b[0])/2, (a[1]+b[1])/2
+        yy, xx = np.indices(snake.shape)
+        along, across = (xx-cx, yy-cy) if horizontal else (yy-cy, xx-cx)
+        support = []
+        for sign in (-1, 1):
+            region = ((sign*along >= .65*cell) & (sign*along <= 1.65*cell)
+                      & (np.abs(across) <= .30*cell))
+            support.append(float(snake[region].mean()) if region.any() else 0.0)
+        direction = None
+        if max(support) > .30 and abs(support[0]-support[1]) > .20:
+            direction = positive if support[0] > support[1] else negative
+        pairs.append({"center_cells": [cx/cell_width, cy/cell_height],
+                      "direction_candidate": direction,
+                      "direction_basis": "neck_blue_support",
+                      "neck_support_negative_positive": support})
     return sorted(pairs, key=lambda pair: pair["center_cells"])
 
 
@@ -111,6 +121,8 @@ def detect_frame(rgb, rect, board: Board, *, timestamp, score, clear=True):
         reasons.append("missing_or_multiple_eye_pairs")
     else:
         center = pairs[0]["center_cells"]
+        if pairs[0]["direction_candidate"] is None:
+            reasons.append("ambiguous_body_direction")
         head = tuple(int(v) for v in center)
         if any(abs(v % 1 - .5) > .10 for v in center):
             reasons.append("head_between_cells")

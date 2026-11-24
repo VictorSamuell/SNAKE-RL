@@ -95,18 +95,18 @@ class VisionTests(unittest.TestCase):
         self.assertIsNone(result.frame)
         self.assertIn("head_between_cells", result.report["reasons"])
 
-    def test_eye_direction_cannot_override_body_direction(self):
-        """Olhos à direita sobre um corpo que aponta à esquerda perdem sincronização."""
+    def test_gaze_does_not_override_neck_direction(self):
+        """Pupilas à direita não mudam a orientação de um corpo que aponta à esquerda."""
         rgb = synthetic_frame()
         # Coloca pescoço e cauda à direita; a cabeça mantém pupilas à direita.
         rgb[80:120, 40:120] = [170, 210, 70]
         rgb[82:118, 162:198] = [60, 110, 240]
         rgb[82:118, 202:238] = [60, 110, 240]
         bridge = VisualTracker(Board(6, 6), (0, 0, 240, 240))
-        with self.assertRaisesRegex(TrackingLost, "eye_direction_disagrees_with_body"):
-            bridge.observe(rgb, timestamp=0, score=0,
-                           initial_body=[(3, 2), (4, 2), (5, 2)])
-        self.assertFalse(bridge.tracker.synced)
+        report = bridge.observe(rgb, timestamp=0, score=0,
+                                initial_body=[(3, 2), (4, 2), (5, 2)])
+        self.assertEqual(report["eye_pairs"][0]["direction_candidate"], 3)
+        self.assertTrue(bridge.tracker.synced)
 
     def test_real_google_captures_remain_blocked(self):
         """Os prints reais têm segmentos parciais: não declarar sucesso por arredondamento."""

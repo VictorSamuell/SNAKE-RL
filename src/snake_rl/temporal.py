@@ -54,6 +54,8 @@ class TemporalVision:
                          width/self.board.width, height/self.board.height)
         if len(eyes) != 1:
             self._fail("missing_or_multiple_eye_pairs")
+        if eyes[0]["direction_candidate"] is None:
+            self._fail("ambiguous_body_direction")
         food_cells = inspection["food_candidates"]
         if len(food_cells) > 1:
             self._fail("multiple_food_cells")
