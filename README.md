@@ -202,6 +202,10 @@ declarada. Ainda não representa uma partida autônoma no Google.
 O [teste real com maçã e curva](docs/CAPTURA-CONTINUA.md) acrescenta 27 prints,
 correção da direção pelo pescoço e auditoria dos intervalos e do placar.
 
+A [leitura do placar no próprio print](docs/PLACAR-NO-PRINT.md) corrige a
+associação com leituras posteriores. O perfil atual reconhece os dígitos 0 e 1;
+os demais ainda precisam de calibração.
+
 ```text
 src/snake_rl/core.py     Regras independentes de bibliotecas de IA
 src/snake_rl/boards.py   Dimensões, presets e compatibilidade com ciclos

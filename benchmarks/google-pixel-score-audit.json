@@ -1,0 +1,1162 @@
+{
+  "schema_version": 1,
+  "mode": "capture_diagnostics_no_tracking_no_keyboard",
+  "source": "real_google_screenshots",
+  "clock": "node_performance_monotonic_seconds",
+  "board": {
+    "width": 17,
+    "height": 15
+  },
+  "rect": [
+    255,
+    220,
+    595,
+    525
+  ],
+  "inputs_recorded": [
+    {
+      "key": "Right",
+      "time": 0.05198689999999624
+    },
+    {
+      "key": "Up",
+      "time": 1.1851330000000015
+    }
+  ],
+  "timing": {
+    "frames": 27,
+    "max_gap_limit_seconds": 0.2,
+    "capture_duration_median_seconds": 0.029239999999997823,
+    "end_gap_median_seconds": 0.06201489999999832,
+    "end_gap_max_seconds": 0.342470500000003,
+    "score_read_delay_max_seconds": 0.04458139999999555,
+    "gap_violations": [
+      {
+        "frame": 1,
+        "image": "001.jpg",
+        "gap_seconds": 0.25528639999999725
+      },
+      {
+        "frame": 15,
+        "image": "015.jpg",
+        "gap_seconds": 0.342470500000003
+      }
+    ]
+  },
+  "missing_eye_frames": [
+    13,
+    14
+  ],
+  "events": [
+    {
+      "image": "000.jpg",
+      "capture_start": 1.0399999999208375e-05,
+      "capture_end": 0.050106299999999465,
+      "score_after": 0,
+      "score_read_end": null,
+      "score_synchronized_with_pixels": false,
+      "eye_pairs": [
+        {
+          "center_cells": [
+            3.5761904761904764,
+            7.466830870279146
+          ],
+          "direction_candidate": 1,
+          "direction_basis": "neck_blue_support",
+          "neck_support_negative_positive": [
+            1.0,
+            0.14285714285714285
+          ]
+        }
+      ],
+      "food_candidates": [
+        [
+          12,
+          7
+        ]
+      ],
+      "ready_for_online_control": false,
+      "pixel_score": {
+        "accepted": true,
+        "value": 0,
+        "source": "same_image_pixels",
+        "reason": "matched_calibration",
+        "digits": [
+          {
+            "digit": "0",
+            "match": "exact_binary_mask"
+          }
+        ]
+      },
+      "score_after_disagrees": false
+    },
+    {
+      "image": "001.jpg",
+      "capture_start": 0.2671396999999997,
+      "capture_end": 0.3053926999999967,
+      "score_after": 0,
+      "score_read_end": 0.3407509999999966,
+      "score_synchronized_with_pixels": false,
+      "eye_pairs": [
+        {
+          "center_cells": [
+            5.266718995290424,
+            7.463265306122449
+          ],
+          "direction_candidate": 1,
+          "direction_basis": "neck_blue_support",
+          "neck_support_negative_positive": [
+            1.0,
+            0.11292517006802721
+          ]
+        }
+      ],
+      "food_candidates": [
+        [
+          12,
+          7
+        ]
+      ],
+      "ready_for_online_control": false,
+      "pixel_score": {
+        "accepted": true,
+        "value": 0,
+        "source": "same_image_pixels",
+        "reason": "matched_calibration",
+        "digits": [
+          {
+            "digit": "0",
+            "match": "exact_binary_mask"
+          }
+        ]
+      },
+      "score_after_disagrees": false
+    },
+    {
+      "image": "002.jpg",
+      "capture_start": 0.3407551999999996,
+      "capture_end": 0.3685501000000004,
+      "score_after": 0,
+      "score_read_end": 0.40017089999999733,
+      "score_synchronized_with_pixels": false,
+      "eye_pairs": [
+        {
+          "center_cells": [
+            5.675588023088023,
+            7.464390331890333
+          ],
+          "direction_candidate": 1,
+          "direction_basis": "neck_blue_support",
+          "neck_support_negative_positive": [
+            1.0,
+            0.13197278911564625
+          ]
+        }
+      ],
+      "food_candidates": [
+        [
+          12,
+          7
+        ]
+      ],
+      "ready_for_online_control": false,
+      "pixel_score": {
+        "accepted": true,
+        "value": 0,
+        "source": "same_image_pixels",
+        "reason": "matched_calibration",
+        "digits": [
+          {
+            "digit": "0",
+            "match": "exact_binary_mask"
+          }
+        ]
+      },
+      "score_after_disagrees": false
+    },
+    {
+      "image": "003.jpg",
+      "capture_start": 0.40017319999999745,
+      "capture_end": 0.42331029999999736,
+      "score_after": 0,
+      "score_read_end": 0.4547710999999981,
+      "score_synchronized_with_pixels": false,
+      "eye_pairs": [
+        {
+          "center_cells": [
+            6.212342160944646,
+            7.464381270903011
+          ],
+          "direction_candidate": 1,
+          "direction_basis": "neck_blue_support",
+          "neck_support_negative_positive": [
+            1.0,
+            0.1251700680272109
+          ]
+        }
+      ],
+      "food_candidates": [
+        [
+          12,
+          7
+        ]
+      ],
+      "ready_for_online_control": false,
+      "pixel_score": {
+        "accepted": true,
+        "value": 0,
+        "source": "same_image_pixels",
+        "reason": "matched_calibration",
+        "digits": [
+          {
+            "digit": "0",
+            "match": "exact_binary_mask"
+          }
+        ]
+      },
+      "score_after_disagrees": false
+    },
+    {
+      "image": "004.jpg",
+      "capture_start": 0.4547739999999976,
+      "capture_end": 0.4814219999999987,
+      "score_after": 0,
+      "score_read_end": 0.5121535999999979,
+      "score_synchronized_with_pixels": false,
+      "eye_pairs": [
+        {
+          "center_cells": [
+            6.4246405228758166,
+            7.463333333333334
+          ],
+          "direction_candidate": 1,
+          "direction_basis": "neck_blue_support",
+          "neck_support_negative_positive": [
+            1.0,
+            0.13741496598639455
+          ]
+        }
+      ],
+      "food_candidates": [
+        [
+          12,
+          7
+        ]
+      ],
+      "ready_for_online_control": false,
+      "pixel_score": {
+        "accepted": true,
+        "value": 0,
+        "source": "same_image_pixels",
+        "reason": "matched_calibration",
+        "digits": [
+          {
+            "digit": "0",
+            "match": "exact_binary_mask"
+          }
+        ]
+      },
+      "score_after_disagrees": false
+    },
+    {
+      "image": "005.jpg",
+      "capture_start": 0.5121564999999973,
+      "capture_end": 0.5410311000000001,
+      "score_after": 0,
+      "score_read_end": 0.5856124999999957,
+      "score_synchronized_with_pixels": false,
+      "eye_pairs": [
+        {
+          "center_cells": [
+            7.0249378881987585,
+            7.463187796857874
+          ],
+          "direction_candidate": 1,
+          "direction_basis": "neck_blue_support",
+          "neck_support_negative_positive": [
+            1.0,
+            0.13741496598639455
+          ]
+        }
+      ],
+      "food_candidates": [
+        [
+          12,
+          7
+        ]
+      ],
+      "ready_for_online_control": false,
+      "pixel_score": {
+        "accepted": true,
+        "value": 0,
+        "source": "same_image_pixels",
+        "reason": "matched_calibration",
+        "digits": [
+          {
+            "digit": "0",
+            "match": "exact_binary_mask"
+          }
+        ]
+      },
+      "score_after_disagrees": false
+    },
+    {
+      "image": "006.jpg",
+      "capture_start": 0.5856154999999998,
+      "capture_end": 0.6254827000000005,
+      "score_after": 0,
+      "score_read_end": 0.6626368999999976,
+      "score_synchronized_with_pixels": false,
+      "eye_pairs": [
+        {
+          "center_cells": [
+            7.671208397337429,
+            7.462759856630825
+          ],
+          "direction_candidate": 1,
+          "direction_basis": "neck_blue_support",
+          "neck_support_negative_positive": [
+            1.0,
+            0.12244897959183673
+          ]
+        }
+      ],
+      "food_candidates": [
+        [
+          12,
+          7
+        ]
+      ],
+      "ready_for_online_control": false,
+      "pixel_score": {
+        "accepted": true,
+        "value": 0,
+        "source": "same_image_pixels",
+        "reason": "matched_calibration",
+        "digits": [
+          {
+            "digit": "0",
+            "match": "exact_binary_mask"
+          }
+        ]
+      },
+      "score_after_disagrees": false
+    },
+    {
+      "image": "007.jpg",
+      "capture_start": 0.662639900000002,
+      "capture_end": 0.6967480999999971,
+      "score_after": 0,
+      "score_read_end": 0.7371190999999963,
+      "score_synchronized_with_pixels": false,
+      "eye_pairs": [
+        {
+          "center_cells": [
+            8.075631511345795,
+            7.463152918510062
+          ],
+          "direction_candidate": 1,
+          "direction_basis": "neck_blue_support",
+          "neck_support_negative_positive": [
+            1.0,
+            0.13197278911564625
+          ]
+        }
+      ],
+      "food_candidates": [
+        [
+          12,
+          7
+        ]
+      ],
+      "ready_for_online_control": false,
+      "pixel_score": {
+        "accepted": true,
+        "value": 0,
+        "source": "same_image_pixels",
+        "reason": "matched_calibration",
+        "digits": [
+          {
+            "digit": "0",
+            "match": "exact_binary_mask"
+          }
+        ]
+      },
+      "score_after_disagrees": false
+    },
+    {
+      "image": "008.jpg",
+      "capture_start": 0.7371238000000012,
+      "capture_end": 0.7731152999999976,
+      "score_after": 0,
+      "score_read_end": 0.808117299999998,
+      "score_synchronized_with_pixels": false,
+      "eye_pairs": [
+        {
+          "center_cells": [
+            8.656497154530863,
+            7.464471764190866
+          ],
+          "direction_candidate": 1,
+          "direction_basis": "neck_blue_support",
+          "neck_support_negative_positive": [
+            1.0,
+            0.14285714285714285
+          ]
+        }
+      ],
+      "food_candidates": [
+        [
+          12,
+          7
+        ]
+      ],
+      "ready_for_online_control": false,
+      "pixel_score": {
+        "accepted": true,
+        "value": 0,
+        "source": "same_image_pixels",
+        "reason": "matched_calibration",
+        "digits": [
+          {
+            "digit": "0",
+            "match": "exact_binary_mask"
+          }
+        ]
+      },
+      "score_after_disagrees": false
+    },
+    {
+      "image": "009.jpg",
+      "capture_start": 0.8081201000000001,
+      "capture_end": 0.8351857999999993,
+      "score_after": 0,
+      "score_read_end": 0.8710283999999956,
+      "score_synchronized_with_pixels": false,
+      "eye_pairs": [
+        {
+          "center_cells": [
+            9.22592572512876,
+            7.462119815668203
+          ],
+          "direction_candidate": 1,
+          "direction_basis": "neck_blue_support",
+          "neck_support_negative_positive": [
+            1.0,
+            0.1401360544217687
+          ]
+        }
+      ],
+      "food_candidates": [
+        [
+          12,
+          7
+        ]
+      ],
+      "ready_for_online_control": false,
+      "pixel_score": {
+        "accepted": true,
+        "value": 0,
+        "source": "same_image_pixels",
+        "reason": "matched_calibration",
+        "digits": [
+          {
+            "digit": "0",
+            "match": "exact_binary_mask"
+          }
+        ]
+      },
+      "score_after_disagrees": false
+    },
+    {
+      "image": "010.jpg",
+      "capture_start": 0.871031799999997,
+      "capture_end": 0.9010132000000012,
+      "score_after": 0,
+      "score_read_end": 0.9332388999999967,
+      "score_synchronized_with_pixels": false,
+      "eye_pairs": [
+        {
+          "center_cells": [
+            9.68800014444605,
+            7.4621948577206405
+          ],
+          "direction_candidate": 1,
+          "direction_basis": "neck_blue_support",
+          "neck_support_negative_positive": [
+            1.0,
+            0.14285714285714285
+          ]
+        }
+      ],
+      "food_candidates": [
+        [
+          12,
+          7
+        ]
+      ],
+      "ready_for_online_control": false,
+      "pixel_score": {
+        "accepted": true,
+        "value": 0,
+        "source": "same_image_pixels",
+        "reason": "matched_calibration",
+        "digits": [
+          {
+            "digit": "0",
+            "match": "exact_binary_mask"
+          }
+        ]
+      },
+      "score_after_disagrees": false
+    },
+    {
+      "image": "011.jpg",
+      "capture_start": 0.933241399999999,
+      "capture_end": 0.9576273999999976,
+      "score_after": 0,
+      "score_read_end": 0.989051099999997,
+      "score_synchronized_with_pixels": false,
+      "eye_pairs": [
+        {
+          "center_cells": [
+            10.161848739495797,
+            7.463025210084033
+          ],
+          "direction_candidate": 1,
+          "direction_basis": "neck_blue_support",
+          "neck_support_negative_positive": [
+            1.0,
+            0.15918367346938775
+          ]
+        }
+      ],
+      "food_candidates": [
+        [
+          12,
+          7
+        ]
+      ],
+      "ready_for_online_control": false,
+      "pixel_score": {
+        "accepted": true,
+        "value": 0,
+        "source": "same_image_pixels",
+        "reason": "matched_calibration",
+        "digits": [
+          {
+            "digit": "0",
+            "match": "exact_binary_mask"
+          }
+        ]
+      },
+      "score_after_disagrees": false
+    },
+    {
+      "image": "012.jpg",
+      "capture_start": 0.9890535999999993,
+      "capture_end": 1.0182935999999971,
+      "score_after": 0,
+      "score_read_end": 1.0573744000000007,
+      "score_synchronized_with_pixels": false,
+      "eye_pairs": [
+        {
+          "center_cells": [
+            10.626150793650794,
+            7.461238095238095
+          ],
+          "direction_candidate": 1,
+          "direction_basis": "neck_blue_support",
+          "neck_support_negative_positive": [
+            1.0,
+            0.41360544217687073
+          ]
+        }
+      ],
+      "food_candidates": [
+        [
+          12,
+          7
+        ]
+      ],
+      "ready_for_online_control": false,
+      "pixel_score": {
+        "accepted": true,
+        "value": 0,
+        "source": "same_image_pixels",
+        "reason": "matched_calibration",
+        "digits": [
+          {
+            "digit": "0",
+            "match": "exact_binary_mask"
+          }
+        ]
+      },
+      "score_after_disagrees": false
+    },
+    {
+      "image": "013.jpg",
+      "capture_start": 1.057377999999997,
+      "capture_end": 1.085897499999999,
+      "score_after": 0,
+      "score_read_end": 1.1205967000000019,
+      "score_synchronized_with_pixels": false,
+      "eye_pairs": [],
+      "food_candidates": [
+        [
+          12,
+          7
+        ]
+      ],
+      "ready_for_online_control": false,
+      "pixel_score": {
+        "accepted": true,
+        "value": 0,
+        "source": "same_image_pixels",
+        "reason": "matched_calibration",
+        "digits": [
+          {
+            "digit": "0",
+            "match": "exact_binary_mask"
+          }
+        ]
+      },
+      "score_after_disagrees": false
+    },
+    {
+      "image": "014.jpg",
+      "capture_start": 1.1206031000000003,
+      "capture_end": 1.1491394999999975,
+      "score_after": 1,
+      "score_read_end": 1.1851258000000016,
+      "score_synchronized_with_pixels": false,
+      "eye_pairs": [],
+      "food_candidates": [
+        [
+          12,
+          7
+        ]
+      ],
+      "ready_for_online_control": false,
+      "pixel_score": {
+        "accepted": true,
+        "value": 0,
+        "source": "same_image_pixels",
+        "reason": "matched_calibration",
+        "digits": [
+          {
+            "digit": "0",
+            "match": "exact_binary_mask"
+          }
+        ]
+      },
+      "score_after_disagrees": true
+    },
+    {
+      "image": "015.jpg",
+      "capture_start": 1.461789700000001,
+      "capture_end": 1.4916100000000005,
+      "score_after": 1,
+      "score_read_end": 1.5240444999999962,
+      "score_synchronized_with_pixels": false,
+      "eye_pairs": [
+        {
+          "center_cells": [
+            12.475714285714284,
+            5.854860426929393
+          ],
+          "direction_candidate": 0,
+          "direction_basis": "neck_blue_support",
+          "neck_support_negative_positive": [
+            0.4108843537414966,
+            0.998639455782313
+          ]
+        }
+      ],
+      "food_candidates": [
+        [
+          13,
+          6
+        ]
+      ],
+      "ready_for_online_control": false,
+      "pixel_score": {
+        "accepted": true,
+        "value": 1,
+        "source": "same_image_pixels",
+        "reason": "matched_calibration",
+        "digits": [
+          {
+            "digit": "1",
+            "match": "exact_binary_mask"
+          }
+        ]
+      },
+      "score_after_disagrees": false
+    },
+    {
+      "image": "016.jpg",
+      "capture_start": 1.5240470999999962,
+      "capture_end": 1.5535692999999955,
+      "score_after": 1,
+      "score_read_end": 1.5824516000000004,
+      "score_synchronized_with_pixels": false,
+      "eye_pairs": [
+        {
+          "center_cells": [
+            12.483686635944698,
+            5.392022529441884
+          ],
+          "direction_candidate": 0,
+          "direction_basis": "neck_blue_support",
+          "neck_support_negative_positive": [
+            0.3891156462585034,
+            1.0
+          ]
+        }
+      ],
+      "food_candidates": [
+        [
+          13,
+          6
+        ]
+      ],
+      "ready_for_online_control": false,
+      "pixel_score": {
+        "accepted": true,
+        "value": 1,
+        "source": "same_image_pixels",
+        "reason": "matched_calibration",
+        "digits": [
+          {
+            "digit": "1",
+            "match": "exact_binary_mask"
+          }
+        ]
+      },
+      "score_after_disagrees": false
+    },
+    {
+      "image": "017.jpg",
+      "capture_start": 1.5824550000000017,
+      "capture_end": 1.6130527000000001,
+      "score_after": 1,
+      "score_read_end": 1.644079899999997,
+      "score_synchronized_with_pixels": false,
+      "eye_pairs": [
+        {
+          "center_cells": [
+            12.487228221216986,
+            4.926696337370494
+          ],
+          "direction_candidate": 0,
+          "direction_basis": "neck_blue_support",
+          "neck_support_negative_positive": [
+            0.38503401360544215,
+            1.0
+          ]
+        }
+      ],
+      "food_candidates": [
+        [
+          13,
+          6
+        ]
+      ],
+      "ready_for_online_control": false,
+      "pixel_score": {
+        "accepted": true,
+        "value": 1,
+        "source": "same_image_pixels",
+        "reason": "matched_calibration",
+        "digits": [
+          {
+            "digit": "1",
+            "match": "exact_binary_mask"
+          }
+        ]
+      },
+      "score_after_disagrees": false
+    },
+    {
+      "image": "018.jpg",
+      "capture_start": 1.6440838000000004,
+      "capture_end": 1.6736812999999966,
+      "score_after": 1,
+      "score_read_end": 1.7044853999999978,
+      "score_synchronized_with_pixels": false,
+      "eye_pairs": [
+        {
+          "center_cells": [
+            12.495761381475667,
+            4.464207221350078
+          ],
+          "direction_candidate": 0,
+          "direction_basis": "neck_blue_support",
+          "neck_support_negative_positive": [
+            0.36054421768707484,
+            1.0
+          ]
+        }
+      ],
+      "food_candidates": [
+        [
+          13,
+          6
+        ]
+      ],
+      "ready_for_online_control": false,
+      "pixel_score": {
+        "accepted": true,
+        "value": 1,
+        "source": "same_image_pixels",
+        "reason": "matched_calibration",
+        "digits": [
+          {
+            "digit": "1",
+            "match": "exact_binary_mask"
+          }
+        ]
+      },
+      "score_after_disagrees": false
+    },
+    {
+      "image": "019.jpg",
+      "capture_start": 1.704489499999996,
+      "capture_end": 1.7314537999999957,
+      "score_after": 1,
+      "score_read_end": 1.7728752000000023,
+      "score_synchronized_with_pixels": false,
+      "eye_pairs": [
+        {
+          "center_cells": [
+            12.496019946440116,
+            4.229524425154677
+          ],
+          "direction_candidate": 0,
+          "direction_basis": "neck_blue_support",
+          "neck_support_negative_positive": [
+            0.3727891156462585,
+            1.0
+          ]
+        }
+      ],
+      "food_candidates": [
+        [
+          13,
+          6
+        ]
+      ],
+      "ready_for_online_control": false,
+      "pixel_score": {
+        "accepted": true,
+        "value": 1,
+        "source": "same_image_pixels",
+        "reason": "matched_calibration",
+        "digits": [
+          {
+            "digit": "1",
+            "match": "exact_binary_mask"
+          }
+        ]
+      },
+      "score_after_disagrees": false
+    },
+    {
+      "image": "020.jpg",
+      "capture_start": 1.7728796999999976,
+      "capture_end": 1.8046837000000013,
+      "score_after": 1,
+      "score_read_end": 1.8343234999999987,
+      "score_synchronized_with_pixels": false,
+      "eye_pairs": [
+        {
+          "center_cells": [
+            12.505209895052474,
+            3.535144927536232
+          ],
+          "direction_candidate": 0,
+          "direction_basis": "neck_blue_support",
+          "neck_support_negative_positive": [
+            0.23401360544217686,
+            1.0
+          ]
+        }
+      ],
+      "food_candidates": [
+        [
+          13,
+          6
+        ]
+      ],
+      "ready_for_online_control": false,
+      "pixel_score": {
+        "accepted": true,
+        "value": 1,
+        "source": "same_image_pixels",
+        "reason": "matched_calibration",
+        "digits": [
+          {
+            "digit": "1",
+            "match": "exact_binary_mask"
+          }
+        ]
+      },
+      "score_after_disagrees": false
+    },
+    {
+      "image": "021.jpg",
+      "capture_start": 1.834327400000002,
+      "capture_end": 1.8656613999999971,
+      "score_after": 1,
+      "score_read_end": 1.905244200000001,
+      "score_synchronized_with_pixels": false,
+      "eye_pairs": [
+        {
+          "center_cells": [
+            12.508631097773746,
+            3.0749877870053735
+          ],
+          "direction_candidate": 0,
+          "direction_basis": "neck_blue_support",
+          "neck_support_negative_positive": [
+            0.08299319727891157,
+            1.0
+          ]
+        }
+      ],
+      "food_candidates": [
+        [
+          13,
+          6
+        ]
+      ],
+      "ready_for_online_control": false,
+      "pixel_score": {
+        "accepted": true,
+        "value": 1,
+        "source": "same_image_pixels",
+        "reason": "matched_calibration",
+        "digits": [
+          {
+            "digit": "1",
+            "match": "exact_binary_mask"
+          }
+        ]
+      },
+      "score_after_disagrees": false
+    },
+    {
+      "image": "022.jpg",
+      "capture_start": 1.9052498999999952,
+      "capture_end": 1.9364127000000009,
+      "score_after": 1,
+      "score_read_end": 1.974006300000001,
+      "score_synchronized_with_pixels": false,
+      "eye_pairs": [
+        {
+          "center_cells": [
+            12.513737145679361,
+            2.676639091245833
+          ],
+          "direction_candidate": 0,
+          "direction_basis": "neck_blue_support",
+          "neck_support_negative_positive": [
+            0.08027210884353742,
+            1.0
+          ]
+        }
+      ],
+      "food_candidates": [
+        [
+          13,
+          6
+        ]
+      ],
+      "ready_for_online_control": false,
+      "pixel_score": {
+        "accepted": true,
+        "value": 1,
+        "source": "same_image_pixels",
+        "reason": "matched_calibration",
+        "digits": [
+          {
+            "digit": "1",
+            "match": "exact_binary_mask"
+          }
+        ]
+      },
+      "score_after_disagrees": false
+    },
+    {
+      "image": "023.jpg",
+      "capture_start": 1.974029300000002,
+      "capture_end": 2.002816899999998,
+      "score_after": 1,
+      "score_read_end": 2.0356949000000024,
+      "score_synchronized_with_pixels": false,
+      "eye_pairs": [
+        {
+          "center_cells": [
+            12.516034109568592,
+            2.034439841767428
+          ],
+          "direction_candidate": 0,
+          "direction_basis": "neck_blue_support",
+          "neck_support_negative_positive": [
+            0.05442176870748299,
+            1.0
+          ]
+        }
+      ],
+      "food_candidates": [
+        [
+          13,
+          6
+        ]
+      ],
+      "ready_for_online_control": false,
+      "pixel_score": {
+        "accepted": true,
+        "value": 1,
+        "source": "same_image_pixels",
+        "reason": "matched_calibration",
+        "digits": [
+          {
+            "digit": "1",
+            "match": "exact_binary_mask"
+          }
+        ]
+      },
+      "score_after_disagrees": false
+    },
+    {
+      "image": "024.jpg",
+      "capture_start": 2.0356970000000003,
+      "capture_end": 2.0635967999999996,
+      "score_after": 1,
+      "score_read_end": 2.096448899999996,
+      "score_synchronized_with_pixels": false,
+      "eye_pairs": [
+        {
+          "center_cells": [
+            12.522709817064655,
+            1.5690284178187404
+          ],
+          "direction_candidate": 0,
+          "direction_basis": "neck_blue_support",
+          "neck_support_negative_positive": [
+            0.06926406926406926,
+            1.0
+          ]
+        }
+      ],
+      "food_candidates": [
+        [
+          13,
+          6
+        ]
+      ],
+      "ready_for_online_control": false,
+      "pixel_score": {
+        "accepted": true,
+        "value": 1,
+        "source": "same_image_pixels",
+        "reason": "matched_calibration",
+        "digits": [
+          {
+            "digit": "1",
+            "match": "exact_binary_mask"
+          }
+        ]
+      },
+      "score_after_disagrees": false
+    },
+    {
+      "image": "025.jpg",
+      "capture_start": 2.0964504000000015,
+      "capture_end": 2.125332000000002,
+      "score_after": 1,
+      "score_read_end": 2.157359400000001,
+      "score_synchronized_with_pixels": false,
+      "eye_pairs": [
+        {
+          "center_cells": [
+            12.52516923721125,
+            1.1093621327378043
+          ],
+          "direction_candidate": 0,
+          "direction_basis": "neck_blue_support",
+          "neck_support_negative_positive": [
+            0.1400560224089636,
+            1.0
+          ]
+        }
+      ],
+      "food_candidates": [
+        [
+          13,
+          6
+        ]
+      ],
+      "ready_for_online_control": false,
+      "pixel_score": {
+        "accepted": true,
+        "value": 1,
+        "source": "same_image_pixels",
+        "reason": "matched_calibration",
+        "digits": [
+          {
+            "digit": "1",
+            "match": "exact_binary_mask"
+          }
+        ]
+      },
+      "score_after_disagrees": false
+    },
+    {
+      "image": "026.jpg",
+      "capture_start": 2.1573608999999996,
+      "capture_end": 2.185140299999999,
+      "score_after": 1,
+      "score_read_end": 2.216461900000002,
+      "score_synchronized_with_pixels": false,
+      "eye_pairs": [
+        {
+          "center_cells": [
+            12.529770871183391,
+            0.8471363307639391
+          ],
+          "direction_candidate": 0,
+          "direction_basis": "neck_blue_support",
+          "neck_support_negative_positive": [
+            0.25170068027210885,
+            1.0
+          ]
+        }
+      ],
+      "food_candidates": [
+        [
+          13,
+          6
+        ]
+      ],
+      "ready_for_online_control": false,
+      "pixel_score": {
+        "accepted": true,
+        "value": 1,
+        "source": "same_image_pixels",
+        "reason": "matched_calibration",
+        "digits": [
+          {
+            "digit": "1",
+            "match": "exact_binary_mask"
+          }
+        ]
+      },
+      "score_after_disagrees": false
+    }
+  ],
+  "score_profile": "calibrations/google-score-01.json",
+  "source_capture": "docs/images/google/continuous-01/capture.json"
+}

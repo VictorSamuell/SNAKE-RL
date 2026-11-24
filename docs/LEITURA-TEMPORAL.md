@@ -1,5 +1,9 @@
 # Leitura do corpo entre capturas
 
+O replay também aceita `--score-profile` para obter o
+[placar nos pixels da própria imagem](PLACAR-NO-PRINT.md). Sem essa opção,
+continua usando o placar fornecido no manifesto, como no experimento original.
+
 Experimento posterior: a [captura real com maçã e curva](CAPTURA-CONTINUA.md)
 revelou lacunas de aquisição e placar fora de sincronia. O detector de direção
 foi corrigido; a nova sequência permanece bloqueada pelo rastreador.

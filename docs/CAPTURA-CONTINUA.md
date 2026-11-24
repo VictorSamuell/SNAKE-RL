@@ -1,5 +1,9 @@
 # Teste real com maçã e curva
 
+Continuação implementada: a [leitura no próprio print](PLACAR-NO-PRINT.md)
+reconhece os dígitos 0 e 1 desta coleta e distingue o placar visual do posterior.
+As medições e o relato abaixo documentam o experimento original.
+
 Registramos 27 capturas do Google Snake, desde a tela inicial até depois de
 comer a primeira maçã e virar para cima. Foram enviadas duas teclas programadas:
 `Right` para iniciar e `Up` após a acessibilidade informar placar 1. Não houve

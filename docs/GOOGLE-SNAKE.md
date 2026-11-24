@@ -100,3 +100,7 @@ curvas/crescimento em capturas contínuas reais antes do controle online.
 O [teste posterior com 27 capturas](CAPTURA-CONTINUA.md) registrou a primeira
 maçã e uma curva. Corrigiu a estimativa de direção e mediu falhas de cadência
 e sincronização do placar; o controle autônomo continua pendente.
+
+A [leitura visual de placar](PLACAR-NO-PRINT.md) agora corrige a associação
+com leituras posteriores nessa amostra. O perfil é restrito aos dígitos 0 e 1
+e não resolve as lacunas de captura.
