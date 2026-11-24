@@ -96,3 +96,7 @@ A [leitura temporal calibrada](LEITURA-TEMPORAL.md) já reconstrói um movimento
 nessa sequência sob uma hipótese inicial manual. O relatório diferencia
 interpolação de movimento confirmado; ainda falta validar a calibração e
 curvas/crescimento em capturas contínuas reais antes do controle online.
+
+O [teste posterior com 27 capturas](CAPTURA-CONTINUA.md) registrou a primeira
+maçã e uma curva. Corrigiu a estimativa de direção e mediu falhas de cadência
+e sincronização do placar; o controle autônomo continua pendente.

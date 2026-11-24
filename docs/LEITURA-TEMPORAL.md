@@ -1,5 +1,9 @@
 # Leitura do corpo entre capturas
 
+Experimento posterior: a [captura real com maçã e curva](CAPTURA-CONTINUA.md)
+revelou lacunas de aquisição e placar fora de sincronia. O detector de direção
+foi corrigido; a nova sequência permanece bloqueada pelo rastreador.
+
 O módulo `temporal.py` acrescenta uma reconstrução calibrada à leitura visual.
 Na sequência real já coletada, ele processa nove imagens e reconstrói **um
 movimento**, condicionado à hipótese manual do corpo inicial. Não controla o

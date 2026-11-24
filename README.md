@@ -199,6 +199,9 @@ e [reconstrução temporal calibrada](docs/LEITURA-TEMPORAL.md). O novo replay
 reconstrói um movimento nas capturas reais, condicionado a uma hipótese inicial
 declarada. Ainda não representa uma partida autônoma no Google.
 
+O [teste real com maçã e curva](docs/CAPTURA-CONTINUA.md) acrescenta 27 prints,
+correção da direção pelo pescoço e auditoria dos intervalos e do placar.
+
 ```text
 src/snake_rl/core.py     Regras independentes de bibliotecas de IA
 src/snake_rl/boards.py   Dimensões, presets e compatibilidade com ciclos

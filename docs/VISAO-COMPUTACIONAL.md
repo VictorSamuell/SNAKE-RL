@@ -2,7 +2,9 @@
 
 Continuação: a [leitura temporal calibrada](LEITURA-TEMPORAL.md) processa esses
 prints em sequência e reconstrói um movimento sob uma hipótese inicial explícita.
-O detector estrito de imagens isoladas descrito abaixo permanece inalterado.
+A [sequência real com curva](CAPTURA-CONTINUA.md) levou à correção da direção:
+o detector usa o pescoço em vez do olhar das pupilas. Os critérios estritos de
+ocupação por imagem continuam recusando as nove capturas iniciais.
 
 O módulo `vision.py` identifica **candidatos** à cabeça, direção, corpo e maçã
 na aparência azul padrão. `VisualTracker` conecta uma detecção aceita ao
@@ -41,7 +43,8 @@ não constitui uma sequência validada para o rastreador.
 
 1. Recorta a arena conforme a calibração fornecida e mede vermelho e azul por casa.
 2. Separa regiões brancas conectadas. Procura dois olhos de tamanho semelhante,
-   rodeados de azul, com pupilas apontando na mesma direção.
+   rodeados de azul. Usa o eixo dos olhos e o azul do pescoço para estimar a
+   direção, recusando casos com suporte semelhante dos dois lados.
 3. Usa o centro do par como candidato à cabeça. Um centro entre casas é recusado.
 4. Verifica corpo, comida e o placar fornecido. Casas parcialmente azuis,
    comprimento incompatível, falta de comida ou múltiplos pares impedem um Frame.
