@@ -1,0 +1,31 @@
+{
+  "preset": "google-small",
+  "rect": [
+    263,
+    221,
+    580,
+    522
+  ],
+  "initial_body": [
+    [
+      3,
+      4
+    ],
+    [
+      2,
+      4
+    ],
+    [
+      1,
+      4
+    ]
+  ],
+  "max_gap": 0.25,
+  "max_blind": 0.5,
+  "calibration_basis": "Experimental: a primeira maca muda o placar com os olhos perto de x=6.6 e a comida em x=7. A cabeca logica fica uma casa a frente da hipotese anterior. Validar por partidas completas.",
+  "viewport": [
+    1105,
+    893
+  ],
+  "speed": "slow"
+}

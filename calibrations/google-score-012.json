@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "method": "calibrated_white_digit_templates",
+  "capture_size": [
+    1105,
+    893
+  ],
+  "rect": [
+    286,
+    145,
+    64,
+    32
+  ],
+  "white_threshold": 170,
+  "matching": "exact_binary_mask",
+  "label_basis": "Inspecao visual manual: zero e um do ensaio continuous-01, dois no quadro final live-bfs-01/00026.jpg. O digito dois vem da mesma partida usada no desenvolvimento, nao de teste independente.",
+  "calibration_samples": [
+    {
+      "image": "../docs/images/google/continuous-01/000.jpg",
+      "score": 0,
+      "sha256": "07858b8f060b88f2807890a7cef39e74b60c9252b61a6ea015b1d64cea14d245"
+    },
+    {
+      "image": "../docs/images/google/continuous-01/017.jpg",
+      "score": 1,
+      "sha256": "2adabe824a5b8d5d5998c2a5f24a003c4dc037817c4707c20de5366c88953d28"
+    },
+    {
+      "image": "../docs/images/google/live-bfs-01/00026.jpg",
+      "score": 2,
+      "sha256": "766e67d44ae4cc1e44bea63c737bcddcbe1063d15edb653a6a7dfe782c1b82cd"
+    }
+  ],
+  "supported_digits": [
+    "0",
+    "1",
+    "2"
+  ],
+  "templates": {
+    "0": [
+      [
+        "0001111000",
+        "0011011100",
+        "0110000110",
+        "0110000110",
+        "1100000010",
+        "1100000010",
+        "1100000010",
+        "1100000011",
+        "1100000011",
+        "1100000011",
+        "1100000011",
+        "0110000110",
+        "0110000110",
+        "0011111100",
+        "0001111000"
+      ]
+    ],
+    "1": [
+      [
+        "00011",
+        "00011",
+        "00111",
+        "11111",
+        "11011",
+        "10011",
+        "00011",
+        "00011",
+        "00011",
+        "00011",
+        "00011",
+        "00011",
+        "00011",
+        "00011",
+        "00011"
+      ]
+    ],
+    "2": [
+      [
+        "0001111100",
+        "0011011110",
+        "0110000110",
+        "0100000011",
+        "0000000010",
+        "0000000110",
+        "0000000110",
+        "0000001100",
+        "0000011000",
+        "0000110000",
+        "0001100000",
+        "0011000000",
+        "0110000000",
+        "1111111110",
+        "1111111111"
+      ]
+    ]
+  }
+}

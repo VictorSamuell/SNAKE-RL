@@ -15,10 +15,13 @@ dependencies = ["numpy>=1.26,<3", "gymnasium>=1.0,<2", "stable-baselines3>=2.4,<
 [project.optional-dependencies]
 # Leitura de PNG/JPEG para a etapa de calibração da integração com navegador.
 browser = ["pillow>=10,<14"]
+# O cliente é opcional: os testes de visão continuam sem instalar um navegador.
+browser-control = ["pillow>=10,<14", "playwright>=1.50,<2"]
 
 [project.scripts]
 # Cria o executável snake-rl, que encaminha as opções para a função main.
 snake-rl = "snake_rl.cli:main"
+snake-google = "snake_rl.browser:main"
 
 [tool.setuptools.packages.find]
 # O layout src/ evita confundir arquivos de trabalho com módulos instaláveis.

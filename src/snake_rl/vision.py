@@ -85,6 +85,7 @@ def _eye_pairs(arena, cell_width, cell_height):
             direction = positive if support[0] > support[1] else negative
         pairs.append({"center_cells": [cx/cell_width, cy/cell_height],
                       "direction_candidate": direction,
+                      "movement_axis": "horizontal" if horizontal else "vertical",
                       "direction_basis": "neck_blue_support",
                       "neck_support_negative_positive": support})
     return sorted(pairs, key=lambda pair: pair["center_cells"])

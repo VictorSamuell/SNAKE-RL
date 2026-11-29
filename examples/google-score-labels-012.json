@@ -1,0 +1,24 @@
+{
+  "label_basis": "Inspecao visual manual: zero e um do ensaio continuous-01, dois no quadro final live-bfs-01/00026.jpg. O digito dois vem da mesma partida usada no desenvolvimento, nao de teste independente.",
+  "rect": [
+    286,
+    145,
+    64,
+    32
+  ],
+  "white_threshold": 170,
+  "samples": [
+    {
+      "image": "../docs/images/google/continuous-01/000.jpg",
+      "score": 0
+    },
+    {
+      "image": "../docs/images/google/continuous-01/017.jpg",
+      "score": 1
+    },
+    {
+      "image": "../docs/images/google/live-bfs-01/00026.jpg",
+      "score": 2
+    }
+  ]
+}

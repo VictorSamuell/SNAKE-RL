@@ -1,0 +1,114 @@
+{
+  "source": "Google Snake real, IAB via CUA, piloto Python BFS; capturas inalteradas",
+  "score_profile_used": "calibrations/google-score-01.json",
+  "frames": [
+    {
+      "image": "00000.jpg",
+      "timestamp": 0.04767139999999199
+    },
+    {
+      "image": "00001.jpg",
+      "timestamp": 0.1724660000000149
+    },
+    {
+      "image": "00002.jpg",
+      "timestamp": 0.25317770000000017
+    },
+    {
+      "image": "00003.jpg",
+      "timestamp": 0.3519200000000419
+    },
+    {
+      "image": "00004.jpg",
+      "timestamp": 0.43573829999996816
+    },
+    {
+      "image": "00005.jpg",
+      "timestamp": 0.5138569000000134
+    },
+    {
+      "image": "00006.jpg",
+      "timestamp": 0.5968148999999976
+    },
+    {
+      "image": "00007.jpg",
+      "timestamp": 0.6762377000000561
+    },
+    {
+      "image": "00008.jpg",
+      "timestamp": 0.7541145999999717
+    },
+    {
+      "image": "00009.jpg",
+      "timestamp": 0.8287469999999739
+    },
+    {
+      "image": "00010.jpg",
+      "timestamp": 0.905326800000039
+    },
+    {
+      "image": "00011.jpg",
+      "timestamp": 0.991233899999992
+    },
+    {
+      "image": "00012.jpg",
+      "timestamp": 1.0746894999999785
+    },
+    {
+      "image": "00013.jpg",
+      "timestamp": 1.1391324000000023
+    },
+    {
+      "image": "00014.jpg",
+      "timestamp": 1.2027676999999677
+    },
+    {
+      "image": "00015.jpg",
+      "timestamp": 1.2639795999999623
+    },
+    {
+      "image": "00016.jpg",
+      "timestamp": 1.3594771000000183
+    },
+    {
+      "image": "00017.jpg",
+      "timestamp": 1.4401757999999683
+    },
+    {
+      "image": "00018.jpg",
+      "timestamp": 1.532221499999985
+    },
+    {
+      "image": "00019.jpg",
+      "timestamp": 1.607752300000051
+    },
+    {
+      "image": "00020.jpg",
+      "timestamp": 1.6912268000000623
+    },
+    {
+      "image": "00021.jpg",
+      "timestamp": 1.7712974000000394
+    },
+    {
+      "image": "00022.jpg",
+      "timestamp": 1.8466145999999717
+    },
+    {
+      "image": "00023.jpg",
+      "timestamp": 1.9196685000000289
+    },
+    {
+      "image": "00024.jpg",
+      "timestamp": 1.9961511000000174
+    },
+    {
+      "image": "00025.jpg",
+      "timestamp": 2.0749305000000167
+    },
+    {
+      "image": "00026.jpg",
+      "timestamp": 2.1523547000000254
+    }
+  ]
+}
