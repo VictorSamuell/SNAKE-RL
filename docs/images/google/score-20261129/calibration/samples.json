@@ -1,0 +1,152 @@
+[
+  {
+    "image": "score-0-0.jpg",
+    "score": 0,
+    "label_basis": "visible_score_before_and_after_capture",
+    "source": "Google built-in demonstration; not our agent"
+  },
+  {
+    "image": "score-0-1.jpg",
+    "score": 0,
+    "label_basis": "visible_score_before_and_after_capture",
+    "source": "Google built-in demonstration; not our agent"
+  },
+  {
+    "image": "score-1-0.jpg",
+    "score": 1,
+    "label_basis": "visible_score_before_and_after_capture",
+    "source": "Google built-in demonstration; not our agent"
+  },
+  {
+    "image": "score-1-1.jpg",
+    "score": 1,
+    "label_basis": "visible_score_before_and_after_capture",
+    "source": "Google built-in demonstration; not our agent"
+  },
+  {
+    "image": "score-2-0.jpg",
+    "score": 2,
+    "label_basis": "visible_score_before_and_after_capture",
+    "source": "Google built-in demonstration; not our agent"
+  },
+  {
+    "image": "score-2-1.jpg",
+    "score": 2,
+    "label_basis": "visible_score_before_and_after_capture",
+    "source": "Google built-in demonstration; not our agent"
+  },
+  {
+    "image": "score-3-0.jpg",
+    "score": 3,
+    "label_basis": "visible_score_before_and_after_capture",
+    "source": "Google built-in demonstration; not our agent"
+  },
+  {
+    "image": "score-4-0.jpg",
+    "score": 4,
+    "label_basis": "visible_score_before_and_after_capture",
+    "source": "Google built-in demonstration; not our agent"
+  },
+  {
+    "image": "score-4-1.jpg",
+    "score": 4,
+    "label_basis": "visible_score_before_and_after_capture",
+    "source": "Google built-in demonstration; not our agent"
+  },
+  {
+    "image": "score-5-0.jpg",
+    "score": 5,
+    "label_basis": "visible_score_before_and_after_capture",
+    "source": "Google built-in demonstration; not our agent"
+  },
+  {
+    "image": "score-5-1.jpg",
+    "score": 5,
+    "label_basis": "visible_score_before_and_after_capture",
+    "source": "Google built-in demonstration; not our agent"
+  },
+  {
+    "image": "score-6-0.jpg",
+    "score": 6,
+    "label_basis": "visible_score_before_and_after_capture",
+    "source": "Google built-in demonstration; not our agent"
+  },
+  {
+    "image": "score-6-1.jpg",
+    "score": 6,
+    "label_basis": "visible_score_before_and_after_capture",
+    "source": "Google built-in demonstration; not our agent"
+  },
+  {
+    "image": "score-7-0.jpg",
+    "score": 7,
+    "label_basis": "visible_score_before_and_after_capture",
+    "source": "Google built-in demonstration; not our agent"
+  },
+  {
+    "image": "score-7-1.jpg",
+    "score": 7,
+    "label_basis": "visible_score_before_and_after_capture",
+    "source": "Google built-in demonstration; not our agent"
+  },
+  {
+    "image": "score-8-0.jpg",
+    "score": 8,
+    "label_basis": "visible_score_before_and_after_capture",
+    "source": "Google built-in demonstration; not our agent"
+  },
+  {
+    "image": "score-8-1.jpg",
+    "score": 8,
+    "label_basis": "visible_score_before_and_after_capture",
+    "source": "Google built-in demonstration; not our agent"
+  },
+  {
+    "image": "score-9-0.jpg",
+    "score": 9,
+    "label_basis": "visible_score_before_and_after_capture",
+    "source": "Google built-in demonstration; not our agent"
+  },
+  {
+    "image": "score-9-1.jpg",
+    "score": 9,
+    "label_basis": "visible_score_before_and_after_capture",
+    "source": "Google built-in demonstration; not our agent"
+  },
+  {
+    "image": "score-10-0.jpg",
+    "score": 10,
+    "label_basis": "visible_score_before_and_after_capture",
+    "source": "Google built-in demonstration; not our agent"
+  },
+  {
+    "image": "score-10-1.jpg",
+    "score": 10,
+    "label_basis": "visible_score_before_and_after_capture",
+    "source": "Google built-in demonstration; not our agent"
+  },
+  {
+    "image": "score-11-0.jpg",
+    "score": 11,
+    "label_basis": "visible_score_before_and_after_capture",
+    "source": "Google built-in demonstration; not our agent"
+  },
+  {
+    "image": "score-11-1.jpg",
+    "score": 11,
+    "label_basis": "visible_score_before_and_after_capture",
+    "source": "Google built-in demonstration; not our agent"
+  },
+  {
+    "image": "score-12-0.jpg",
+    "score": 12,
+    "label_basis": "visible_score_before_and_after_capture",
+    "source": "Google built-in demonstration; not our agent"
+  },
+  {
+    "image": "score-12-1.jpg",
+    "score": 12,
+    "label_basis": "visible_score_before_and_after_capture",
+    "source": "Google built-in demonstration; not our agent"
+  }
+]

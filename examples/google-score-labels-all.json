@@ -1,0 +1,114 @@
+{
+  "label_basis": "Visible score unchanged before and after capture; Google built-in demonstration, not our agent. Thresholds selected on separate development sequence; validation captured after thresholds were fixed.",
+  "rect": [
+    286,
+    145,
+    64,
+    32
+  ],
+  "matching": "bounded_binary_mask",
+  "max_distance": 0.18,
+  "min_margin": 0.1,
+  "samples": [
+    {
+      "image": "../docs/images/google/score-20261129/calibration/score-0-0.jpg",
+      "score": 0
+    },
+    {
+      "image": "../docs/images/google/score-20261129/calibration/score-0-1.jpg",
+      "score": 0
+    },
+    {
+      "image": "../docs/images/google/score-20261129/calibration/score-1-0.jpg",
+      "score": 1
+    },
+    {
+      "image": "../docs/images/google/score-20261129/calibration/score-1-1.jpg",
+      "score": 1
+    },
+    {
+      "image": "../docs/images/google/score-20261129/calibration/score-2-0.jpg",
+      "score": 2
+    },
+    {
+      "image": "../docs/images/google/score-20261129/calibration/score-2-1.jpg",
+      "score": 2
+    },
+    {
+      "image": "../docs/images/google/score-20261129/calibration/score-3-0.jpg",
+      "score": 3
+    },
+    {
+      "image": "../docs/images/google/score-20261129/calibration/score-4-0.jpg",
+      "score": 4
+    },
+    {
+      "image": "../docs/images/google/score-20261129/calibration/score-4-1.jpg",
+      "score": 4
+    },
+    {
+      "image": "../docs/images/google/score-20261129/calibration/score-5-0.jpg",
+      "score": 5
+    },
+    {
+      "image": "../docs/images/google/score-20261129/calibration/score-5-1.jpg",
+      "score": 5
+    },
+    {
+      "image": "../docs/images/google/score-20261129/calibration/score-6-0.jpg",
+      "score": 6
+    },
+    {
+      "image": "../docs/images/google/score-20261129/calibration/score-6-1.jpg",
+      "score": 6
+    },
+    {
+      "image": "../docs/images/google/score-20261129/calibration/score-7-0.jpg",
+      "score": 7
+    },
+    {
+      "image": "../docs/images/google/score-20261129/calibration/score-7-1.jpg",
+      "score": 7
+    },
+    {
+      "image": "../docs/images/google/score-20261129/calibration/score-8-0.jpg",
+      "score": 8
+    },
+    {
+      "image": "../docs/images/google/score-20261129/calibration/score-8-1.jpg",
+      "score": 8
+    },
+    {
+      "image": "../docs/images/google/score-20261129/calibration/score-9-0.jpg",
+      "score": 9
+    },
+    {
+      "image": "../docs/images/google/score-20261129/calibration/score-9-1.jpg",
+      "score": 9
+    },
+    {
+      "image": "../docs/images/google/score-20261129/calibration/score-10-0.jpg",
+      "score": 10
+    },
+    {
+      "image": "../docs/images/google/score-20261129/calibration/score-10-1.jpg",
+      "score": 10
+    },
+    {
+      "image": "../docs/images/google/score-20261129/calibration/score-11-0.jpg",
+      "score": 11
+    },
+    {
+      "image": "../docs/images/google/score-20261129/calibration/score-11-1.jpg",
+      "score": 11
+    },
+    {
+      "image": "../docs/images/google/score-20261129/calibration/score-12-0.jpg",
+      "score": 12
+    },
+    {
+      "image": "../docs/images/google/score-20261129/calibration/score-12-1.jpg",
+      "score": 12
+    }
+  ]
+}

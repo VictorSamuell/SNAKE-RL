@@ -13,6 +13,29 @@ from pathlib import Path
 import numpy as np
 
 
+def glyph_distance(glyph, template):
+    """Erro sobre a união dos pixels, tolerando até um pixel de alinhamento.
+
+    Não estica símbolos: dimensões muito diferentes são recusadas. O limite
+    absoluto e a distância ao segundo candidato impedem escolher só o mais próximo.
+    """
+    if any(abs(a-b) > 1 for a, b in zip(glyph.shape, template.shape)):
+        return 1.0
+    height = max(glyph.shape[0], template.shape[0])+2
+    width = max(glyph.shape[1], template.shape[1])+2
+    actual = np.zeros((height, width), dtype=bool)
+    actual[1:1+glyph.shape[0], 1:1+glyph.shape[1]] = glyph
+    best = 1.0
+    for y in range(3):
+        for x in range(3):
+            candidate = np.zeros_like(actual)
+            candidate[y:y+template.shape[0], x:x+template.shape[1]] = template
+            union = np.count_nonzero(actual | candidate)
+            if union:
+                best = min(best, float(np.count_nonzero(actual ^ candidate)/union))
+    return best
+
+
 def _glyphs(rgb, rect, threshold):
     """Separa dígitos brancos por colunas vazias, preservando ruído como ambiguidade."""
     if rgb.ndim != 3 or rgb.shape[2] != 3:
@@ -70,18 +93,22 @@ def calibrate_profile(document, base_dir):
                 templates[digit].append(rows)
         sources.append({"image": sample["image"], "score": value,
                         "sha256": hashlib.sha256(path.read_bytes()).hexdigest()})
-    return {"schema_version": 1, "method": "calibrated_white_digit_templates",
+    result = {"schema_version": 1, "method": "calibrated_white_digit_templates",
             "capture_size": geometry, "rect": rect, "white_threshold": threshold,
             "matching": "exact_binary_mask",
             "label_basis": document["label_basis"], "calibration_samples": sources,
             "supported_digits": sorted(templates), "templates": templates}
+    if document.get("matching") == "bounded_binary_mask":
+        result.update(matching="bounded_binary_mask",
+                      max_distance=document["max_distance"], min_margin=document["min_margin"])
+    return result
 
 
 def read_score(rgb, profile, *, max_score):
-    """Retorna valor ou motivo de recusa, exigindo correspondência exata da máscara.
+    """Retorna valor ou recusa, usando o método explícito do perfil.
 
-    A comparação exige as mesmas dimensões do glifo. Uma janela redimensionada,
-    símbolos cortados, desconhecidos ou candidatos próximos não fornecem placar.
+    Perfis históricos usam igualdade exata. O perfil tolerante limita distância
+    e exige margem para o segundo candidato. Geometria alterada é sempre recusada.
     """
     result = {"accepted": False, "value": None, "source": "same_image_pixels",
               "reason": None, "digits": []}
@@ -91,8 +118,13 @@ def read_score(rgb, profile, *, max_score):
         raise ValueError("A captura precisa estar em RGB.")
     if profile.get("schema_version") != 1:
         raise ValueError("Versao de perfil nao suportada.")
-    if profile.get("matching") != "exact_binary_mask":
+    matching = profile.get("matching")
+    if matching not in ("exact_binary_mask", "bounded_binary_mask"):
         raise ValueError("Metodo de comparacao de placar nao suportado.")
+    if matching == "bounded_binary_mask" and not (
+            0 <= profile.get("max_distance", -1) <= .25
+            and 0 < profile.get("min_margin", -1) <= 1):
+        raise ValueError("Limites de distancia ou margem invalidos.")
     if [rgb.shape[1], rgb.shape[0]] != profile["capture_size"]:
         return {**result, "reason": "capture_geometry_changed"}
     try:
@@ -102,25 +134,40 @@ def read_score(rgb, profile, *, max_score):
     recognized = []
     for glyph in glyphs:
         candidates = []
+        distances = {}
         for digit, examples in profile["templates"].items():
             if digit not in "0123456789" or len(digit) != 1:
                 raise ValueError("Digito invalido no perfil.")
             matched = False
+            distances[digit] = 1.0
             for rows in examples:
                 if not rows or any(len(row) != len(rows[0]) or set(row)-set("01") for row in rows):
                     raise ValueError("Mascara de calibracao invalida.")
                 template = np.asarray([[v == "1" for v in row] for row in rows])
+                if matching == "bounded_binary_mask":
+                    distances[digit] = min(distances[digit], glyph_distance(glyph, template))
                 if template.shape == glyph.shape and np.array_equal(template, glyph):
                     matched = True
             if matched:
                 candidates.append(digit)
+        if matching == "bounded_binary_mask":
+            ranking = sorted(distances, key=distances.get)
+            if not ranking or distances[ranking[0]] > profile["max_distance"]:
+                return {**result, "reason": "unknown_digit"}
+            if len(ranking) > 1 and distances[ranking[1]]-distances[ranking[0]] < profile["min_margin"]:
+                return {**result, "reason": "ambiguous_digit"}
+            candidates = [ranking[0]]
         if not candidates:
             return {**result, "reason": "unknown_digit"}
         if len(candidates) > 1:
             return {**result, "reason": "ambiguous_digit"}
         digit = candidates[0]
         recognized.append(digit)
-        result["digits"].append({"digit": digit, "match": "exact_binary_mask"})
+        detail = {"digit": digit, "match": matching}
+        if matching == "bounded_binary_mask":
+            detail["distance"] = distances[digit]
+            detail["margin"] = distances[ranking[1]]-distances[digit] if len(ranking) > 1 else 1.0
+        result["digits"].append(detail)
     text = "".join(recognized)
     if len(text) > 1 and text.startswith("0"):
         return {**result, "reason": "unexpected_leading_zero"}

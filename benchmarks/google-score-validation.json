@@ -1,0 +1,980 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-29",
+  "scope": "OCR only; Google built-in demo is not agent performance",
+  "calibration_samples": 25,
+  "development_samples": 62,
+  "development_exact_matches": 26,
+  "validation_samples": 49,
+  "validation_correct": 49,
+  "validation_wrong_accepted": 0,
+  "validation_rejected": 0,
+  "profile": "calibrations/google-score-all.json",
+  "validation_manifest": "docs/images/google/score-20261129/validation/samples.json",
+  "results": [
+    {
+      "image": "score-0-0.jpg",
+      "expected": 0,
+      "accepted": true,
+      "value": 0,
+      "source": "same_image_pixels",
+      "reason": "matched_calibration",
+      "digits": [
+        {
+          "digit": "0",
+          "match": "bounded_binary_mask",
+          "distance": 0.03508771929824561,
+          "margin": 0.2982456140350877
+        }
+      ]
+    },
+    {
+      "image": "score-0-1.jpg",
+      "expected": 0,
+      "accepted": true,
+      "value": 0,
+      "source": "same_image_pixels",
+      "reason": "matched_calibration",
+      "digits": [
+        {
+          "digit": "0",
+          "match": "bounded_binary_mask",
+          "distance": 0.0,
+          "margin": 0.34615384615384615
+        }
+      ]
+    },
+    {
+      "image": "score-1-0.jpg",
+      "expected": 1,
+      "accepted": true,
+      "value": 1,
+      "source": "same_image_pixels",
+      "reason": "matched_calibration",
+      "digits": [
+        {
+          "digit": "1",
+          "match": "bounded_binary_mask",
+          "distance": 0.0,
+          "margin": 1.0
+        }
+      ]
+    },
+    {
+      "image": "score-2-0.jpg",
+      "expected": 2,
+      "accepted": true,
+      "value": 2,
+      "source": "same_image_pixels",
+      "reason": "matched_calibration",
+      "digits": [
+        {
+          "digit": "2",
+          "match": "bounded_binary_mask",
+          "distance": 0.0,
+          "margin": 0.5529411764705883
+        }
+      ]
+    },
+    {
+      "image": "score-2-1.jpg",
+      "expected": 2,
+      "accepted": true,
+      "value": 2,
+      "source": "same_image_pixels",
+      "reason": "matched_calibration",
+      "digits": [
+        {
+          "digit": "2",
+          "match": "bounded_binary_mask",
+          "distance": 0.0,
+          "margin": 0.5529411764705883
+        }
+      ]
+    },
+    {
+      "image": "score-3-0.jpg",
+      "expected": 3,
+      "accepted": true,
+      "value": 3,
+      "source": "same_image_pixels",
+      "reason": "matched_calibration",
+      "digits": [
+        {
+          "digit": "3",
+          "match": "bounded_binary_mask",
+          "distance": 0.0,
+          "margin": 0.27631578947368424
+        }
+      ]
+    },
+    {
+      "image": "score-3-1.jpg",
+      "expected": 3,
+      "accepted": true,
+      "value": 3,
+      "source": "same_image_pixels",
+      "reason": "matched_calibration",
+      "digits": [
+        {
+          "digit": "3",
+          "match": "bounded_binary_mask",
+          "distance": 0.0,
+          "margin": 0.27631578947368424
+        }
+      ]
+    },
+    {
+      "image": "score-4-0.jpg",
+      "expected": 4,
+      "accepted": true,
+      "value": 4,
+      "source": "same_image_pixels",
+      "reason": "matched_calibration",
+      "digits": [
+        {
+          "digit": "4",
+          "match": "bounded_binary_mask",
+          "distance": 0.0,
+          "margin": 0.65625
+        }
+      ]
+    },
+    {
+      "image": "score-4-1.jpg",
+      "expected": 4,
+      "accepted": true,
+      "value": 4,
+      "source": "same_image_pixels",
+      "reason": "matched_calibration",
+      "digits": [
+        {
+          "digit": "4",
+          "match": "bounded_binary_mask",
+          "distance": 0.0,
+          "margin": 0.65625
+        }
+      ]
+    },
+    {
+      "image": "score-5-0.jpg",
+      "expected": 5,
+      "accepted": true,
+      "value": 5,
+      "source": "same_image_pixels",
+      "reason": "matched_calibration",
+      "digits": [
+        {
+          "digit": "5",
+          "match": "bounded_binary_mask",
+          "distance": 0.0,
+          "margin": 0.3246753246753247
+        }
+      ]
+    },
+    {
+      "image": "score-5-1.jpg",
+      "expected": 5,
+      "accepted": true,
+      "value": 5,
+      "source": "same_image_pixels",
+      "reason": "matched_calibration",
+      "digits": [
+        {
+          "digit": "5",
+          "match": "bounded_binary_mask",
+          "distance": 0.0,
+          "margin": 0.3246753246753247
+        }
+      ]
+    },
+    {
+      "image": "score-6-0.jpg",
+      "expected": 6,
+      "accepted": true,
+      "value": 6,
+      "source": "same_image_pixels",
+      "reason": "matched_calibration",
+      "digits": [
+        {
+          "digit": "6",
+          "match": "bounded_binary_mask",
+          "distance": 0.0,
+          "margin": 0.3246753246753247
+        }
+      ]
+    },
+    {
+      "image": "score-6-1.jpg",
+      "expected": 6,
+      "accepted": true,
+      "value": 6,
+      "source": "same_image_pixels",
+      "reason": "matched_calibration",
+      "digits": [
+        {
+          "digit": "6",
+          "match": "bounded_binary_mask",
+          "distance": 0.0,
+          "margin": 0.3246753246753247
+        }
+      ]
+    },
+    {
+      "image": "score-7-0.jpg",
+      "expected": 7,
+      "accepted": true,
+      "value": 7,
+      "source": "same_image_pixels",
+      "reason": "matched_calibration",
+      "digits": [
+        {
+          "digit": "7",
+          "match": "bounded_binary_mask",
+          "distance": 0.0,
+          "margin": 0.6842105263157895
+        }
+      ]
+    },
+    {
+      "image": "score-7-1.jpg",
+      "expected": 7,
+      "accepted": true,
+      "value": 7,
+      "source": "same_image_pixels",
+      "reason": "matched_calibration",
+      "digits": [
+        {
+          "digit": "7",
+          "match": "bounded_binary_mask",
+          "distance": 0.0,
+          "margin": 0.6842105263157895
+        }
+      ]
+    },
+    {
+      "image": "score-8-0.jpg",
+      "expected": 8,
+      "accepted": true,
+      "value": 8,
+      "source": "same_image_pixels",
+      "reason": "matched_calibration",
+      "digits": [
+        {
+          "digit": "8",
+          "match": "bounded_binary_mask",
+          "distance": 0.0,
+          "margin": 0.27631578947368424
+        }
+      ]
+    },
+    {
+      "image": "score-8-1.jpg",
+      "expected": 8,
+      "accepted": true,
+      "value": 8,
+      "source": "same_image_pixels",
+      "reason": "matched_calibration",
+      "digits": [
+        {
+          "digit": "8",
+          "match": "bounded_binary_mask",
+          "distance": 0.0,
+          "margin": 0.27631578947368424
+        }
+      ]
+    },
+    {
+      "image": "score-9-0.jpg",
+      "expected": 9,
+      "accepted": true,
+      "value": 9,
+      "source": "same_image_pixels",
+      "reason": "matched_calibration",
+      "digits": [
+        {
+          "digit": "9",
+          "match": "bounded_binary_mask",
+          "distance": 0.0,
+          "margin": 0.34177215189873417
+        }
+      ]
+    },
+    {
+      "image": "score-9-1.jpg",
+      "expected": 9,
+      "accepted": true,
+      "value": 9,
+      "source": "same_image_pixels",
+      "reason": "matched_calibration",
+      "digits": [
+        {
+          "digit": "9",
+          "match": "bounded_binary_mask",
+          "distance": 0.0,
+          "margin": 0.34177215189873417
+        }
+      ]
+    },
+    {
+      "image": "score-10-0.jpg",
+      "expected": 10,
+      "accepted": true,
+      "value": 10,
+      "source": "same_image_pixels",
+      "reason": "matched_calibration",
+      "digits": [
+        {
+          "digit": "1",
+          "match": "bounded_binary_mask",
+          "distance": 0.0,
+          "margin": 1.0
+        },
+        {
+          "digit": "0",
+          "match": "bounded_binary_mask",
+          "distance": 0.0,
+          "margin": 0.34177215189873417
+        }
+      ]
+    },
+    {
+      "image": "score-10-1.jpg",
+      "expected": 10,
+      "accepted": true,
+      "value": 10,
+      "source": "same_image_pixels",
+      "reason": "matched_calibration",
+      "digits": [
+        {
+          "digit": "1",
+          "match": "bounded_binary_mask",
+          "distance": 0.0,
+          "margin": 1.0
+        },
+        {
+          "digit": "0",
+          "match": "bounded_binary_mask",
+          "distance": 0.0,
+          "margin": 0.34177215189873417
+        }
+      ]
+    },
+    {
+      "image": "score-11-0.jpg",
+      "expected": 11,
+      "accepted": true,
+      "value": 11,
+      "source": "same_image_pixels",
+      "reason": "matched_calibration",
+      "digits": [
+        {
+          "digit": "1",
+          "match": "bounded_binary_mask",
+          "distance": 0.0,
+          "margin": 1.0
+        },
+        {
+          "digit": "1",
+          "match": "bounded_binary_mask",
+          "distance": 0.0,
+          "margin": 1.0
+        }
+      ]
+    },
+    {
+      "image": "score-11-1.jpg",
+      "expected": 11,
+      "accepted": true,
+      "value": 11,
+      "source": "same_image_pixels",
+      "reason": "matched_calibration",
+      "digits": [
+        {
+          "digit": "1",
+          "match": "bounded_binary_mask",
+          "distance": 0.0,
+          "margin": 1.0
+        },
+        {
+          "digit": "1",
+          "match": "bounded_binary_mask",
+          "distance": 0.0,
+          "margin": 1.0
+        }
+      ]
+    },
+    {
+      "image": "score-12-0.jpg",
+      "expected": 12,
+      "accepted": true,
+      "value": 12,
+      "source": "same_image_pixels",
+      "reason": "matched_calibration",
+      "digits": [
+        {
+          "digit": "1",
+          "match": "bounded_binary_mask",
+          "distance": 0.0,
+          "margin": 1.0
+        },
+        {
+          "digit": "2",
+          "match": "bounded_binary_mask",
+          "distance": 0.0,
+          "margin": 0.5348837209302325
+        }
+      ]
+    },
+    {
+      "image": "score-12-1.jpg",
+      "expected": 12,
+      "accepted": true,
+      "value": 12,
+      "source": "same_image_pixels",
+      "reason": "matched_calibration",
+      "digits": [
+        {
+          "digit": "1",
+          "match": "bounded_binary_mask",
+          "distance": 0.0,
+          "margin": 1.0
+        },
+        {
+          "digit": "2",
+          "match": "bounded_binary_mask",
+          "distance": 0.0,
+          "margin": 0.5348837209302325
+        }
+      ]
+    },
+    {
+      "image": "score-13-0.jpg",
+      "expected": 13,
+      "accepted": true,
+      "value": 13,
+      "source": "same_image_pixels",
+      "reason": "matched_calibration",
+      "digits": [
+        {
+          "digit": "1",
+          "match": "bounded_binary_mask",
+          "distance": 0.0,
+          "margin": 1.0
+        },
+        {
+          "digit": "3",
+          "match": "bounded_binary_mask",
+          "distance": 0.1,
+          "margin": 0.2026315789473684
+        }
+      ]
+    },
+    {
+      "image": "score-13-1.jpg",
+      "expected": 13,
+      "accepted": true,
+      "value": 13,
+      "source": "same_image_pixels",
+      "reason": "matched_calibration",
+      "digits": [
+        {
+          "digit": "1",
+          "match": "bounded_binary_mask",
+          "distance": 0.0,
+          "margin": 1.0
+        },
+        {
+          "digit": "3",
+          "match": "bounded_binary_mask",
+          "distance": 0.1,
+          "margin": 0.2026315789473684
+        }
+      ]
+    },
+    {
+      "image": "score-14-0.jpg",
+      "expected": 14,
+      "accepted": true,
+      "value": 14,
+      "source": "same_image_pixels",
+      "reason": "matched_calibration",
+      "digits": [
+        {
+          "digit": "1",
+          "match": "bounded_binary_mask",
+          "distance": 0.0,
+          "margin": 1.0
+        },
+        {
+          "digit": "4",
+          "match": "bounded_binary_mask",
+          "distance": 0.06779661016949153,
+          "margin": 0.5954686959529574
+        }
+      ]
+    },
+    {
+      "image": "score-14-1.jpg",
+      "expected": 14,
+      "accepted": true,
+      "value": 14,
+      "source": "same_image_pixels",
+      "reason": "matched_calibration",
+      "digits": [
+        {
+          "digit": "1",
+          "match": "bounded_binary_mask",
+          "distance": 0.0,
+          "margin": 1.0
+        },
+        {
+          "digit": "4",
+          "match": "bounded_binary_mask",
+          "distance": 0.06779661016949153,
+          "margin": 0.5954686959529574
+        }
+      ]
+    },
+    {
+      "image": "score-15-0.jpg",
+      "expected": 15,
+      "accepted": true,
+      "value": 15,
+      "source": "same_image_pixels",
+      "reason": "matched_calibration",
+      "digits": [
+        {
+          "digit": "1",
+          "match": "bounded_binary_mask",
+          "distance": 0.0,
+          "margin": 1.0
+        },
+        {
+          "digit": "5",
+          "match": "bounded_binary_mask",
+          "distance": 0.078125,
+          "margin": 0.2509889240506329
+        }
+      ]
+    },
+    {
+      "image": "score-15-1.jpg",
+      "expected": 15,
+      "accepted": true,
+      "value": 15,
+      "source": "same_image_pixels",
+      "reason": "matched_calibration",
+      "digits": [
+        {
+          "digit": "1",
+          "match": "bounded_binary_mask",
+          "distance": 0.0,
+          "margin": 1.0
+        },
+        {
+          "digit": "5",
+          "match": "bounded_binary_mask",
+          "distance": 0.078125,
+          "margin": 0.2509889240506329
+        }
+      ]
+    },
+    {
+      "image": "score-16-0.jpg",
+      "expected": 16,
+      "accepted": true,
+      "value": 16,
+      "source": "same_image_pixels",
+      "reason": "matched_calibration",
+      "digits": [
+        {
+          "digit": "1",
+          "match": "bounded_binary_mask",
+          "distance": 0.0,
+          "margin": 1.0
+        },
+        {
+          "digit": "6",
+          "match": "bounded_binary_mask",
+          "distance": 0.1232876712328767,
+          "margin": 0.14698259903739358
+        }
+      ]
+    },
+    {
+      "image": "score-16-1.jpg",
+      "expected": 16,
+      "accepted": true,
+      "value": 16,
+      "source": "same_image_pixels",
+      "reason": "matched_calibration",
+      "digits": [
+        {
+          "digit": "1",
+          "match": "bounded_binary_mask",
+          "distance": 0.0,
+          "margin": 1.0
+        },
+        {
+          "digit": "6",
+          "match": "bounded_binary_mask",
+          "distance": 0.1232876712328767,
+          "margin": 0.14698259903739358
+        }
+      ]
+    },
+    {
+      "image": "score-17-0.jpg",
+      "expected": 17,
+      "accepted": true,
+      "value": 17,
+      "source": "same_image_pixels",
+      "reason": "matched_calibration",
+      "digits": [
+        {
+          "digit": "1",
+          "match": "bounded_binary_mask",
+          "distance": 0.02702702702702703,
+          "margin": 0.972972972972973
+        },
+        {
+          "digit": "7",
+          "match": "bounded_binary_mask",
+          "distance": 0.0851063829787234,
+          "margin": 0.5642442663719259
+        }
+      ]
+    },
+    {
+      "image": "score-17-1.jpg",
+      "expected": 17,
+      "accepted": true,
+      "value": 17,
+      "source": "same_image_pixels",
+      "reason": "matched_calibration",
+      "digits": [
+        {
+          "digit": "1",
+          "match": "bounded_binary_mask",
+          "distance": 0.02702702702702703,
+          "margin": 0.972972972972973
+        },
+        {
+          "digit": "7",
+          "match": "bounded_binary_mask",
+          "distance": 0.0851063829787234,
+          "margin": 0.5642442663719259
+        }
+      ]
+    },
+    {
+      "image": "score-18-0.jpg",
+      "expected": 18,
+      "accepted": true,
+      "value": 18,
+      "source": "same_image_pixels",
+      "reason": "matched_calibration",
+      "digits": [
+        {
+          "digit": "1",
+          "match": "bounded_binary_mask",
+          "distance": 0.0,
+          "margin": 1.0
+        },
+        {
+          "digit": "8",
+          "match": "bounded_binary_mask",
+          "distance": 0.12162162162162163,
+          "margin": 0.22504504504504505
+        }
+      ]
+    },
+    {
+      "image": "score-18-1.jpg",
+      "expected": 18,
+      "accepted": true,
+      "value": 18,
+      "source": "same_image_pixels",
+      "reason": "matched_calibration",
+      "digits": [
+        {
+          "digit": "1",
+          "match": "bounded_binary_mask",
+          "distance": 0.0,
+          "margin": 1.0
+        },
+        {
+          "digit": "8",
+          "match": "bounded_binary_mask",
+          "distance": 0.12162162162162163,
+          "margin": 0.22504504504504505
+        }
+      ]
+    },
+    {
+      "image": "score-19-0.jpg",
+      "expected": 19,
+      "accepted": true,
+      "value": 19,
+      "source": "same_image_pixels",
+      "reason": "matched_calibration",
+      "digits": [
+        {
+          "digit": "1",
+          "match": "bounded_binary_mask",
+          "distance": 0.0,
+          "margin": 1.0
+        },
+        {
+          "digit": "9",
+          "match": "bounded_binary_mask",
+          "distance": 0.16666666666666666,
+          "margin": 0.16666666666666666
+        }
+      ]
+    },
+    {
+      "image": "score-19-1.jpg",
+      "expected": 19,
+      "accepted": true,
+      "value": 19,
+      "source": "same_image_pixels",
+      "reason": "matched_calibration",
+      "digits": [
+        {
+          "digit": "1",
+          "match": "bounded_binary_mask",
+          "distance": 0.0,
+          "margin": 1.0
+        },
+        {
+          "digit": "9",
+          "match": "bounded_binary_mask",
+          "distance": 0.16666666666666666,
+          "margin": 0.16666666666666666
+        }
+      ]
+    },
+    {
+      "image": "score-20-0.jpg",
+      "expected": 20,
+      "accepted": true,
+      "value": 20,
+      "source": "same_image_pixels",
+      "reason": "matched_calibration",
+      "digits": [
+        {
+          "digit": "2",
+          "match": "bounded_binary_mask",
+          "distance": 0.03636363636363636,
+          "margin": 0.5165775401069519
+        },
+        {
+          "digit": "0",
+          "match": "bounded_binary_mask",
+          "distance": 0.031746031746031744,
+          "margin": 0.33075396825396824
+        }
+      ]
+    },
+    {
+      "image": "score-20-1.jpg",
+      "expected": 20,
+      "accepted": true,
+      "value": 20,
+      "source": "same_image_pixels",
+      "reason": "matched_calibration",
+      "digits": [
+        {
+          "digit": "2",
+          "match": "bounded_binary_mask",
+          "distance": 0.03636363636363636,
+          "margin": 0.5165775401069519
+        },
+        {
+          "digit": "0",
+          "match": "bounded_binary_mask",
+          "distance": 0.031746031746031744,
+          "margin": 0.33075396825396824
+        }
+      ]
+    },
+    {
+      "image": "score-21-0.jpg",
+      "expected": 21,
+      "accepted": true,
+      "value": 21,
+      "source": "same_image_pixels",
+      "reason": "matched_calibration",
+      "digits": [
+        {
+          "digit": "2",
+          "match": "bounded_binary_mask",
+          "distance": 0.03636363636363636,
+          "margin": 0.5165775401069519
+        },
+        {
+          "digit": "1",
+          "match": "bounded_binary_mask",
+          "distance": 0.02702702702702703,
+          "margin": 0.972972972972973
+        }
+      ]
+    },
+    {
+      "image": "score-21-1.jpg",
+      "expected": 21,
+      "accepted": true,
+      "value": 21,
+      "source": "same_image_pixels",
+      "reason": "matched_calibration",
+      "digits": [
+        {
+          "digit": "2",
+          "match": "bounded_binary_mask",
+          "distance": 0.03636363636363636,
+          "margin": 0.5165775401069519
+        },
+        {
+          "digit": "1",
+          "match": "bounded_binary_mask",
+          "distance": 0.02702702702702703,
+          "margin": 0.972972972972973
+        }
+      ]
+    },
+    {
+      "image": "score-22-0.jpg",
+      "expected": 22,
+      "accepted": true,
+      "value": 22,
+      "source": "same_image_pixels",
+      "reason": "matched_calibration",
+      "digits": [
+        {
+          "digit": "2",
+          "match": "bounded_binary_mask",
+          "distance": 0.07142857142857142,
+          "margin": 0.49833887043189373
+        },
+        {
+          "digit": "2",
+          "match": "bounded_binary_mask",
+          "distance": 0.034482758620689655,
+          "margin": 0.5172413793103449
+        }
+      ]
+    },
+    {
+      "image": "score-23-0.jpg",
+      "expected": 23,
+      "accepted": true,
+      "value": 23,
+      "source": "same_image_pixels",
+      "reason": "matched_calibration",
+      "digits": [
+        {
+          "digit": "2",
+          "match": "bounded_binary_mask",
+          "distance": 0.05357142857142857,
+          "margin": 0.4876050420168067
+        },
+        {
+          "digit": "3",
+          "match": "bounded_binary_mask",
+          "distance": 0.1,
+          "margin": 0.2026315789473684
+        }
+      ]
+    },
+    {
+      "image": "score-23-1.jpg",
+      "expected": 23,
+      "accepted": true,
+      "value": 23,
+      "source": "same_image_pixels",
+      "reason": "matched_calibration",
+      "digits": [
+        {
+          "digit": "2",
+          "match": "bounded_binary_mask",
+          "distance": 0.05357142857142857,
+          "margin": 0.4876050420168067
+        },
+        {
+          "digit": "3",
+          "match": "bounded_binary_mask",
+          "distance": 0.1,
+          "margin": 0.2026315789473684
+        }
+      ]
+    },
+    {
+      "image": "score-24-0.jpg",
+      "expected": 24,
+      "accepted": true,
+      "value": 24,
+      "source": "same_image_pixels",
+      "reason": "matched_calibration",
+      "digits": [
+        {
+          "digit": "2",
+          "match": "bounded_binary_mask",
+          "distance": 0.01818181818181818,
+          "margin": 0.5229946524064171
+        },
+        {
+          "digit": "4",
+          "match": "bounded_binary_mask",
+          "distance": 0.0847457627118644,
+          "margin": 0.5887236250432376
+        }
+      ]
+    },
+    {
+      "image": "score-24-1.jpg",
+      "expected": 24,
+      "accepted": true,
+      "value": 24,
+      "source": "same_image_pixels",
+      "reason": "matched_calibration",
+      "digits": [
+        {
+          "digit": "2",
+          "match": "bounded_binary_mask",
+          "distance": 0.01818181818181818,
+          "margin": 0.5229946524064171
+        },
+        {
+          "digit": "4",
+          "match": "bounded_binary_mask",
+          "distance": 0.0847457627118644,
+          "margin": 0.5887236250432376
+        }
+      ]
+    },
+    {
+      "image": "score-25-0.jpg",
+      "expected": 25,
+      "accepted": true,
+      "value": 25,
+      "source": "same_image_pixels",
+      "reason": "matched_calibration",
+      "digits": [
+        {
+          "digit": "2",
+          "match": "bounded_binary_mask",
+          "distance": 0.03571428571428571,
+          "margin": 0.527504105090312
+        },
+        {
+          "digit": "5",
+          "match": "bounded_binary_mask",
+          "distance": 0.078125,
+          "margin": 0.2509889240506329
+        }
+      ]
+    }
+  ]
+}

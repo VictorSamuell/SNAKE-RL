@@ -1,0 +1,374 @@
+[
+  {
+    "image": "score-0-0.jpg",
+    "score": 0,
+    "label_basis": "visible_score_before_and_after_capture",
+    "source": "Independent Google demonstration; not our agent"
+  },
+  {
+    "image": "score-0-1.jpg",
+    "score": 0,
+    "label_basis": "visible_score_before_and_after_capture",
+    "source": "Independent Google demonstration; not our agent"
+  },
+  {
+    "image": "score-1-0.jpg",
+    "score": 1,
+    "label_basis": "visible_score_before_and_after_capture",
+    "source": "Independent Google demonstration; not our agent"
+  },
+  {
+    "image": "score-1-1.jpg",
+    "score": 1,
+    "label_basis": "visible_score_before_and_after_capture",
+    "source": "Independent Google demonstration; not our agent"
+  },
+  {
+    "image": "score-2-0.jpg",
+    "score": 2,
+    "label_basis": "visible_score_before_and_after_capture",
+    "source": "Independent Google demonstration; not our agent"
+  },
+  {
+    "image": "score-2-1.jpg",
+    "score": 2,
+    "label_basis": "visible_score_before_and_after_capture",
+    "source": "Independent Google demonstration; not our agent"
+  },
+  {
+    "image": "score-3-0.jpg",
+    "score": 3,
+    "label_basis": "visible_score_before_and_after_capture",
+    "source": "Independent Google demonstration; not our agent"
+  },
+  {
+    "image": "score-3-1.jpg",
+    "score": 3,
+    "label_basis": "visible_score_before_and_after_capture",
+    "source": "Independent Google demonstration; not our agent"
+  },
+  {
+    "image": "score-4-0.jpg",
+    "score": 4,
+    "label_basis": "visible_score_before_and_after_capture",
+    "source": "Independent Google demonstration; not our agent"
+  },
+  {
+    "image": "score-4-1.jpg",
+    "score": 4,
+    "label_basis": "visible_score_before_and_after_capture",
+    "source": "Independent Google demonstration; not our agent"
+  },
+  {
+    "image": "score-5-0.jpg",
+    "score": 5,
+    "label_basis": "visible_score_before_and_after_capture",
+    "source": "Independent Google demonstration; not our agent"
+  },
+  {
+    "image": "score-5-1.jpg",
+    "score": 5,
+    "label_basis": "visible_score_before_and_after_capture",
+    "source": "Independent Google demonstration; not our agent"
+  },
+  {
+    "image": "score-6-0.jpg",
+    "score": 6,
+    "label_basis": "visible_score_before_and_after_capture",
+    "source": "Independent Google demonstration; not our agent"
+  },
+  {
+    "image": "score-6-1.jpg",
+    "score": 6,
+    "label_basis": "visible_score_before_and_after_capture",
+    "source": "Independent Google demonstration; not our agent"
+  },
+  {
+    "image": "score-7-0.jpg",
+    "score": 7,
+    "label_basis": "visible_score_before_and_after_capture",
+    "source": "Independent Google demonstration; not our agent"
+  },
+  {
+    "image": "score-7-1.jpg",
+    "score": 7,
+    "label_basis": "visible_score_before_and_after_capture",
+    "source": "Independent Google demonstration; not our agent"
+  },
+  {
+    "image": "score-8-0.jpg",
+    "score": 8,
+    "label_basis": "visible_score_before_and_after_capture",
+    "source": "Independent Google demonstration; not our agent"
+  },
+  {
+    "image": "score-8-1.jpg",
+    "score": 8,
+    "label_basis": "visible_score_before_and_after_capture",
+    "source": "Independent Google demonstration; not our agent"
+  },
+  {
+    "image": "score-9-0.jpg",
+    "score": 9,
+    "label_basis": "visible_score_before_and_after_capture",
+    "source": "Independent Google demonstration; not our agent"
+  },
+  {
+    "image": "score-9-1.jpg",
+    "score": 9,
+    "label_basis": "visible_score_before_and_after_capture",
+    "source": "Independent Google demonstration; not our agent"
+  },
+  {
+    "image": "score-10-0.jpg",
+    "score": 10,
+    "label_basis": "visible_score_before_and_after_capture",
+    "source": "Independent Google demonstration; not our agent"
+  },
+  {
+    "image": "score-10-1.jpg",
+    "score": 10,
+    "label_basis": "visible_score_before_and_after_capture",
+    "source": "Independent Google demonstration; not our agent"
+  },
+  {
+    "image": "score-11-0.jpg",
+    "score": 11,
+    "label_basis": "visible_score_before_and_after_capture",
+    "source": "Independent Google demonstration; not our agent"
+  },
+  {
+    "image": "score-11-1.jpg",
+    "score": 11,
+    "label_basis": "visible_score_before_and_after_capture",
+    "source": "Independent Google demonstration; not our agent"
+  },
+  {
+    "image": "score-12-0.jpg",
+    "score": 12,
+    "label_basis": "visible_score_before_and_after_capture",
+    "source": "Independent Google demonstration; not our agent"
+  },
+  {
+    "image": "score-12-1.jpg",
+    "score": 12,
+    "label_basis": "visible_score_before_and_after_capture",
+    "source": "Independent Google demonstration; not our agent"
+  },
+  {
+    "image": "score-13-0.jpg",
+    "score": 13,
+    "label_basis": "visible_score_before_and_after_capture",
+    "source": "Independent Google demonstration; not our agent"
+  },
+  {
+    "image": "score-13-1.jpg",
+    "score": 13,
+    "label_basis": "visible_score_before_and_after_capture",
+    "source": "Independent Google demonstration; not our agent"
+  },
+  {
+    "image": "score-14-0.jpg",
+    "score": 14,
+    "label_basis": "visible_score_before_and_after_capture",
+    "source": "Independent Google demonstration; not our agent"
+  },
+  {
+    "image": "score-14-1.jpg",
+    "score": 14,
+    "label_basis": "visible_score_before_and_after_capture",
+    "source": "Independent Google demonstration; not our agent"
+  },
+  {
+    "image": "score-15-0.jpg",
+    "score": 15,
+    "label_basis": "visible_score_before_and_after_capture",
+    "source": "Independent Google demonstration; not our agent"
+  },
+  {
+    "image": "score-15-1.jpg",
+    "score": 15,
+    "label_basis": "visible_score_before_and_after_capture",
+    "source": "Independent Google demonstration; not our agent"
+  },
+  {
+    "image": "score-16-0.jpg",
+    "score": 16,
+    "label_basis": "visible_score_before_and_after_capture",
+    "source": "Independent Google demonstration; not our agent"
+  },
+  {
+    "image": "score-16-1.jpg",
+    "score": 16,
+    "label_basis": "visible_score_before_and_after_capture",
+    "source": "Independent Google demonstration; not our agent"
+  },
+  {
+    "image": "score-17-0.jpg",
+    "score": 17,
+    "label_basis": "visible_score_before_and_after_capture",
+    "source": "Independent Google demonstration; not our agent"
+  },
+  {
+    "image": "score-17-1.jpg",
+    "score": 17,
+    "label_basis": "visible_score_before_and_after_capture",
+    "source": "Independent Google demonstration; not our agent"
+  },
+  {
+    "image": "score-18-0.jpg",
+    "score": 18,
+    "label_basis": "visible_score_before_and_after_capture",
+    "source": "Independent Google demonstration; not our agent"
+  },
+  {
+    "image": "score-18-1.jpg",
+    "score": 18,
+    "label_basis": "visible_score_before_and_after_capture",
+    "source": "Independent Google demonstration; not our agent"
+  },
+  {
+    "image": "score-19-0.jpg",
+    "score": 19,
+    "label_basis": "visible_score_before_and_after_capture",
+    "source": "Independent Google demonstration; not our agent"
+  },
+  {
+    "image": "score-19-1.jpg",
+    "score": 19,
+    "label_basis": "visible_score_before_and_after_capture",
+    "source": "Independent Google demonstration; not our agent"
+  },
+  {
+    "image": "score-20-0.jpg",
+    "score": 20,
+    "label_basis": "visible_score_before_and_after_capture",
+    "source": "Independent Google demonstration; not our agent"
+  },
+  {
+    "image": "score-21-0.jpg",
+    "score": 21,
+    "label_basis": "visible_score_before_and_after_capture",
+    "source": "Independent Google demonstration; not our agent"
+  },
+  {
+    "image": "score-21-1.jpg",
+    "score": 21,
+    "label_basis": "visible_score_before_and_after_capture",
+    "source": "Independent Google demonstration; not our agent"
+  },
+  {
+    "image": "score-22-0.jpg",
+    "score": 22,
+    "label_basis": "visible_score_before_and_after_capture",
+    "source": "Independent Google demonstration; not our agent"
+  },
+  {
+    "image": "score-23-0.jpg",
+    "score": 23,
+    "label_basis": "visible_score_before_and_after_capture",
+    "source": "Independent Google demonstration; not our agent"
+  },
+  {
+    "image": "score-23-1.jpg",
+    "score": 23,
+    "label_basis": "visible_score_before_and_after_capture",
+    "source": "Independent Google demonstration; not our agent"
+  },
+  {
+    "image": "score-24-0.jpg",
+    "score": 24,
+    "label_basis": "visible_score_before_and_after_capture",
+    "source": "Independent Google demonstration; not our agent"
+  },
+  {
+    "image": "score-24-1.jpg",
+    "score": 24,
+    "label_basis": "visible_score_before_and_after_capture",
+    "source": "Independent Google demonstration; not our agent"
+  },
+  {
+    "image": "score-25-0.jpg",
+    "score": 25,
+    "label_basis": "visible_score_before_and_after_capture",
+    "source": "Independent Google demonstration; not our agent"
+  },
+  {
+    "image": "score-25-1.jpg",
+    "score": 25,
+    "label_basis": "visible_score_before_and_after_capture",
+    "source": "Independent Google demonstration; not our agent"
+  },
+  {
+    "image": "score-26-0.jpg",
+    "score": 26,
+    "label_basis": "visible_score_before_and_after_capture",
+    "source": "Independent Google demonstration; not our agent"
+  },
+  {
+    "image": "score-26-1.jpg",
+    "score": 26,
+    "label_basis": "visible_score_before_and_after_capture",
+    "source": "Independent Google demonstration; not our agent"
+  },
+  {
+    "image": "score-27-0.jpg",
+    "score": 27,
+    "label_basis": "visible_score_before_and_after_capture",
+    "source": "Independent Google demonstration; not our agent"
+  },
+  {
+    "image": "score-27-1.jpg",
+    "score": 27,
+    "label_basis": "visible_score_before_and_after_capture",
+    "source": "Independent Google demonstration; not our agent"
+  },
+  {
+    "image": "score-28-0.jpg",
+    "score": 28,
+    "label_basis": "visible_score_before_and_after_capture",
+    "source": "Independent Google demonstration; not our agent"
+  },
+  {
+    "image": "score-28-1.jpg",
+    "score": 28,
+    "label_basis": "visible_score_before_and_after_capture",
+    "source": "Independent Google demonstration; not our agent"
+  },
+  {
+    "image": "score-29-0.jpg",
+    "score": 29,
+    "label_basis": "visible_score_before_and_after_capture",
+    "source": "Independent Google demonstration; not our agent"
+  },
+  {
+    "image": "score-29-1.jpg",
+    "score": 29,
+    "label_basis": "visible_score_before_and_after_capture",
+    "source": "Independent Google demonstration; not our agent"
+  },
+  {
+    "image": "score-30-0.jpg",
+    "score": 30,
+    "label_basis": "visible_score_before_and_after_capture",
+    "source": "Independent Google demonstration; not our agent"
+  },
+  {
+    "image": "score-30-1.jpg",
+    "score": 30,
+    "label_basis": "visible_score_before_and_after_capture",
+    "source": "Independent Google demonstration; not our agent"
+  },
+  {
+    "image": "score-31-0.jpg",
+    "score": 31,
+    "label_basis": "visible_score_before_and_after_capture",
+    "source": "Independent Google demonstration; not our agent"
+  },
+  {
+    "image": "score-31-1.jpg",
+    "score": 31,
+    "label_basis": "visible_score_before_and_after_capture",
+    "source": "Independent Google demonstration; not our agent"
+  }
+]
