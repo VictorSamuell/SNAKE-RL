@@ -4,11 +4,16 @@ Um laboratório de aprendizado por reforço: construir um Snake confiável, trei
 
 Para estudar a implementação, siga o [guia de leitura do código](docs/COMO-FUNCIONA.md). Funções, classes, testes e configurações possuem comentários explicativos em português.
 
-A [primeira validação no Google Snake real](docs/GOOGLE-SNAKE.md) registra capturas,
-uma maçã obtida por controle programado e a análise visual da arena. O controle
-autônomo pela rede no navegador ainda está em desenvolvimento.
+O [piloto visual no Google Snake real](docs/PILOTO-GOOGLE.md) já escolheu curvas
+e chegou a **duas maçãs** numa tentativa curta. Há comando de execução, prints
+originais e logs. Usa BFS programado; é experimental, reconhece apenas os
+dígitos 0/1/2 e ainda não demonstra partidas completas. O cliente Python novo
+foi testado com capturas gravadas; o ensaio ao vivo usou o navegador integrado.
 
-A etapa seguinte já permite [rastrear estados e reproduzir decisões do modelo](docs/RASTREAMENTO.md)
+Para experimentar, siga as [instruções do piloto](docs/PILOTO-GOOGLE.md#executar-no-windows).
+O DQN continua sendo treinado e avaliado no simulador local.
+
+O módulo de replay permite [rastrear estados e reproduzir decisões do modelo](docs/RASTREAMENTO.md)
 sem enviar teclas, com bloqueio em caso de inconsistência entre capturas.
 
 **Estado do projeto:** simulador com tabuleiros quadrados e retangulares, incluindo presets dos tamanhos do Google Snake. O ciclo é uma estratégia programada que preenche tabuleiros compatíveis, com pelo menos um lado par e início alinhado. O DQN é um experimento de aprendizado; a existência de um modelo salvo não significa que ele aprendeu a vencer.
@@ -94,8 +99,8 @@ uma partida do jogo do Google.
 **O Normal é ímpar × ímpar:** não existe ciclo Hamiltoniano nesse retângulo com
 essas regras. O jogo e o treino funcionam, mas o agente `cycle` é recusado com
 uma explicação. Preencher 255 casas por outro percurso é possível; ainda não
-demonstramos um agente que faça isso consistentemente. Os algoritmos de busca
-e atalhos discutidos continuam como próximos experimentos.
+demonstramos um agente que faça isso consistentemente. O planejador BFS já existe como referência do piloto visual; atalhos seguros
+no ciclo continuam como próximos experimentos.
 
 Para iniciar um experimento no Normal, depois de entender o laboratório menor:
 
@@ -197,14 +202,16 @@ devem ser promovidos a `benchmarks/`.
 Integração visual em andamento: [detector por pixels](docs/VISAO-COMPUTACIONAL.md)
 e [reconstrução temporal calibrada](docs/LEITURA-TEMPORAL.md). O novo replay
 reconstrói um movimento nas capturas reais, condicionado a uma hipótese inicial
-declarada. Ainda não representa uma partida autônoma no Google.
+declarada. Esse replay histórico não representa uma partida autônoma; o
+ensaio posterior com controle está documentado em [Piloto Google](docs/PILOTO-GOOGLE.md).
 
 O [teste real com maçã e curva](docs/CAPTURA-CONTINUA.md) acrescenta 27 prints,
 correção da direção pelo pescoço e auditoria dos intervalos e do placar.
 
 A [leitura do placar no próprio print](docs/PLACAR-NO-PRINT.md) corrige a
-associação com leituras posteriores. O perfil atual reconhece os dígitos 0 e 1;
-os demais ainda precisam de calibração.
+associação com leituras posteriores. O perfil histórico reconhece 0/1; o novo
+perfil do [piloto ao vivo](docs/PILOTO-GOOGLE.md) acrescenta o 2. Os demais
+dígitos ainda precisam de calibração.
 
 ```text
 src/snake_rl/core.py     Regras independentes de bibliotecas de IA
@@ -234,7 +241,7 @@ A meta de engenharia desta etapa é ter uma experiência reproduzível de ponta 
 
 ## GitHub
 
-Esta pasta tem seu próprio repositório Git local e histórico de commits, separado do histórico do bot de Telegram. Ela ainda está fisicamente dentro da pasta do bot. Execute os comandos Git a partir de `snake-rl/` para operar no projeto correto. Nenhum remoto do Snake foi configurado e os commits ainda não foram enviados ao GitHub.
+Esta pasta tem seu próprio repositório Git local e histórico de commits, separado do histórico do bot de Telegram. Ela ainda está fisicamente dentro da pasta do bot. Execute os comandos Git a partir de `snake-rl/` para operar no projeto correto. O remoto `origin` aponta para [VictorSamuell/SNAKE-RL](https://github.com/VictorSamuell/SNAKE-RL), cuja branch padrão atual é `codex/initial-lab`.
 
 Nesta instalação, o Git do bot ignora `/snake-rl/` por meio de sua configuração local `.git/info/exclude`. Essa exclusão não altera os arquivos versionados do bot nem o controle de versão interno do Snake.
 
@@ -245,6 +252,6 @@ Telegram, execute **Developer: Reload Window** pela paleta (`Ctrl+Shift+P`).
 Na barra inferior deve aparecer a branch do Snake, atualmente `codex/initial-lab`.
 Não é necessário remover remotos, apagar `.git` ou reescrever o histórico.
 
-O workflow interno será executado quando este repositório for publicado no GitHub; ele não é um workflow do bot. `.venv/` e `runs/` ficam fora do controle de versão. Se mover o projeto, recrie o ambiente virtual no novo caminho, pois a instalação editável e os executáveis podem guardar caminhos absolutos. Escolha a licença antes da publicação.
+O workflow deste repositório define testes para pushes e pull requests; seus resultados ficam na aba Actions do GitHub. Ele não é um workflow do bot. `.venv/` e `runs/` ficam fora do controle de versão. Se mover o projeto, recrie o ambiente virtual no novo caminho, pois a instalação editável e os executáveis podem guardar caminhos absolutos.
 
 Referências: [Gymnasium: ambientes próprios](https://gymnasium.farama.org/introduction/create_custom_env/) · [Stable-Baselines3: DQN](https://stable-baselines3.readthedocs.io/en/master/modules/dqn.html).
