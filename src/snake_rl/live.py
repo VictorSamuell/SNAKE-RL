@@ -16,9 +16,9 @@ import numpy as np
 from snake_rl.boards import PRESETS
 from snake_rl.core import DIRECTIONS
 from snake_rl.google_adapter import KEYS, inspect_arena
-from snake_rl.planner import advance, choose_direction
+from snake_rl.planner import advance, choose_direction, GoogleCyclePlanner
 from snake_rl.scoreboard import read_score
-from snake_rl.vision import _eye_pairs
+from snake_rl.vision import _eye_pairs, _pixel_nose_pairs
 
 
 class VisualPilot:
@@ -46,16 +46,37 @@ class VisualPilot:
         self.food = None
         self.last_time = None
         self.last_seen = None
+        self.last_move_time = None
+        self.appearance = config.get("appearance", "standard")
+        if self.appearance not in ("standard", "pixel"):
+            raise ValueError("Aparencia precisa ser standard ou pixel.")
         self.last_command = self.direction
         self.moves = 0
         self.stopped = False
         self.max_gap = config.get("max_gap", .25)
         self.max_blind = config.get("max_blind", .35)
-        if not all(isinstance(v, (float, int)) and math.isfinite(v) and 0 < v <= .5
-                   for v in (self.max_gap, self.max_blind)):
-            raise ValueError("Limites de captura precisam estar entre zero e 0.5 segundo.")
+        if not all(isinstance(v, (float, int)) and math.isfinite(v) and 0 < v <= limit
+                   for v, limit in ((self.max_gap, .5), (self.max_blind, 1.0))):
+            raise ValueError("Intervalo maximo: 0.5 segundo; ocultacao maxima: 1 segundo.")
         self.decision_pending = False
         self.food_missing_since = None
+        self.anticipate_one_cell = config.get("anticipate_one_cell", True)
+        self.min_turn_interval = config.get("min_turn_interval", 0)
+        self.last_key_time = -math.inf
+        self.min_turn_progress = config.get("min_turn_progress", .5)
+        self.position_lead = config.get("position_lead", .025)
+        for name, value, upper in (("min_turn_interval", self.min_turn_interval, .5),
+                                   ("min_turn_progress", self.min_turn_progress, 1),
+                                   ("position_lead", self.position_lead, .5)):
+            if type(value) not in (int, float) or not math.isfinite(value) or not 0 <= value <= upper:
+                raise ValueError(f"{name} precisa estar entre 0 e {upper}.")
+        self.max_recovery_steps = config.get("max_recovery_steps", 2)
+        if type(self.max_recovery_steps) is not int or not 1 <= self.max_recovery_steps <= 6:
+            raise ValueError("Recuperacao precisa estar entre 1 e 6 passos.")
+        self.agent = config.get("agent", "bfs")
+        if self.agent not in ("bfs", "cycle"):
+            raise ValueError("Agente visual precisa ser bfs ou cycle.")
+        self.cycle = GoogleCyclePlanner(self.board) if self.agent == "cycle" else None
 
     def stop(self, reason, **extra):
         """Uma falha é terminal; Escape permite ao transporte encerrar a partida."""
@@ -71,17 +92,89 @@ class VisualPilot:
                 and not 0 < timestamp-self.last_time <= self.max_gap)):
             return self.stop("capture_gap")
         self.last_time = timestamp
+        if self.last_move_time is not None and timestamp-self.last_move_time > 1.0:
+            return self.stop("motion_stalled")
         reading = read_score(rgb, self.score_profile, max_score=self.board.area-3)
         if not reading["accepted"]:
             return self.stop("score_unreadable", score_reading=reading)
         score = reading["value"]
         inspection = inspect_arena(rgb, self.rect, self.board)
+        if self.offset is not None and self.food is None and score == self.score:
+            # A nova fruta pode aparecer enquanto a cabeça ainda gira. Sua leitura
+            # independe da confirmação da curva e não deve ser descartada nesse período.
+            visible_food = [p for p in inspection["food_candidates"] if tuple(p) not in self.body]
+            if len(visible_food) == 1:
+                self.food = tuple(visible_food[0])
+        if self.offset is not None and score != self.score:
+            if score != self.score+1 or self.food is None:
+                return self.stop("unexpected_score_change", observed_score=score)
+            # O crescimento confirma a chegada à fruta conhecida, mesmo que a
+            # animação de comer esconda os olhos. Aceita somente uma rota possível.
+            current, command = DIRECTIONS[self.direction], DIRECTIONS[self.last_command]
+            paths = set()
+            for count in range(1, self.max_recovery_steps+1):
+                paths.add((current,)*count)
+                paths.add((command,)*count)
+                paths.add((current,)+(command,)*(count-1))
+            candidates = []
+            for steps in paths:
+                body = self.body
+                for step in steps:
+                    target = (body[0][0]+step[0], body[0][1]+step[1])
+                    if not 0 <= target[0] < self.board.width or not 0 <= target[1] < self.board.height:
+                        body = None
+                        break
+                    body = advance(body, target, self.food)
+                    if body is None:
+                        break
+                if body is not None and body[0] == self.food and len(body) == len(self.body)+1:
+                    candidates.append((body, steps))
+            if len(candidates) != 1:
+                return self.stop("ambiguous_growth_path", observed_score=score)
+            self.body, steps = candidates[0]
+            self.moves += len(steps)
+            self.direction = DIRECTIONS.index(steps[-1])
+            self.score = score
+            self.food = None
+            result = self._decide(inspection, timestamp, True, None)
+            result["position_source"] = "score_and_unique_path_to_known_food"
+            return result
         x, y, width, height = self.rect
-        eyes = _eye_pairs(rgb[y:y+height, x:x+width].astype(np.int16),
-                         width/self.board.width, height/self.board.height)
+        arena = rgb[y:y+height, x:x+width].astype(np.int16)
+        eyes = _eye_pairs(arena, width/self.board.width, height/self.board.height)
+        if not eyes and self.appearance == "pixel" and self.offset is not None:
+            noses = _pixel_nose_pairs(arena, width/self.board.width, height/self.board.height)
+            if len(noses) == 1:
+                marker = noses[0]
+                expected_axis = "horizontal" if self.last_command % 2 else "vertical"
+                facing = self.last_command if marker["movement_axis"] == expected_axis else self.direction
+                if marker["movement_axis"] == ("horizontal" if facing % 2 else "vertical"):
+                    # A narina fica 0.675 casa à frente do centro dos olhos neste
+                    # desenho. Converte o marcador à mesma referência calibrada.
+                    marker["center_cells"] = (np.asarray(marker["center_cells"])
+                                               -.675*np.asarray(DIRECTIONS[facing])).tolist()
+                    marker["direction_candidate"] = facing
+                    eyes = [marker]
         direction = eyes[0]["direction_candidate"] if len(eyes) == 1 else None
         if len(eyes) == 1:
             expected_axis = "horizontal" if self.last_command % 2 else "vertical"
+            if self.offset is not None and self.last_command != self.direction:
+                # Os olhos giram antes de a cabeça sair da casa da curva. Só o
+                # novo eixo não prova movimento: exige a margem espacial configurada.
+                commanded_vector = np.asarray(DIRECTIONS[self.last_command])
+                progress = (np.asarray(eyes[0]["center_cells"])
+                            -np.asarray(self.body[0])-.5) @ commanded_vector
+                if progress < self.min_turn_progress:
+                    if timestamp-self.last_seen <= self.max_blind:
+                        return {"status": "waiting_for_turn", "key": None, "score": score}
+                    return self.stop("turn_not_confirmed")
+            if (self.offset is not None and self.last_command != self.direction
+                    and eyes[0].get("movement_axis") != expected_axis):
+                # Durante a rotação, arredondar a orientação antiga inventava uma
+                # casa além do ponto da curva. Aguarda a confirmação do novo eixo.
+                if timestamp-self.last_seen <= self.max_blind:
+                    return {"status": "waiting_for_turn", "key": None, "score": score}
+                return self.stop("turn_not_confirmed")
             if self.offset is not None and eyes[0].get("movement_axis") == expected_axis:
                 direction = self.last_command
             elif self.offset is not None and eyes[0].get("movement_axis") == (
@@ -110,9 +203,17 @@ class VisualPilot:
             other = 1-axis
             head_values = [0, 0]
             # Tolera ruído no cruzamento; saltos só passam pela hipótese limitada abaixo.
-            head_values[axis] = (math.floor(position[axis]+.025) if forward[axis] > 0
-                                 else math.ceil(position[axis]-.025))
+            head_values[axis] = (math.floor(position[axis]+self.position_lead) if forward[axis] > 0
+                                 else math.ceil(position[axis]-self.position_lead))
             head_values[other] = round(float(position[other]))
+            if (self.last_command != self.direction
+                    and head_values[other] != self.body[0][other]):
+                # Ao girar, os olhos podem assumir o novo eixo antes de chegar
+                # à linha/coluna da curva. Não transforma essa diagonal da
+                # animação em deslocamento lógico nem inventa uma casa lateral.
+                if timestamp-self.last_seen <= self.max_blind:
+                    return {"status": "waiting_for_turn", "key": None, "score": score}
+                return self.stop("turn_alignment_lost")
             if abs(position[other]-head_values[other]) > .22:
                 if timestamp-self.last_seen <= self.max_blind:
                     return {"status": "waiting_for_turn", "key": None, "score": score}
@@ -125,11 +226,12 @@ class VisualPilot:
                 commanded = DIRECTIONS[self.last_command]
                 previous = DIRECTIONS[self.direction]
                 steps = [delta] if delta in DIRECTIONS else []
-                if distance == 2 and timestamp-self.last_seen <= self.max_blind:
-                    if delta == (2*commanded[0], 2*commanded[1]):
-                        steps = [commanded, commanded]
-                    elif delta == (previous[0]+commanded[0], previous[1]+commanded[1]):
-                        steps = [previous, commanded]
+                if 2 <= distance <= self.max_recovery_steps and timestamp-self.last_seen <= self.max_blind:
+                    if delta == (distance*commanded[0], distance*commanded[1]):
+                        steps = [commanded]*distance
+                    elif delta == (previous[0]+(distance-1)*commanded[0],
+                                   previous[1]+(distance-1)*commanded[1]):
+                        steps = [previous]+[commanded]*(distance-1)
                 if not steps:
                     return self.stop("missed_move", head=list(head), old_head=list(self.body[0]))
                 if not 0 <= head[0] < self.board.width or not 0 <= head[1] < self.board.height:
@@ -142,6 +244,13 @@ class VisualPilot:
                     if body is None:
                         return self.stop("body_collision")
                 if score != expected_score:
+                    # Cabeçalho e interpolação podem cruzar a casa em frames
+                    # diferentes. Não confirma corpo nem envia tecla nesse intervalo.
+                    if (self.score <= score <= self.score+1
+                            and abs(score-expected_score) == 1
+                            and timestamp-self.last_seen <= self.max_blind):
+                        return {"status": "waiting_for_score", "key": None,
+                                "score": score, "expected_score": expected_score}
                     return self.stop("score_transition_mismatch", observed_score=score,
                                      head=list(head), previous_food=self.food)
                 self.body = body
@@ -153,27 +262,44 @@ class VisualPilot:
                 if timestamp-self.last_seen > self.max_blind:
                     return self.stop("score_without_confirmed_head")
                 return {"status": "waiting_for_head", "key": None, "score": score}
+        return self._decide(inspection, timestamp, changed, eye)
+
+    def _decide(self, inspection, timestamp, changed, eye):
+        """Escolhe a ação após confirmar posição e crescimento; não exige olhos ao comer."""
+        score, head = self.score, self.body[0]
         self.last_seen = timestamp
+        if changed:
+            self.last_move_time = timestamp
         if len(self.body) == self.board.area:
             return self.stop("board_filled")
         self.decision_pending = self.decision_pending or changed
-        foods = inspection["food_candidates"]
+        foods = [p for p in inspection["food_candidates"] if tuple(p) not in self.body]
+        food_pending = len(foods) != 1
         if len(foods) != 1:
             if self.food_missing_since is None:
                 self.food_missing_since = timestamp
             if timestamp-self.food_missing_since > self.max_blind:
                 return self.stop("food_unavailable")
-            return {"status": "waiting_for_food", "key": None, "score": score}
-        self.food_missing_since = None
-        self.food = tuple(foods[0])
+            if self.moves == 0 or not self.decision_pending:
+                return {"status": "waiting_for_food", "key": None, "score": score}
+            # A maçã nasce com animação. Esperar por ela na borda deixa a cobra
+            # bater na parede; usa uma saída legal já, sem inventar a próxima fruta.
+            self.food = None
+        else:
+            self.food_missing_since = None
+            self.food = tuple(foods[0])
         if not self.decision_pending:
             return {"status": "duplicate", "key": None, "score": score, "moves": self.moves}
-        candidate, reason = choose_direction(self.body, self.food, self.direction, self.board)
+        candidate, reason = (self.cycle.choose(self.body, self.food, self.direction) if self.cycle
+                             else choose_direction(self.body, self.food, self.direction, self.board))
+        if food_pending:
+            reason = "food_pending_"+reason
         # A animação está atrás da atualização lógica. Planeja a curva para a
         # próxima casa enquanto a tecla ainda pode entrar na fila do jogo.
         dx, dy = DIRECTIONS[self.direction]
         ahead = (self.body[0][0]+dx, self.body[0][1]+dy)
-        if 0 <= ahead[0] < self.board.width and 0 <= ahead[1] < self.board.height:
+        if (not self.cycle and self.anticipate_one_cell and 0 <= ahead[0] < self.board.width
+                and 0 <= ahead[1] < self.board.height):
             predicted = advance(self.body, ahead, self.food)
             if predicted is not None and ahead != self.food:
                 candidate, reason = choose_direction(predicted, self.food, self.direction, self.board)
@@ -182,16 +308,25 @@ class VisualPilot:
         key = KEYS[candidate]
         # Apenas a primeira seta inicia o jogo; depois basta enviar mudanças de rumo.
         send = self.moves == 0 or candidate != self.last_command
+        if send and timestamp-self.last_key_time < self.min_turn_interval:
+            # Não sobrescreve uma curva ainda em animação com a próxima curva.
+            return {"status": "waiting_for_key_slot", "key": None, "score": score}
         self.last_command = candidate
         self.decision_pending = False
         if self.moves == 0:
             # A tela inicial está parada; processamento antes da primeira tecla
             # não é um intervalo perdido de uma partida já em movimento.
             self.last_time = None
-        return {"status": "decision", "key": key if send else None, "policy": "bfs_tail_escape",
+        if send:
+            self.last_key_time = timestamp
+        return {"status": "decision", "key": key if send else None,
+                "policy": "hamiltonian_cycle" if self.cycle else "bfs_tail_escape",
                 "reason": reason, "head": list(head), "body": [list(p) for p in self.body],
-                "food": list(self.food), "direction": self.direction, "chosen_direction": candidate,
-                "score": score, "moves": self.moves, "eye_center": eye["center_cells"]}
+                "food": list(self.food) if self.food is not None else None,
+                "direction": self.direction, "chosen_direction": candidate,
+                "score": score, "moves": self.moves,
+                "position_source": eye.get("marker", "eyes") if eye is not None else None,
+                "eye_center": eye["center_cells"] if eye is not None else None}
 
 
 def serve_files(config, profile, out, seconds=120):

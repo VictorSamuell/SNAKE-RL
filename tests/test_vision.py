@@ -8,7 +8,7 @@ from PIL import Image
 
 from snake_rl.boards import Board, PRESETS
 from snake_rl.tracking import TrackingLost
-from snake_rl.vision import VisualTracker, detect_frame
+from snake_rl.vision import VisualTracker, detect_frame, _eye_pairs
 
 
 def synthetic_frame(cell=40, head_x=3):
@@ -28,6 +28,25 @@ def synthetic_frame(cell=40, head_x=3):
 
 class VisionTests(unittest.TestCase):
     """Exige evidência visual independente e bloqueia reutilização de estado perdido."""
+
+    def test_neck_crop_preserves_full_mask_measurement(self):
+        """O recorte otimizado deve medir os mesmos pixels que a máscara original."""
+        for cell in (20, 40, 60):
+            for rotation in range(4):
+                arena = np.rot90(synthetic_frame(cell), rotation).astype(np.int16)
+                red, green, blue = arena[..., 0], arena[..., 1], arena[..., 2]
+                snake = (blue > 140) & (blue > red*1.3) & (blue > green*1.2)
+                for pair in _eye_pairs(arena, cell, cell):
+                    cx, cy = np.asarray(pair["center_cells"])*cell
+                    yy, xx = np.indices(snake.shape)
+                    horizontal = pair["movement_axis"] == "horizontal"
+                    along, across = (xx-cx, yy-cy) if horizontal else (yy-cy, xx-cx)
+                    expected = []
+                    for sign in (-1, 1):
+                        mask = ((sign*along >= .65*cell) & (sign*along <= 1.65*cell)
+                                & (np.abs(across) <= .30*cell))
+                        expected.append(float(snake[mask].mean()) if mask.any() else 0.0)
+                    np.testing.assert_allclose(pair["neck_support_negative_positive"], expected)
 
     def test_head_and_body_in_four_directions_and_scales(self):
         """O detector não pode decorar a orientação e o tamanho de um único print."""

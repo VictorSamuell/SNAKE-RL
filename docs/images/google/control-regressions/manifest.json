@@ -1,0 +1,16 @@
+{
+  "purpose": "Regressões de imagens históricas, não partidas novas.",
+  "sources": {
+    "start.jpg": "runs/browser-cycle-04/00000.jpg",
+    "blink.jpg": "runs/browser-cycle-04/00030.jpg",
+    "turn.jpg": "runs/browser-cycle-03/04307.jpg",
+    "before-turn.json": "evento 4306 de runs/browser-cycle-03/events.jsonl"
+  },
+  "sha256": {
+    "before-turn.json": "b4d6160c7a3b3a0a44f7b53bce6d5864e194efb05e374e071c7ab31c156c9f65",
+    "blink.jpg": "046af77c8c3c80c4514e2caac608984417a2b11ae951d82c0cad0598fc70cc92",
+    "config.json": "6516a5f0d0fd377df4b97c889ad02b8817167beeff75ff94a0bc28bda02e91c9",
+    "start.jpg": "6031b7a3071746b7ca0968b3979fa6b04784f94995dce229326350b53a1ba58f",
+    "turn.jpg": "cd022024e24175c00ff395a89bedb0570401e826a88c2c7d8a1843f5ab62290f"
+  }
+}

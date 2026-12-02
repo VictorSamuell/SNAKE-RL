@@ -9,6 +9,7 @@ import argparse
 from dataclasses import dataclass
 from itertools import combinations
 import json
+import math
 from pathlib import Path
 
 import numpy as np
@@ -73,13 +74,17 @@ def _eye_pairs(arena, cell_width, cell_height):
         else:
             continue
         cx, cy = (a[0]+b[0])/2, (a[1]+b[1])/2
-        yy, xx = np.indices(snake.shape)
-        along, across = (xx-cx, yy-cy) if horizontal else (yy-cy, xx-cx)
         support = []
         for sign in (-1, 1):
-            region = ((sign*along >= .65*cell) & (sign*along <= 1.65*cell)
-                      & (np.abs(across) <= .30*cell))
-            support.append(float(snake[region].mean()) if region.any() else 0.0)
+            # A região é retangular: recortar diretamente evita criar vários
+            # mapas do tamanho da arena a cada frame, mantendo os mesmos pixels.
+            low, high = sorted((sign*.65*cell, sign*1.65*cell))
+            x0, x1 = (cx+low, cx+high) if horizontal else (cx-.30*cell, cx+.30*cell)
+            y0, y1 = (cy-.30*cell, cy+.30*cell) if horizontal else (cy+low, cy+high)
+            left, right = max(0, math.ceil(x0)), min(snake.shape[1], math.floor(x1)+1)
+            top, bottom = max(0, math.ceil(y0)), min(snake.shape[0], math.floor(y1)+1)
+            region = snake[top:bottom, left:right] if left < right and top < bottom else None
+            support.append(float(region.mean()) if region is not None and region.size else 0.0)
         direction = None
         if max(support) > .30 and abs(support[0]-support[1]) > .20:
             direction = positive if support[0] > support[1] else negative
@@ -89,6 +94,44 @@ def _eye_pairs(arena, cell_width, cell_height):
                       "direction_basis": "neck_blue_support",
                       "neck_support_negative_positive": support})
     return sorted(pairs, key=lambda pair: pair["center_cells"])
+
+
+def _pixel_nose_pairs(arena, cell_width, cell_height):
+    """Localiza as duas narinas quadradas da aparência pixel durante piscadas.
+
+    Não usa esta geometria em outras aparências. Pupilas são mais alongadas;
+    tamanho, proporção, separação e azul ao redor filtram essas falsas marcas.
+    O sentido do movimento continua vindo do histórico validado pelo piloto.
+    """
+    red, green, blue = arena[..., 0], arena[..., 1], arena[..., 2]
+    dark = (red < 65) & (green < 115) & (blue > 90) & (blue < 210) & (blue > 1.4*green)
+    snake = (blue > 140) & (blue > red*1.3) & (blue > green*1.2)
+    cell = min(cell_width, cell_height)
+    marks = []
+    for points in _components(dark):
+        top, left = points.min(axis=0)
+        bottom, right = points.max(axis=0)+1
+        width, height = right-left, bottom-top
+        if not .004*cell**2 <= len(points) <= .016*cell**2 or min(width, height)/max(width, height) < .65:
+            continue
+        margin = max(1, round(.08*cell))
+        region = snake[max(0, top-margin):bottom+margin, max(0, left-margin):right+margin]
+        if region.mean() < .65:
+            continue
+        cy, cx = points.mean(axis=0)
+        marks.append((float(cx), float(cy), len(points)))
+    pairs = []
+    for a, b in combinations(marks, 2):
+        dx, dy = abs(a[0]-b[0]), abs(a[1]-b[1])
+        if not .5 <= a[2]/b[2] <= 2:
+            continue
+        axis = ("horizontal" if dx < .12*cell and .55*cell < dy < .78*cell else
+                "vertical" if dy < .12*cell and .55*cell < dx < .78*cell else None)
+        if axis:
+            pairs.append({"center_cells": [(a[0]+b[0])/2/cell_width, (a[1]+b[1])/2/cell_height],
+                          "movement_axis": axis, "direction_candidate": None,
+                          "marker": "pixel_nose"})
+    return pairs
 
 
 @dataclass(frozen=True)
