@@ -168,3 +168,45 @@ class CycleAgent:
         if turn == 2:
             raise ValueError("A cobra nao esta alinhada ao ciclo de referencia.")
         return {0: 0, 3: 1, 1: 2}[turn]  # -1 equivale a 3 após módulo 4.
+
+
+class ShortcutCycleAgent(CycleAgent):
+    """Corta caminho conservando a ordem do corpo no ciclo, sem aprendizado.
+
+    O salto nunca passa a cauda nem a comida na numeração circular. Assim a
+    próxima casa do ciclo continua sendo uma saída disponível. A cauda só pode
+    ser alcançada no mesmo movimento quando não há crescimento.
+    """
+
+    def __init__(self, size: int = 8, *, board: Board | None = None):
+        """Numera o percurso que já é compatível com o início do simulador."""
+        super().__init__(size, board=board)
+        self.indices = {point: index for index, point in enumerate(self.successors)}
+        self.area = len(self.indices)
+
+    def act(self, game: SnakeGame) -> int:
+        """Escolhe o maior avanço legal sem alterar a ordem circular dos segmentos."""
+        ids = [self.indices[point] for point in reversed(game.snake)]
+        span = sum((b-a) % self.area for a, b in zip(ids, ids[1:]))
+        if len(set(ids)) != len(ids) or span >= self.area:
+            raise ValueError("O corpo precisa respeitar a ordem circular do ciclo.")
+        head, tail = ids[-1], ids[0]
+        gap = (tail-head) % self.area
+        food_distance = ((self.indices[game.food]-head) % self.area
+                         if game.food is not None else self.area)
+        candidates = []
+        for action, turn in enumerate(TURNS):
+            direction = (game.direction+turn) % 4
+            dx, dy = DIRECTIONS[direction]
+            target = (game.snake[0][0]+dx, game.snake[0][1]+dy)
+            if target not in self.indices:
+                continue
+            distance = (self.indices[target]-head) % self.area
+            growing = target == game.food
+            occupied = game.snake if growing else game.snake[:-1]
+            if (target not in occupied and 0 < distance <= food_distance
+                    and (distance < gap or distance == gap and not growing)):
+                candidates.append((distance, -action, action))
+        if not candidates:
+            raise ValueError("Sem movimento compatível com o ciclo e a direção atual.")
+        return max(candidates)[2]

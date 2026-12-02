@@ -31,6 +31,7 @@ class Viewer:
         tk.Label(root, text="SNAKE / RL LAB", font=("Segoe UI", 20, "bold"),
                  bg="#101827", fg="#e9f2ff").pack(padx=20, pady=(18, 3))
         subtitle = {"cycle": "Ciclo seguro | sem treinamento",
+                    "shortcut": "Ciclo com atalhos | sem treinamento",
                     "random": "Aleatorio | sem treinamento",
                     "dqn": "DQN | executando modelo salvo"}[args.agent]
         subtitle += f"\n{self.board.preset or 'Personalizado'} | {self.board.width} x {self.board.height}"

@@ -14,7 +14,7 @@ import random
 import statistics
 
 from snake_rl.boards import Board, PRESETS, resolve_board
-from snake_rl.core import CycleAgent, hamiltonian_cycle
+from snake_rl.core import CycleAgent, ShortcutCycleAgent, hamiltonian_cycle
 from snake_rl.env import SnakeEnv
 
 
@@ -36,8 +36,8 @@ def make_policy(agent, env, seed, model_path=None):
         # RNG separado: sortear ações não interfere no sorteio das frutas.
         rng = random.Random(seed)
         return lambda obs: rng.randrange(3)
-    if agent == "cycle":
-        cycle = CycleAgent(board=env.game.board)
+    if agent in ("cycle", "shortcut"):
+        cycle = (ShortcutCycleAgent if agent == "shortcut" else CycleAgent)(board=env.game.board)
         return lambda obs: cycle.act(env.game)
     if model_path is None:
         raise ValueError("Informe --model com o caminho do modelo DQN.")
@@ -221,7 +221,7 @@ def main():
         # Os dois comandos usam os mesmos agentes, seeds e arquivos de modelo.
         command = commands.add_parser(name, help="Avaliar agentes" if name == "evaluate"
                                       else "Assistir ao agente em uma janela")
-        command.add_argument("--agent", choices=("random", "cycle", "dqn"),
+        command.add_argument("--agent", choices=("random", "cycle", "shortcut", "dqn"),
                              default="cycle" if name == "watch" else "random")
         add_board_options(command)
         command.add_argument("--model", type=Path)
@@ -237,7 +237,7 @@ def main():
     args = parser.parse_args()
     try:
         args.board = resolve_board(args.size, args.preset)
-        if args.command != "train" and args.agent == "cycle":
+        if args.command != "train" and args.agent in ("cycle", "shortcut"):
             hamiltonian_cycle(board=args.board)  # Erro claro antes de abrir a janela.
     except ValueError as error:
         parser.error(str(error))
