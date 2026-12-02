@@ -1,0 +1,13 @@
+{
+  "status": "stopped",
+  "reason": "capture_gap",
+  "frames": 122,
+  "last_confirmed_score": 1,
+  "moves_hypothesis": 23,
+  "elapsed_seconds": 4.513824299998305,
+  "commands_sent": 6,
+  "saved_images": 18,
+  "last_image": "00121.jpg",
+  "save_every": 10,
+  "agent": "cycle"
+}

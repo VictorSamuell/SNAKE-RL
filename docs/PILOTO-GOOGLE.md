@@ -1,127 +1,148 @@
 # Piloto visual no Google Snake
 
-O piloto escolheu movimentos no **Google Snake real** e chegou a **duas maçãs**
-em uma tentativa curta. Usa BFS com simulação de crescimento e busca de uma
-saída até a cauda. É uma estratégia programada: não usa o modelo DQN,
-não treina durante a partida e não garante preencher o tabuleiro.
+O cliente abre o **Google Snake real em uma janela própria**, configura o menu,
+lê prints e envia setas. Não acessa variáveis internas do jogo. Usa estratégias
+programadas; não executa nem treina o modelo DQN durante a partida.
 
-![Placar de duas maçãs na tentativa real](images/google/live-bfs-01/00026.jpg)
+**Entrega experimental:** os ensaios de desenvolvimento chegaram a **26 maçãs
+com ciclo** e **25 com BFS**. Ainda não houve vitória completa no Google.
+Falhas de captura, curvas e animação podem interromper uma tentativa. Os máximos
+foram obtidos durante ajustes, não são uma taxa de sucesso da versão final.
+
+![Captura real de 26 maçãs, interrompida durante uma curva](images/google/control-regressions/turn.jpg)
 
 ## Executar no Windows
 
-No PowerShell, dentro do repositório `snake-rl`:
+No PowerShell, dentro de `snake-rl`:
 
 ```powershell
 .\.venv\Scripts\python.exe -m pip install -e ".[browser-control]"
 .\.venv\Scripts\python.exe -m playwright install chromium
-.\.venv\Scripts\python.exe -m snake_rl.browser --seconds 60
+.\.venv\Scripts\snake-google.exe --auto-setup --agent cycle --seconds 60
 ```
 
-Depois da instalação também existe o atalho `.\.venv\Scripts\snake-google.exe`.
-O comando abre uma janela nova, sem usar o perfil pessoal do navegador.
+Também funciona `python -m snake_rl.browser` usando o Python da `.venv`.
+O comando abre uma sessão nova de Chromium, sem o perfil pessoal do navegador.
+`--auto-setup` escolhe **uma maçã, paredes, mapa pequeno, velocidade tartaruga
+e aparência pixel**, clica Jogar e envia a primeira seta. Não usa a reprodução
+automática embutida no Google.
 
-1. Configure **mapa pequeno**, **velocidade tartaruga**, **uma maçã**, paredes
-   e aparência padrão. Não selecione reprodução automática.
-2. Clique **Jogar**, deixando a cobra parada na tela com as instruções de setas.
-   Não inicie a partida manualmente.
-3. Volte ao terminal e pressione **Enter**. A primeira seta vem do piloto.
-4. **Ctrl+C no terminal** encerra. O prazo de `--seconds` também encerra;
-   aumentar esse prazo não treina nem aumenta o limite do leitor de placar.
+Sem `--auto-setup`, configure essas opções, clique Jogar e deixe a cobra parada
+na tela de instruções. Volte ao terminal e pressione Enter. A janela tem
+viewport 1105×893, escala 1 e arena `[263, 221, 580, 522]`; não altere zoom,
+tamanho ou controles durante a sessão. Outros layouts não estão calibrados.
 
-Não redimensione, altere o zoom ou jogue junto. A calibração espera viewport
-1105×893, arena `[263, 221, 580, 522]`, mapa 10×9 e escala de pixels 1.
-Se a renderização diferir, o comando pode encerrar já no primeiro quadro.
+**Ctrl+C encerra.** A janela dedicada fecha ao terminar. `--seconds` é o limite
+em segundos, não treino nem número de partidas. Para uma tentativa mais longa:
 
-**Limite atual:** reconhece os dígitos **0, 1 e 2**. Um 3 desconhecido encerra
-a tentativa. A inclusão do 2 foi verificada por replay da captura em que foi
-calibrado, sem avaliação independente. Esta é uma demonstração curta,
-não um jogador pronto para partidas completas.
+```powershell
+.\.venv\Scripts\snake-google.exe --auto-setup --agent cycle --seconds 600
+```
 
-O motor foi exercitado ao vivo pelo transporte CUA no navegador integrado.
-O novo cliente Python/Playwright tem testes com transporte substituído e
-capturas reais; **ainda não foi validado de ponta a ponta em sua própria janela**.
-Fonte, JPEG, escala e latência podem exigir nova calibração. Teste com
-transporte falso não é apresentado como teste real.
+| Opção | Uso |
+| --- | --- |
+| `--agent cycle` | Percurso Hamiltoniano, com entrada a partir do início do Google |
+| `--agent bfs` | Caminho curto até a comida, simulação de crescimento e busca de fuga |
+| `--seconds 60` | Encerra ao atingir o prazo, sem contar isso como vitória |
+| `--out runs/minha-partida` | Pasta nova para os registros; não sobrescreve outra execução |
+| `--save-every 10` | Salva um print a cada dez capturas, além de teclas, placar e parada |
+| `--save-every 1` | Guarda todos os prints para diagnóstico, consumindo mais disco |
 
-## Evidência registrada
+O ciclo funciona no tabuleiro pequeno 10×9 do cliente. Sua garantia matemática
+depende de corpo alinhado, regras compatíveis e execução correta das setas.
+**Ela não garante a integração visual.** O BFS com verificação de cauda também
+não garante vitória. O Normal 17×15 não admite ciclo Hamiltoniano fechado
+nesse grid; este cliente ainda não joga os outros tamanhos.
 
-As 27 imagens originais estão em [live-bfs-01](images/google/live-bfs-01/).
-[capture.json](images/google/live-bfs-01/capture.json) guarda os horários;
-[events.jsonl](images/google/live-bfs-01/events.jsonl), as decisões originais.
-Esses registros não foram alterados para refletir correções posteriores.
+## O que foi validado
 
-- O piloto escolheu direita, baixo, esquerda, baixo e esquerda a partir das
-  imagens e da comida. Não foi uma sequência previamente programada.
-- O último print mostra **2 maçãs**, mas o controlador original registrava
-  **1 confirmada**, pois o perfil usado só reconhecia 0/1.
-- A parada original foi `score_unreadable` / `unknown_digit`, seguida de Escape.
-- O replay com o novo perfil confirma comprimento 5 e termina aguardando a
-  animação da próxima comida. Isso não é uma nova partida.
-- O resultado demonstra captura → decisão → teclado por poucos segundos.
-  Não mede taxa de vitória, confiabilidade entre partidas ou força da rede.
+| Parte | Evidência | Limite |
+| --- | --- | --- |
+| Leitor de placar | Dez dígitos, 49/49 capturas independentes corretas, incluindo dezenas | Mesmo layout e escala; não é OCR universal |
+| Ciclo no simulador | Cinco sorteios com o início do Google, preenchendo 90 casas | Não mede sincronização no navegador |
+| Cliente real | Captura → decisão → tecla em sua própria janela | Ensaios de desenvolvimento com falhas registradas |
+| Curvas e piscadas | Regressões com JPEGs reais e parada por movimento ausente | Replay não equivale a uma nova partida |
 
-## Como funciona
+O [relatório do placar](../benchmarks/google-score-validation.json) separa
+calibração (25 imagens), desenvolvimento (62) e avaliação independente (49).
+A avaliação foi capturada depois de fixar a tolerância. As imagens vieram da
+demonstração automática do Google **apenas para avaliar OCR**, não para mostrar
+o nosso agente jogando. O leitor exige distância máxima e margem entre candidatos;
+símbolos desconhecidos, ambíguos ou geometria alterada são recusados.
+
+O [relatório do cliente](../benchmarks/google-browser-validation.json) registra
+as tentativas, configurações, motivos de saída e hashes dos logs. Os registros
+históricos não foram reescritos após as correções. A última versão também foi
+exercitada ao vivo; consulte seus resultados de encerramento no relatório.
+
+Nas duas verificações finais, o ciclo parou com **1 maçã por atraso de captura**
+e o BFS com **6 maçãs por ausência de movimento**. Portanto, os recordes de
+desenvolvimento não demonstram desempenho consistente da versão entregue.
+
+## Como o controle funciona
 
 ```mermaid
 flowchart LR
-    A[Print] --> B[Olhos, comida e placar]
-    B --> C[Hipótese de corpo e movimento]
-    C --> D[BFS e busca de saída até a cauda]
-    D --> E[Antecipação experimental da curva]
-    E --> F[Seta na página]
-    F --> A
+    A[Print da página] --> B[Placar, comida e cabeça]
+    B --> C[Hipótese de corpo e direção]
+    C --> D[Ciclo ou BFS]
+    D --> E[Seta na página]
+    E --> A
+    B --> F[Interromper se a leitura falhar]
 ```
 
-O desenho da cabeça fica atrás do movimento lógico. Uma posição inicial
-declarada e um deslocamento calibrado dos olhos estimam esse movimento.
-Nas curvas, usamos o eixo dos olhos e o histórico de teclas: as pupilas
-olham para a fruta e o pescoço fica ambíguo durante a animação.
+O desenho da cabeça fica atrás da atualização lógica. O piloto mede o
+deslocamento dos olhos no início e aplica uma margem de posição calibrada.
+Nas curvas, espera alinhamento com a linha ou coluna esperada. Na aparência
+pixel, as duas narinas servem como marcador alternativo durante piscadas.
+As pupilas não determinam o sentido: elas olham para a comida.
 
-O corpo é uma **hipótese propagada**, não uma leitura independente de todos
-os segmentos. Durante ocultação curta, aceitamos até dois passos compatíveis
-com a direção anterior e a tecla enviada. Essa reconstrução pode errar.
-O placar valida crescimento, mas não comprova sozinho toda a rota.
+O corpo continua sendo uma **hipótese propagada**, não uma leitura independente
+de todos os segmentos. Uma mudança do placar pode confirmar a chegada à fruta
+conhecida se houver exatamente uma rota curta compatível. A configuração aceita
+até seis passos de recuperação; isso não prova que o caminho inteiro foi observado.
+A fruta nova é lida mesmo enquanto a curva está pendente.
 
-O piloto interrompe se o intervalo de capturas supera 250 ms, a hipótese
-colide, o placar é inconsistente/desconhecido ou a observação não se recupera
-no limite configurado. O cliente recusa decisões atrasadas e solicita Escape
-na saída; fechar sua janela dedicada garante o fim do controle.
+O cliente interrompe com capturas separadas por mais de 250 ms, decisões velhas,
+inconsistência de placar/corpo ou movimento ausente por um segundo. Esses limites
+podem causar paradas em computadores ocupados. O suporte visual do pescoço usa
+recortes pequenos para reduzir o custo de processamento.
 
-## Resultados e diagnóstico
+## Registros e diagnóstico
 
-Cada execução cria `runs/google/<data-hora>/` (ou uma pasta nova de `--out`).
-Esses dados ficam locais e são ignorados pelo Git:
+Cada execução cria `runs/google/<data-hora>/`, ou a pasta nova passada a `--out`.
+Os registros ficam locais e são ignorados pelo Git. O arquivo de resumo não é
+um modelo treinado; este comando não produz pesos de rede neural.
 
 | Arquivo | Conteúdo |
 | --- | --- |
-| `config.json` | Geometria, início, velocidade e limites |
-| `score-profile.json` | Calibração exata usada |
-| `00000.jpg`, … | Capturas originais |
-| `events.jsonl` | Decisões, horários e confirmação do envio das teclas |
-| `summary.json` | Motivo de saída e último estado confirmado |
+| `config.json` | Geometria, início, aparência, agente e limites usados |
+| `score-profile.json` | Perfil de leitura usado naquela tentativa |
+| `00000.jpg`, … | Capturas originais selecionadas |
+| `events.jsonl` | Todas as decisões e horários; `image: null` quando o print não foi arquivado |
+| `summary.json` | Motivo, duração observada, placar confirmado, movimentos hipotéticos e imagens salvas |
 
-`score_unreadable`: dígito/layout não reconhecido. `capture_gap` ou
-`stale_decision`: atraso. `eyes_unavailable`: olhos não recuperados.
-`initial_pose_mismatch`: início diferente. `duration_limit`: prazo atingido,
-não vitória.
+`capture_gap` / `stale_decision` indicam atraso; `score_unreadable`, leitura
+recusada; `eyes_unavailable`, marcadores ausentes; `motion_stalled`, falta de
+movimento; `missed_move` / `turn_alignment_lost`, perda da hipótese espacial.
+**Uma parada do controlador não prova derrota do jogo.** `duration_limit`
+também não é vitória. `board_filled` só é emitido após crescimento confirmado
+até 90 segmentos; não foi observado nas partidas reais desta entrega.
 
-O serviço `python -m snake_rl.live` continua disponível para captura externa
-por arquivos e **não envia teclas**. O cliente completo é `snake_rl.browser`.
+O serviço `python -m snake_rl.live` continua disponível para transporte externo
+por arquivos e não envia teclas. O cliente completo é `snake_rl.browser`.
 
-## Testes e critérios pendentes
+## Testes e próximos critérios
 
 ```powershell
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
 ```
 
-Cobertura: busca com barreiras, crescimento, movimentos legais no simulador,
-replay das 27 capturas, tempo inválido, comida ausente, logs e término.
+A suíte final passou em **96 testes**, cobrindo simulador, treino/salvamento, busca, visão, placar,
+tempo, transporte e regressões reais. Para sair de experimental ainda falta
+uma série de partidas completas com a configuração final fixa, medindo vitórias
+e interrupções. A integração do DQN ao Google continua fora desta entrega.
 
-Para chamar a integração de jogador confiável, faltam calibrar os demais
-dígitos com amostras independentes, verificar o cliente em sua janela e medir
-partidas completas e falhas de sincronização. Depois será possível comparar
-o DQN com este planejador.
-
-APIs: [capturas Playwright](https://playwright.dev/python/docs/screenshots),
+Referências: [capturas Playwright](https://playwright.dev/python/docs/screenshots),
 [teclado](https://playwright.dev/python/docs/api/class-keyboard) e
-[instalação do Chromium](https://playwright.dev/python/docs/browsers).
+[Chromium](https://playwright.dev/python/docs/browsers).

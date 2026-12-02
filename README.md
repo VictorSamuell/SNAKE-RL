@@ -4,11 +4,21 @@ Um laboratório de aprendizado por reforço: construir um Snake confiável, trei
 
 Para estudar a implementação, siga o [guia de leitura do código](docs/COMO-FUNCIONA.md). Funções, classes, testes e configurações possuem comentários explicativos em português.
 
-O [piloto visual no Google Snake real](docs/PILOTO-GOOGLE.md) já escolheu curvas
-e chegou a **duas maçãs** numa tentativa curta. Há comando de execução, prints
-originais e logs. Usa BFS programado; é experimental, reconhece apenas os
-dígitos 0/1/2 e ainda não demonstra partidas completas. O cliente Python novo
-foi testado com capturas gravadas; o ensaio ao vivo usou o navegador integrado.
+O [piloto visual no Google Snake real](docs/PILOTO-GOOGLE.md) abre sua própria
+janela e joga usando prints e setas. Nos ensaios de desenvolvimento, chegou a
+**26 maçãs com ciclo** e **25 com BFS**. Reconhece os dígitos **0–9**, com
+49/49 capturas corretas numa avaliação independente do leitor de placar.
+**É experimental: ainda há falhas de sincronização e nenhuma partida completa
+vencida no Google.** Os agentes são programados, sem usar o DQN.
+
+Com as dependências opcionais instaladas, execute na pasta do projeto:
+
+```powershell
+.\.venv\Scripts\snake-google.exe --auto-setup --agent cycle --seconds 60
+```
+
+O menu é configurado automaticamente para mapa pequeno, tartaruga e aparência
+pixel. `--seconds` limita a duração; **não é quantidade de treino**. Ctrl+C encerra.
 
 Para experimentar, siga as [instruções do piloto](docs/PILOTO-GOOGLE.md#executar-no-windows).
 O DQN continua sendo treinado e avaliado no simulador local.
@@ -209,9 +219,9 @@ O [teste real com maçã e curva](docs/CAPTURA-CONTINUA.md) acrescenta 27 prints
 correção da direção pelo pescoço e auditoria dos intervalos e do placar.
 
 A [leitura do placar no próprio print](docs/PLACAR-NO-PRINT.md) corrige a
-associação com leituras posteriores. O perfil histórico reconhece 0/1; o novo
-perfil do [piloto ao vivo](docs/PILOTO-GOOGLE.md) acrescenta o 2. Os demais
-dígitos ainda precisam de calibração.
+associação com leituras posteriores. Os perfis históricos 0/1 e 0/1/2 foram
+preservados. O [piloto ao vivo](docs/PILOTO-GOOGLE.md) usa agora
+`calibrations/google-score-all.json`, com os dez dígitos e tolerância limitada.
 
 ```text
 src/snake_rl/core.py     Regras independentes de bibliotecas de IA

@@ -1,0 +1,73 @@
+{"status": "decision", "key": "ArrowRight", "policy": "hamiltonian_cycle", "reason": "joining_hamiltonian_cycle", "head": [3, 4], "body": [[3, 4], [2, 4], [1, 4]], "food": [7, 4], "direction": 1, "chosen_direction": 1, "score": 0, "moves": 0, "eye_center": [2.557140278028525, 4.492191731359451], "frame": 0, "image": "00000.jpg", "capture_start": 0.0004855999995925231, "capture_end": 0.030917199999748846, "key_sent": true, "key_end": 0.08939430000100401}
+{"status": "duplicate", "key": null, "score": 0, "moves": 0, "frame": 1, "image": null, "capture_start": 0.08956440000110888, "capture_end": 0.1127942000002804, "key_sent": false}
+{"status": "duplicate", "key": null, "score": 0, "moves": 0, "frame": 2, "image": null, "capture_start": 0.14078619999963848, "capture_end": 0.15921400000115682, "key_sent": false}
+{"status": "duplicate", "key": null, "score": 0, "moves": 0, "frame": 3, "image": null, "capture_start": 0.17871960000047693, "capture_end": 0.20252799999980198, "key_sent": false}
+{"status": "duplicate", "key": null, "score": 0, "moves": 0, "frame": 4, "image": null, "capture_start": 0.2195270000011078, "capture_end": 0.24570690000109607, "key_sent": false}
+{"status": "decision", "key": null, "policy": "hamiltonian_cycle", "reason": "joining_hamiltonian_cycle", "head": [4, 4], "body": [[4, 4], [3, 4], [2, 4]], "food": [7, 4], "direction": 1, "chosen_direction": 1, "score": 0, "moves": 1, "eye_center": [3.6372222815320927, 4.491959064327485], "frame": 5, "image": null, "capture_start": 0.2638421000010567, "capture_end": 0.2900336000002426, "key_sent": false}
+{"status": "duplicate", "key": null, "score": 0, "moves": 1, "frame": 6, "image": null, "capture_start": 0.30807720000120753, "capture_end": 0.335245300000679, "key_sent": false}
+{"status": "duplicate", "key": null, "score": 0, "moves": 1, "frame": 7, "image": null, "capture_start": 0.35306000000127824, "capture_end": 0.3783130000010715, "key_sent": false}
+{"status": "duplicate", "key": null, "score": 0, "moves": 1, "frame": 8, "image": null, "capture_start": 0.3966701999997895, "capture_end": 0.4174507999996422, "key_sent": false}
+{"status": "decision", "key": null, "policy": "hamiltonian_cycle", "reason": "joining_hamiltonian_cycle", "head": [5, 4], "body": [[5, 4], [4, 4], [3, 4]], "food": [7, 4], "direction": 1, "chosen_direction": 1, "score": 0, "moves": 2, "eye_center": [4.498676740641166, 4.49104774535809], "frame": 9, "image": null, "capture_start": 0.43316820000109146, "capture_end": 0.4516358000000764, "key_sent": false}
+{"status": "duplicate", "key": null, "score": 0, "moves": 2, "frame": 10, "image": "00010.jpg", "capture_start": 0.4685590000008233, "capture_end": 0.4903016000007483, "key_sent": false}
+{"status": "duplicate", "key": null, "score": 0, "moves": 2, "frame": 11, "image": null, "capture_start": 0.5110459999996237, "capture_end": 0.535001000000193, "key_sent": false}
+{"status": "duplicate", "key": null, "score": 0, "moves": 2, "frame": 12, "image": null, "capture_start": 0.5557738000006793, "capture_end": 0.5745165000007546, "key_sent": false}
+{"status": "duplicate", "key": null, "score": 0, "moves": 2, "frame": 13, "image": null, "capture_start": 0.5911850000011327, "capture_end": 0.6138965999998618, "key_sent": false}
+{"status": "decision", "key": null, "policy": "hamiltonian_cycle", "reason": "joining_hamiltonian_cycle", "head": [6, 4], "body": [[6, 4], [5, 4], [4, 4]], "food": [7, 4], "direction": 1, "chosen_direction": 1, "score": 0, "moves": 3, "eye_center": [5.567642257882546, 4.491710875331565], "frame": 14, "image": null, "capture_start": 0.6335841000000073, "capture_end": 0.6518902999996499, "key_sent": false}
+{"status": "duplicate", "key": null, "score": 0, "moves": 3, "frame": 15, "image": null, "capture_start": 0.6728284000000713, "capture_end": 0.6910101000012219, "key_sent": false}
+{"status": "duplicate", "key": null, "score": 0, "moves": 3, "frame": 16, "image": null, "capture_start": 0.7092905999998038, "capture_end": 0.7304793000002974, "key_sent": false}
+{"status": "duplicate", "key": null, "score": 0, "moves": 3, "frame": 17, "image": null, "capture_start": 0.7482159000010142, "capture_end": 0.7676568000006228, "key_sent": false}
+{"status": "waiting_for_score", "key": null, "score": 0, "expected_score": 1, "frame": 18, "image": null, "capture_start": 0.7841263999998773, "capture_end": 0.8089183000010962, "key_sent": false}
+{"status": "decision", "key": null, "policy": "hamiltonian_cycle", "reason": "food_pending_joining_hamiltonian_cycle", "head": [7, 4], "body": [[7, 4], [6, 4], [5, 4], [4, 4]], "food": null, "direction": 1, "chosen_direction": 1, "score": 1, "moves": 4, "eye_center": null, "position_source": "score_and_unique_path_to_known_food", "frame": 19, "image": "00019.jpg", "capture_start": 0.8276874000002863, "capture_end": 0.8429097000007459, "key_sent": false}
+{"status": "waiting_for_food", "key": null, "score": 1, "frame": 20, "image": "00020.jpg", "capture_start": 0.857152300000962, "capture_end": 0.878774800001338, "key_sent": false}
+{"status": "duplicate", "key": null, "score": 1, "moves": 4, "frame": 21, "image": null, "capture_start": 0.8999192000010225, "capture_end": 0.9215682000012748, "key_sent": false}
+{"status": "duplicate", "key": null, "score": 1, "moves": 4, "frame": 22, "image": null, "capture_start": 0.946542200001204, "capture_end": 0.9702252999995835, "key_sent": false}
+{"status": "decision", "key": null, "policy": "hamiltonian_cycle", "reason": "joining_hamiltonian_cycle", "head": [8, 4], "body": [[8, 4], [7, 4], [6, 4], [5, 4]], "food": [4, 6], "direction": 1, "chosen_direction": 1, "score": 1, "moves": 5, "eye_center": [7.721508273456717, 4.465035106447517], "frame": 23, "image": null, "capture_start": 0.9972983000006934, "capture_end": 1.0176975000013044, "key_sent": false}
+{"status": "waiting_for_eyes", "key": null, "score": 1, "frame": 24, "image": null, "capture_start": 1.0356950000004872, "capture_end": 1.0572795999996742, "key_sent": false}
+{"status": "waiting_for_eyes", "key": null, "score": 1, "frame": 25, "image": null, "capture_start": 1.0757375000011962, "capture_end": 1.0948919000002206, "key_sent": false}
+{"status": "waiting_for_eyes", "key": null, "score": 1, "frame": 26, "image": null, "capture_start": 1.1107883000004222, "capture_end": 1.1298765000010462, "key_sent": false}
+{"status": "waiting_for_eyes", "key": null, "score": 1, "frame": 27, "image": null, "capture_start": 1.1459642000008898, "capture_end": 1.1675317999997787, "key_sent": false}
+{"status": "waiting_for_eyes", "key": null, "score": 1, "frame": 28, "image": null, "capture_start": 1.18389709999974, "capture_end": 1.200916400001006, "key_sent": false}
+{"status": "waiting_for_eyes", "key": null, "score": 1, "frame": 29, "image": null, "capture_start": 1.2170891000005213, "capture_end": 1.2346013000005769, "key_sent": false}
+{"status": "waiting_for_eyes", "key": null, "score": 1, "frame": 30, "image": "00030.jpg", "capture_start": 1.251212500001202, "capture_end": 1.2680016000012984, "key_sent": false}
+{"status": "waiting_for_eyes", "key": null, "score": 1, "frame": 31, "image": null, "capture_start": 1.2857726000002003, "capture_end": 1.3072554999998829, "key_sent": false}
+{"status": "waiting_for_eyes", "key": null, "score": 1, "frame": 32, "image": null, "capture_start": 1.3239140000005136, "capture_end": 1.3455346999999165, "key_sent": false}
+{"status": "waiting_for_eyes", "key": null, "score": 1, "frame": 33, "image": null, "capture_start": 1.361116400001265, "capture_end": 1.3790093999996316, "key_sent": false}
+{"status": "waiting_for_eyes", "key": null, "score": 1, "frame": 34, "image": null, "capture_start": 1.3960875000011583, "capture_end": 1.4176416999998764, "key_sent": false}
+{"status": "waiting_for_eyes", "key": null, "score": 1, "frame": 35, "image": null, "capture_start": 1.4354260000000068, "capture_end": 1.4564391000003525, "key_sent": false}
+{"status": "waiting_for_eyes", "key": null, "score": 1, "frame": 36, "image": null, "capture_start": 1.4736721000008401, "capture_end": 1.4907949999997072, "key_sent": false}
+{"status": "waiting_for_eyes", "key": null, "score": 1, "frame": 37, "image": null, "capture_start": 1.5092101999998704, "capture_end": 1.5277900000000955, "key_sent": false}
+{"status": "waiting_for_eyes", "key": null, "score": 1, "frame": 38, "image": null, "capture_start": 1.5441496000003099, "capture_end": 1.562394900000072, "key_sent": false}
+{"status": "waiting_for_eyes", "key": null, "score": 1, "frame": 39, "image": null, "capture_start": 1.5799903999995877, "capture_end": 1.6005994000006467, "key_sent": false}
+{"status": "waiting_for_eyes", "key": null, "score": 1, "frame": 40, "image": "00040.jpg", "capture_start": 1.6169724999999744, "capture_end": 1.6342299999996612, "key_sent": false}
+{"status": "waiting_for_eyes", "key": null, "score": 1, "frame": 41, "image": null, "capture_start": 1.6506577000000107, "capture_end": 1.667345200001364, "key_sent": false}
+{"status": "waiting_for_eyes", "key": null, "score": 1, "frame": 42, "image": null, "capture_start": 1.683915400000842, "capture_end": 1.6995255000001634, "key_sent": false}
+{"status": "duplicate", "key": null, "score": 1, "moves": 5, "frame": 43, "image": null, "capture_start": 1.7159262000004674, "capture_end": 1.7338158000002295, "key_sent": false}
+{"status": "waiting_for_eyes", "key": null, "score": 1, "frame": 44, "image": null, "capture_start": 1.751063100000465, "capture_end": 1.7675397000002704, "key_sent": false}
+{"status": "waiting_for_eyes", "key": null, "score": 1, "frame": 45, "image": null, "capture_start": 1.7857045000000653, "capture_end": 1.8066498000007414, "key_sent": false}
+{"status": "waiting_for_eyes", "key": null, "score": 1, "frame": 46, "image": null, "capture_start": 1.8248285999998188, "capture_end": 1.8455028000007587, "key_sent": false}
+{"status": "waiting_for_eyes", "key": null, "score": 1, "frame": 47, "image": null, "capture_start": 1.8626880000010715, "capture_end": 1.8841394999999466, "key_sent": false}
+{"status": "waiting_for_eyes", "key": null, "score": 1, "frame": 48, "image": null, "capture_start": 1.9019000999996933, "capture_end": 1.921138300000166, "key_sent": false}
+{"status": "waiting_for_eyes", "key": null, "score": 1, "frame": 49, "image": null, "capture_start": 1.9398381000009977, "capture_end": 1.9565925000006246, "key_sent": false}
+{"status": "waiting_for_eyes", "key": null, "score": 1, "frame": 50, "image": "00050.jpg", "capture_start": 1.9756930000003194, "capture_end": 1.9989124000003358, "key_sent": false}
+{"status": "waiting_for_eyes", "key": null, "score": 1, "frame": 51, "image": null, "capture_start": 2.0173009000009188, "capture_end": 2.0423630000004778, "key_sent": false}
+{"status": "waiting_for_eyes", "key": null, "score": 1, "frame": 52, "image": null, "capture_start": 2.0642422000000806, "capture_end": 2.0887603999999556, "key_sent": false}
+{"status": "waiting_for_eyes", "key": null, "score": 1, "frame": 53, "image": null, "capture_start": 2.1126022999997076, "capture_end": 2.134963600001356, "key_sent": false}
+{"status": "waiting_for_eyes", "key": null, "score": 1, "frame": 54, "image": null, "capture_start": 2.1563471999998, "capture_end": 2.1729200999998284, "key_sent": false}
+{"status": "waiting_for_eyes", "key": null, "score": 1, "frame": 55, "image": null, "capture_start": 2.191001500001221, "capture_end": 2.2127583000001323, "key_sent": false}
+{"status": "duplicate", "key": null, "score": 1, "moves": 5, "frame": 56, "image": null, "capture_start": 2.2283232000008866, "capture_end": 2.2456598000007943, "key_sent": false}
+{"status": "duplicate", "key": null, "score": 1, "moves": 5, "frame": 57, "image": null, "capture_start": 2.2614181999997527, "capture_end": 2.2790445999999065, "key_sent": false}
+{"status": "waiting_for_eyes", "key": null, "score": 1, "frame": 58, "image": null, "capture_start": 2.2967105000006995, "capture_end": 2.318220299999666, "key_sent": false}
+{"status": "waiting_for_eyes", "key": null, "score": 1, "frame": 59, "image": null, "capture_start": 2.3349378000002616, "capture_end": 2.3570742000010796, "key_sent": false}
+{"status": "waiting_for_eyes", "key": null, "score": 1, "frame": 60, "image": "00060.jpg", "capture_start": 2.3795343000001594, "capture_end": 2.4022444000001997, "key_sent": false}
+{"status": "waiting_for_eyes", "key": null, "score": 1, "frame": 61, "image": null, "capture_start": 2.4214055000011285, "capture_end": 2.439162900000156, "key_sent": false}
+{"status": "waiting_for_eyes", "key": null, "score": 1, "frame": 62, "image": null, "capture_start": 2.4561057000009896, "capture_end": 2.473719700001311, "key_sent": false}
+{"status": "waiting_for_eyes", "key": null, "score": 1, "frame": 63, "image": null, "capture_start": 2.49160590000065, "capture_end": 2.512629400000151, "key_sent": false}
+{"status": "waiting_for_eyes", "key": null, "score": 1, "frame": 64, "image": null, "capture_start": 2.5317563000007794, "capture_end": 2.552344900001117, "key_sent": false}
+{"status": "waiting_for_eyes", "key": null, "score": 1, "frame": 65, "image": null, "capture_start": 2.572577700000693, "capture_end": 2.5917781999996805, "key_sent": false}
+{"status": "waiting_for_eyes", "key": null, "score": 1, "frame": 66, "image": null, "capture_start": 2.6090985000009823, "capture_end": 2.628458600000158, "key_sent": false}
+{"status": "waiting_for_eyes", "key": null, "score": 1, "frame": 67, "image": null, "capture_start": 2.6433274000009988, "capture_end": 2.6619972000007692, "key_sent": false}
+{"status": "waiting_for_eyes", "key": null, "score": 1, "frame": 68, "image": null, "capture_start": 2.6758104000000458, "capture_end": 2.695463899999595, "key_sent": false}
+{"status": "waiting_for_eyes", "key": null, "score": 1, "frame": 69, "image": null, "capture_start": 2.710895000000164, "capture_end": 2.7284583000000566, "key_sent": false}
+{"status": "waiting_for_eyes", "key": null, "score": 1, "frame": 70, "image": "00070.jpg", "capture_start": 2.7442294000011316, "capture_end": 2.7615290000012465, "key_sent": false}
+{"status": "waiting_for_eyes", "key": null, "score": 1, "frame": 71, "image": null, "capture_start": 2.779580000000351, "capture_end": 2.8023109000005206, "key_sent": false}
+{"status": "stopped", "reason": "score_unreadable", "key": "Escape", "score": 1, "moves": 5, "score_reading": {"accepted": false, "value": null, "source": "same_image_pixels", "reason": "score_not_visible", "digits": []}, "frame": 72, "image": "00072.jpg", "capture_start": 2.821905599999809, "capture_end": 2.8411799000004976, "key_sent": true, "key_end": 2.850832199999786}

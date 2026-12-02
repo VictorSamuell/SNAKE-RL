@@ -1,0 +1,7 @@
+{
+  "status": "stopped",
+  "reason": "missed_move",
+  "frames": 4308,
+  "last_confirmed_score": 26,
+  "moves_hypothesis": 1106
+}

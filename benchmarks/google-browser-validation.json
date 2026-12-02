@@ -1,0 +1,925 @@
+{
+  "schema_version": 1,
+  "report_date": "2026-12-02",
+  "scope": "Google real: captura de pixels e teclas na janela própria do cliente; sem DQN.",
+  "conclusion": "Experimental. Nenhuma vitória completa observada. Configurações mudaram durante desenvolvimento; não calcular taxa de vitória comum.",
+  "capture_retention": "Logs selecionados originais preservados; seus nomes de imagens apontam para a execução local. Somente last.jpg foi copiado junto a cada log.",
+  "final_smoke_ids": [
+    "browser-cycle-05",
+    "browser-final-bfs-01"
+  ],
+  "runs": [
+    {
+      "id": "browser-cycle-01",
+      "stage": "development",
+      "summary": {
+        "status": "stopped",
+        "reason": "eyes_unavailable",
+        "frames": 816,
+        "last_confirmed_score": 3,
+        "moves_hypothesis": 200
+      },
+      "config": {
+        "preset": "google-small",
+        "rect": [
+          263,
+          221,
+          580,
+          522
+        ],
+        "initial_body": [
+          [
+            3,
+            4
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            1,
+            4
+          ]
+        ],
+        "max_gap": 0.25,
+        "max_blind": 1.0,
+        "max_recovery_steps": 6,
+        "anticipate_one_cell": false,
+        "min_turn_interval": 0.0,
+        "min_turn_progress": 0.2,
+        "calibration_basis": "Experimental: a primeira maca muda o placar com os olhos perto de x=6.6 e a comida em x=7. A cabeca logica fica uma casa a frente da hipotese anterior. Validar por partidas completas.",
+        "viewport": [
+          1105,
+          893
+        ],
+        "speed": "slow",
+        "appearance": "pixel",
+        "agent": "cycle"
+      },
+      "last_capture_seconds": 37.02381140000034,
+      "events_sha256": "70a8553c15011a254251ac775cef5c369c87f1aad82f24c2ee76a9578cb01937",
+      "full_game_win": false,
+      "evidence_directory": "docs/images/google/browser-results/browser-cycle-01",
+      "last_image_original_name": "00815.jpg",
+      "last_image_sha256": "7130131175d0dd9bd65f41d68b79eca803830b59d1065adff3675062c95d1bed"
+    },
+    {
+      "id": "browser-cycle-02",
+      "stage": "development",
+      "summary": {
+        "status": "stopped",
+        "reason": "missed_move",
+        "frames": 25,
+        "last_confirmed_score": 1,
+        "moves_hypothesis": 6
+      },
+      "config": {
+        "preset": "google-small",
+        "rect": [
+          263,
+          221,
+          580,
+          522
+        ],
+        "initial_body": [
+          [
+            3,
+            4
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            1,
+            4
+          ]
+        ],
+        "max_gap": 0.25,
+        "max_blind": 1.0,
+        "max_recovery_steps": 6,
+        "anticipate_one_cell": false,
+        "min_turn_interval": 0.0,
+        "min_turn_progress": 0.2,
+        "position_lead": 0.3,
+        "calibration_basis": "Experimental: a primeira maca muda o placar com os olhos perto de x=6.6 e a comida em x=7. A cabeca logica fica uma casa a frente da hipotese anterior. Validar por partidas completas.",
+        "viewport": [
+          1105,
+          893
+        ],
+        "speed": "slow",
+        "appearance": "pixel",
+        "agent": "cycle"
+      },
+      "last_capture_seconds": 1.2037940999998682,
+      "events_sha256": "6dc2543c352042fd2a5d1f437d24e0e638f606ae5b59f5baae1ee8c1d9e94712",
+      "full_game_win": false
+    },
+    {
+      "id": "browser-cycle-03",
+      "stage": "development",
+      "summary": {
+        "status": "stopped",
+        "reason": "missed_move",
+        "frames": 4308,
+        "last_confirmed_score": 26,
+        "moves_hypothesis": 1106
+      },
+      "config": {
+        "preset": "google-small",
+        "rect": [
+          263,
+          221,
+          580,
+          522
+        ],
+        "initial_body": [
+          [
+            3,
+            4
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            1,
+            4
+          ]
+        ],
+        "max_gap": 0.25,
+        "max_blind": 1.0,
+        "max_recovery_steps": 6,
+        "anticipate_one_cell": false,
+        "min_turn_interval": 0.0,
+        "min_turn_progress": 0.2,
+        "position_lead": 0.1,
+        "calibration_basis": "Experimental: a primeira maca muda o placar com os olhos perto de x=6.6 e a comida em x=7. A cabeca logica fica uma casa a frente da hipotese anterior. Validar por partidas completas.",
+        "viewport": [
+          1105,
+          893
+        ],
+        "speed": "slow",
+        "appearance": "pixel",
+        "agent": "cycle"
+      },
+      "last_capture_seconds": 198.70014600000104,
+      "events_sha256": "695ee88cae1ebd4707cdb0535fa7f6a2efa81ea3e48492dea6672f6171cb2bbe",
+      "full_game_win": false,
+      "evidence_directory": "docs/images/google/browser-results/browser-cycle-03",
+      "last_image_original_name": "04307.jpg",
+      "last_image_sha256": "cd022024e24175c00ff395a89bedb0570401e826a88c2c7d8a1843f5ab62290f"
+    },
+    {
+      "id": "browser-cycle-04",
+      "stage": "development",
+      "summary": {
+        "status": "stopped",
+        "reason": "score_unreadable",
+        "frames": 73,
+        "last_confirmed_score": 1,
+        "moves_hypothesis": 5,
+        "elapsed_seconds": 2.8411799000004976,
+        "commands_sent": 1,
+        "saved_images": 10,
+        "last_image": "00072.jpg",
+        "save_every": 10,
+        "agent": "cycle"
+      },
+      "config": {
+        "preset": "google-small",
+        "rect": [
+          263,
+          221,
+          580,
+          522
+        ],
+        "initial_body": [
+          [
+            3,
+            4
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            1,
+            4
+          ]
+        ],
+        "max_gap": 0.25,
+        "max_blind": 1.0,
+        "max_recovery_steps": 6,
+        "anticipate_one_cell": false,
+        "min_turn_interval": 0.0,
+        "min_turn_progress": 0.2,
+        "position_lead": 0.1,
+        "calibration_basis": "Mapa pequeno, tartaruga e aparencia pixel. Olhos atras do estado logico: offset medido no inicio; margem de 0.1 casa para captura/processamento/tecla. Calibracao especifica deste layout; a hipotese de corpo exige validacao em partidas completas.",
+        "viewport": [
+          1105,
+          893
+        ],
+        "speed": "slow",
+        "appearance": "pixel",
+        "agent": "cycle"
+      },
+      "last_capture_seconds": 2.8411799000004976,
+      "events_sha256": "8b7a94d6843304bde9ba7a6b18d13e1a4793adefeea12c2ffd727a8cc11d2adc",
+      "full_game_win": false,
+      "evidence_directory": "docs/images/google/browser-results/browser-cycle-04",
+      "last_image_original_name": "00072.jpg",
+      "last_image_sha256": "5c8ac787c4b68a5681eb368586cacb8cde08f8558e7dd1809d46157476879ad4"
+    },
+    {
+      "id": "browser-cycle-05",
+      "stage": "final_smoke",
+      "summary": {
+        "status": "stopped",
+        "reason": "capture_gap",
+        "frames": 122,
+        "last_confirmed_score": 1,
+        "moves_hypothesis": 23,
+        "elapsed_seconds": 4.513824299998305,
+        "commands_sent": 6,
+        "saved_images": 18,
+        "last_image": "00121.jpg",
+        "save_every": 10,
+        "agent": "cycle"
+      },
+      "config": {
+        "preset": "google-small",
+        "rect": [
+          263,
+          221,
+          580,
+          522
+        ],
+        "initial_body": [
+          [
+            3,
+            4
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            1,
+            4
+          ]
+        ],
+        "max_gap": 0.25,
+        "max_blind": 1.0,
+        "max_recovery_steps": 6,
+        "anticipate_one_cell": false,
+        "min_turn_interval": 0.0,
+        "min_turn_progress": 0.2,
+        "position_lead": 0.1,
+        "calibration_basis": "Mapa pequeno, tartaruga e aparencia pixel. Olhos atras do estado logico: offset medido no inicio; margem de 0.1 casa para captura/processamento/tecla. Calibracao especifica deste layout; a hipotese de corpo exige validacao em partidas completas.",
+        "viewport": [
+          1105,
+          893
+        ],
+        "speed": "slow",
+        "appearance": "pixel",
+        "agent": "cycle"
+      },
+      "last_capture_seconds": 4.513824299998305,
+      "events_sha256": "635e89102732a3277a17301e5c2386536dd4edf320878a8ff2b46bc14c2b32d0",
+      "full_game_win": false,
+      "evidence_directory": "docs/images/google/browser-results/browser-cycle-05",
+      "last_image_original_name": "00121.jpg",
+      "last_image_sha256": "8e715ef4791701103c63351f5a61186deb588c334b3abec6e242ae57a2b645b6"
+    },
+    {
+      "id": "browser-final-bfs-01",
+      "stage": "final_smoke",
+      "summary": {
+        "status": "stopped",
+        "reason": "motion_stalled",
+        "frames": 294,
+        "last_confirmed_score": 6,
+        "moves_hypothesis": 53,
+        "elapsed_seconds": 10.592734899999414,
+        "commands_sent": 16,
+        "saved_images": 45,
+        "last_image": "00293.jpg",
+        "save_every": 10,
+        "agent": "bfs"
+      },
+      "config": {
+        "preset": "google-small",
+        "rect": [
+          263,
+          221,
+          580,
+          522
+        ],
+        "initial_body": [
+          [
+            3,
+            4
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            1,
+            4
+          ]
+        ],
+        "max_gap": 0.25,
+        "max_blind": 1.0,
+        "max_recovery_steps": 6,
+        "anticipate_one_cell": false,
+        "min_turn_interval": 0.0,
+        "min_turn_progress": 0.2,
+        "position_lead": 0.1,
+        "calibration_basis": "Mapa pequeno, tartaruga e aparencia pixel. Olhos atras do estado logico: offset medido no inicio; margem de 0.1 casa para captura/processamento/tecla. Calibracao especifica deste layout; a hipotese de corpo exige validacao em partidas completas.",
+        "viewport": [
+          1105,
+          893
+        ],
+        "speed": "slow",
+        "appearance": "pixel",
+        "agent": "bfs"
+      },
+      "last_capture_seconds": 10.592734899999414,
+      "events_sha256": "c537ccb91e78c7de1caf551d2cdee578db897d5dbfcfda3b7a72350cf7cee74c",
+      "full_game_win": false,
+      "evidence_directory": "docs/images/google/browser-results/browser-final-bfs-01",
+      "last_image_original_name": "00293.jpg",
+      "last_image_sha256": "5434ef7f1db58ff36201f57a9287b453b0dd9ce46b0eebfb73a20152679cf59f"
+    },
+    {
+      "id": "browser-validation-02",
+      "stage": "development",
+      "summary": {
+        "status": "stopped",
+        "reason": "score_unreadable",
+        "frames": 1,
+        "last_confirmed_score": 0,
+        "moves_hypothesis": 0
+      },
+      "config": {
+        "preset": "google-small",
+        "rect": [
+          263,
+          221,
+          580,
+          522
+        ],
+        "initial_body": [
+          [
+            3,
+            4
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            1,
+            4
+          ]
+        ],
+        "max_gap": 0.25,
+        "max_blind": 0.5,
+        "calibration_basis": "Experimental: a primeira maca muda o placar com os olhos perto de x=6.6 e a comida em x=7. A cabeca logica fica uma casa a frente da hipotese anterior. Validar por partidas completas.",
+        "viewport": [
+          1105,
+          893
+        ],
+        "speed": "slow"
+      },
+      "last_capture_seconds": 0.04875499999980093,
+      "events_sha256": "a15021d04b8aa934598db2232dbcfa50871c1de29a569acdca2bea0230933268",
+      "full_game_win": false
+    },
+    {
+      "id": "browser-validation-03",
+      "stage": "development",
+      "summary": {
+        "status": "stopped",
+        "reason": "missed_move",
+        "frames": 186,
+        "last_confirmed_score": 6,
+        "moves_hypothesis": 50
+      },
+      "config": {
+        "preset": "google-small",
+        "rect": [
+          263,
+          221,
+          580,
+          522
+        ],
+        "initial_body": [
+          [
+            3,
+            4
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            1,
+            4
+          ]
+        ],
+        "max_gap": 0.25,
+        "max_blind": 0.5,
+        "calibration_basis": "Experimental: a primeira maca muda o placar com os olhos perto de x=6.6 e a comida em x=7. A cabeca logica fica uma casa a frente da hipotese anterior. Validar por partidas completas.",
+        "viewport": [
+          1105,
+          893
+        ],
+        "speed": "slow"
+      },
+      "last_capture_seconds": 9.134240300001693,
+      "events_sha256": "949d64aa39ecd6227b8bb4e91841bb7c3b7e6a8e6a8ee91ff2beb5ff57c3d289",
+      "full_game_win": false
+    },
+    {
+      "id": "browser-validation-04",
+      "stage": "development",
+      "summary": {
+        "status": "stopped",
+        "reason": "score_transition_mismatch",
+        "frames": 38,
+        "last_confirmed_score": 2,
+        "moves_hypothesis": 9
+      },
+      "config": {
+        "preset": "google-small",
+        "rect": [
+          263,
+          221,
+          580,
+          522
+        ],
+        "initial_body": [
+          [
+            3,
+            4
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            1,
+            4
+          ]
+        ],
+        "max_gap": 0.25,
+        "max_blind": 0.5,
+        "calibration_basis": "Experimental: a primeira maca muda o placar com os olhos perto de x=6.6 e a comida em x=7. A cabeca logica fica uma casa a frente da hipotese anterior. Validar por partidas completas.",
+        "viewport": [
+          1105,
+          893
+        ],
+        "speed": "slow"
+      },
+      "last_capture_seconds": 1.8682684000013978,
+      "events_sha256": "8e66fd3190b368cbae91c507395b5ee653afabdacd6aba157b80c52063aabd40",
+      "full_game_win": false
+    },
+    {
+      "id": "browser-validation-05",
+      "stage": "development",
+      "summary": {
+        "status": "stopped",
+        "reason": "eyes_unavailable",
+        "frames": 90,
+        "last_confirmed_score": 4,
+        "moves_hypothesis": 18
+      },
+      "config": {
+        "preset": "google-small",
+        "rect": [
+          263,
+          221,
+          580,
+          522
+        ],
+        "initial_body": [
+          [
+            3,
+            4
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            1,
+            4
+          ]
+        ],
+        "max_gap": 0.25,
+        "max_blind": 0.5,
+        "calibration_basis": "Experimental: a primeira maca muda o placar com os olhos perto de x=6.6 e a comida em x=7. A cabeca logica fica uma casa a frente da hipotese anterior. Validar por partidas completas.",
+        "viewport": [
+          1105,
+          893
+        ],
+        "speed": "slow"
+      },
+      "last_capture_seconds": 3.9926190999976825,
+      "events_sha256": "eff82f215cde242e477e9bf4639d28b67f63569b4e221a32ab9ac4e41ded8a1c",
+      "full_game_win": false
+    },
+    {
+      "id": "browser-validation-06",
+      "stage": "development",
+      "summary": {
+        "status": "stopped",
+        "reason": "eyes_unavailable",
+        "frames": 179,
+        "last_confirmed_score": 8,
+        "moves_hypothesis": 45
+      },
+      "config": {
+        "preset": "google-small",
+        "rect": [
+          263,
+          221,
+          580,
+          522
+        ],
+        "initial_body": [
+          [
+            3,
+            4
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            1,
+            4
+          ]
+        ],
+        "max_gap": 0.25,
+        "max_blind": 0.5,
+        "anticipate_one_cell": false,
+        "min_turn_interval": 0.18,
+        "calibration_basis": "Experimental: a primeira maca muda o placar com os olhos perto de x=6.6 e a comida em x=7. A cabeca logica fica uma casa a frente da hipotese anterior. Validar por partidas completas.",
+        "viewport": [
+          1105,
+          893
+        ],
+        "speed": "slow"
+      },
+      "last_capture_seconds": 8.853568400001677,
+      "events_sha256": "390a46e3c1667a52f1b796ff0c730688d6977214dc7e2f95c61242065c661aaf",
+      "full_game_win": false
+    },
+    {
+      "id": "browser-validation-07",
+      "stage": "development",
+      "summary": {
+        "status": "stopped",
+        "reason": "eyes_unavailable",
+        "frames": 74,
+        "last_confirmed_score": 2,
+        "moves_hypothesis": 16
+      },
+      "config": {
+        "preset": "google-small",
+        "rect": [
+          263,
+          221,
+          580,
+          522
+        ],
+        "initial_body": [
+          [
+            3,
+            4
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            1,
+            4
+          ]
+        ],
+        "max_gap": 0.25,
+        "max_blind": 0.5,
+        "anticipate_one_cell": false,
+        "min_turn_interval": 0.18,
+        "calibration_basis": "Experimental: a primeira maca muda o placar com os olhos perto de x=6.6 e a comida em x=7. A cabeca logica fica uma casa a frente da hipotese anterior. Validar por partidas completas.",
+        "viewport": [
+          1105,
+          893
+        ],
+        "speed": "slow"
+      },
+      "last_capture_seconds": 3.5542357999984233,
+      "events_sha256": "abedc67b531feb287b15504321af00cafbda56dc7d9d935c094d2fb6c8de19a7",
+      "full_game_win": false
+    },
+    {
+      "id": "browser-validation-08",
+      "stage": "development",
+      "summary": {
+        "status": "stopped",
+        "reason": "eyes_unavailable",
+        "frames": 224,
+        "last_confirmed_score": 7,
+        "moves_hypothesis": 59
+      },
+      "config": {
+        "preset": "google-small",
+        "rect": [
+          263,
+          221,
+          580,
+          522
+        ],
+        "initial_body": [
+          [
+            3,
+            4
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            1,
+            4
+          ]
+        ],
+        "max_gap": 0.25,
+        "max_blind": 0.5,
+        "anticipate_one_cell": false,
+        "min_turn_interval": 0.18,
+        "calibration_basis": "Experimental: a primeira maca muda o placar com os olhos perto de x=6.6 e a comida em x=7. A cabeca logica fica uma casa a frente da hipotese anterior. Validar por partidas completas.",
+        "viewport": [
+          1105,
+          893
+        ],
+        "speed": "slow"
+      },
+      "last_capture_seconds": 11.24246580000181,
+      "events_sha256": "ee0b5038e3a4923aebc605f95738691b63f650f5d717bf5f53ffb095064283a3",
+      "full_game_win": false
+    },
+    {
+      "id": "browser-validation-09",
+      "stage": "development",
+      "summary": {
+        "status": "stopped",
+        "reason": "eyes_unavailable",
+        "frames": 259,
+        "last_confirmed_score": 9,
+        "moves_hypothesis": 62
+      },
+      "config": {
+        "preset": "google-small",
+        "rect": [
+          263,
+          221,
+          580,
+          522
+        ],
+        "initial_body": [
+          [
+            3,
+            4
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            1,
+            4
+          ]
+        ],
+        "max_gap": 0.25,
+        "max_blind": 0.5,
+        "anticipate_one_cell": false,
+        "min_turn_interval": 0.18,
+        "calibration_basis": "Experimental: a primeira maca muda o placar com os olhos perto de x=6.6 e a comida em x=7. A cabeca logica fica uma casa a frente da hipotese anterior. Validar por partidas completas.",
+        "viewport": [
+          1105,
+          893
+        ],
+        "speed": "slow"
+      },
+      "last_capture_seconds": 11.80739800000083,
+      "events_sha256": "506e09e11bfd6297e77a50b1dd007a3414e105ec077ab11a6cd0089a6cf009cc",
+      "full_game_win": false
+    },
+    {
+      "id": "browser-validation-10",
+      "stage": "development",
+      "summary": {
+        "status": "stopped",
+        "reason": "eyes_unavailable",
+        "frames": 125,
+        "last_confirmed_score": 3,
+        "moves_hypothesis": 25
+      },
+      "config": {
+        "preset": "google-small",
+        "rect": [
+          263,
+          221,
+          580,
+          522
+        ],
+        "initial_body": [
+          [
+            3,
+            4
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            1,
+            4
+          ]
+        ],
+        "max_gap": 0.25,
+        "max_blind": 1.0,
+        "max_recovery_steps": 6,
+        "anticipate_one_cell": false,
+        "min_turn_interval": 0.18,
+        "calibration_basis": "Experimental: a primeira maca muda o placar com os olhos perto de x=6.6 e a comida em x=7. A cabeca logica fica uma casa a frente da hipotese anterior. Validar por partidas completas.",
+        "viewport": [
+          1105,
+          893
+        ],
+        "speed": "slow"
+      },
+      "last_capture_seconds": 5.6117630999997345,
+      "events_sha256": "413cf0762a7f1f3140700afad3b6c779e8ba14e5fd5e5750a847e63ef7c05e47",
+      "full_game_win": false
+    },
+    {
+      "id": "browser-validation-11",
+      "stage": "development",
+      "summary": {
+        "status": "stopped",
+        "reason": "eyes_unavailable",
+        "frames": 312,
+        "last_confirmed_score": 8,
+        "moves_hypothesis": 79
+      },
+      "config": {
+        "preset": "google-small",
+        "rect": [
+          263,
+          221,
+          580,
+          522
+        ],
+        "initial_body": [
+          [
+            3,
+            4
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            1,
+            4
+          ]
+        ],
+        "max_gap": 0.25,
+        "max_blind": 1.0,
+        "max_recovery_steps": 6,
+        "anticipate_one_cell": false,
+        "min_turn_interval": 0.18,
+        "calibration_basis": "Experimental: a primeira maca muda o placar com os olhos perto de x=6.6 e a comida em x=7. A cabeca logica fica uma casa a frente da hipotese anterior. Validar por partidas completas.",
+        "viewport": [
+          1105,
+          893
+        ],
+        "speed": "slow",
+        "appearance": "pixel"
+      },
+      "last_capture_seconds": 15.35865290000038,
+      "events_sha256": "fc96be38ca3cc4c62ce32e7925bc9f478110547b9a2577c97766efacdd863ef0",
+      "full_game_win": false
+    },
+    {
+      "id": "browser-validation-12",
+      "stage": "development",
+      "summary": {
+        "status": "stopped",
+        "reason": "unexpected_score_change",
+        "frames": 200,
+        "last_confirmed_score": 8,
+        "moves_hypothesis": 54
+      },
+      "config": {
+        "preset": "google-small",
+        "rect": [
+          263,
+          221,
+          580,
+          522
+        ],
+        "initial_body": [
+          [
+            3,
+            4
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            1,
+            4
+          ]
+        ],
+        "max_gap": 0.25,
+        "max_blind": 1.0,
+        "max_recovery_steps": 6,
+        "anticipate_one_cell": false,
+        "min_turn_interval": 0.0,
+        "min_turn_progress": 0.2,
+        "calibration_basis": "Experimental: a primeira maca muda o placar com os olhos perto de x=6.6 e a comida em x=7. A cabeca logica fica uma casa a frente da hipotese anterior. Validar por partidas completas.",
+        "viewport": [
+          1105,
+          893
+        ],
+        "speed": "slow",
+        "appearance": "pixel"
+      },
+      "last_capture_seconds": 10.007796699999744,
+      "events_sha256": "5624f6382d86b94f5f9f369e4c6c35a956c36a354102503ec5f137f5a04c5cfc",
+      "full_game_win": false
+    },
+    {
+      "id": "browser-validation-13",
+      "stage": "development",
+      "summary": {
+        "status": "stopped",
+        "reason": "eyes_unavailable",
+        "frames": 910,
+        "last_confirmed_score": 25,
+        "moves_hypothesis": 218
+      },
+      "config": {
+        "preset": "google-small",
+        "rect": [
+          263,
+          221,
+          580,
+          522
+        ],
+        "initial_body": [
+          [
+            3,
+            4
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            1,
+            4
+          ]
+        ],
+        "max_gap": 0.25,
+        "max_blind": 1.0,
+        "max_recovery_steps": 6,
+        "anticipate_one_cell": false,
+        "min_turn_interval": 0.0,
+        "min_turn_progress": 0.2,
+        "calibration_basis": "Experimental: a primeira maca muda o placar com os olhos perto de x=6.6 e a comida em x=7. A cabeca logica fica uma casa a frente da hipotese anterior. Validar por partidas completas.",
+        "viewport": [
+          1105,
+          893
+        ],
+        "speed": "slow",
+        "appearance": "pixel"
+      },
+      "last_capture_seconds": 40.27788490000057,
+      "events_sha256": "d71ba7abf63de905a288cd501cef53b7ebbe66ad2784ea3e847855f8c5aee5de",
+      "full_game_win": false,
+      "evidence_directory": "docs/images/google/browser-results/browser-validation-13",
+      "last_image_original_name": "00909.jpg",
+      "last_image_sha256": "9b789c60c1a6b5957c283dd5c2cf1379aa002c9e005a922fc206611c3b96ca83"
+    }
+  ]
+}

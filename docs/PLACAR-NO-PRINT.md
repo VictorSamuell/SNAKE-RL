@@ -1,10 +1,17 @@
 # Placar lido na própria captura
 
+> Este documento preserva o ensaio histórico do perfil 0/1. O piloto atual usa
+> `google-score-all.json`, com **0–9**, tolerância limitada e **49/49** capturas
+> corretas em uma coleta independente. Veja o
+> [relatório](../benchmarks/google-score-validation.json) e o
+> [guia atual](PILOTO-GOOGLE.md). A demonstração automática do Google usada para
+> coletar os dígitos não mede o desempenho do nosso jogador.
+
 `scoreboard.py` lê o placar nos pixels do cabeçalho. Isso evita associar a arena
 de um print ao placar obtido depois por acessibilidade. No quadro 014 da coleta,
 a leitura dos pixels retorna **0**; o valor posterior era **1**.
 
-O perfil atual foi calibrado somente para os dígitos **0 e 1**, com os prints
+O perfil histórico foi calibrado somente para os dígitos **0 e 1**, com os prints
 000 e 017. Não é um OCR geral nem um modelo de aprendizado. É comparação exata
 de máscaras de dígitos, específica da aparência e geometria calibradas.
 

@@ -1,0 +1,13 @@
+{
+  "status": "stopped",
+  "reason": "score_unreadable",
+  "frames": 73,
+  "last_confirmed_score": 1,
+  "moves_hypothesis": 5,
+  "elapsed_seconds": 2.8411799000004976,
+  "commands_sent": 1,
+  "saved_images": 10,
+  "last_image": "00072.jpg",
+  "save_every": 10,
+  "agent": "cycle"
+}

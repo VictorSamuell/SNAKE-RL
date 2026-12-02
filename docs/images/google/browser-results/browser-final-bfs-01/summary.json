@@ -1,0 +1,13 @@
+{
+  "status": "stopped",
+  "reason": "motion_stalled",
+  "frames": 294,
+  "last_confirmed_score": 6,
+  "moves_hypothesis": 53,
+  "elapsed_seconds": 10.592734899999414,
+  "commands_sent": 16,
+  "saved_images": 45,
+  "last_image": "00293.jpg",
+  "save_every": 10,
+  "agent": "bfs"
+}
