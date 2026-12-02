@@ -1,0 +1,1018 @@
+{
+  "schema_version": 2,
+  "agent": "cycle",
+  "size": null,
+  "width": 10,
+  "height": 9,
+  "preset": "google-small",
+  "episodes": 100,
+  "first_seed": 20000,
+  "model": null,
+  "wins": 100,
+  "win_rate": 1.0,
+  "mean_score": 87,
+  "mean_occupancy": 1.0,
+  "mean_steps": 1947.81,
+  "results": [
+    {
+      "seed": 20000,
+      "score": 87,
+      "length": 90,
+      "steps": 1887,
+      "is_success": true,
+      "reason": "win",
+      "occupancy": 1.0,
+      "return": 96.0
+    },
+    {
+      "seed": 20001,
+      "score": 87,
+      "length": 90,
+      "steps": 2228,
+      "is_success": true,
+      "reason": "win",
+      "occupancy": 1.0,
+      "return": 96.0
+    },
+    {
+      "seed": 20002,
+      "score": 87,
+      "length": 90,
+      "steps": 1822,
+      "is_success": true,
+      "reason": "win",
+      "occupancy": 1.0,
+      "return": 96.0
+    },
+    {
+      "seed": 20003,
+      "score": 87,
+      "length": 90,
+      "steps": 1580,
+      "is_success": true,
+      "reason": "win",
+      "occupancy": 1.0,
+      "return": 96.0
+    },
+    {
+      "seed": 20004,
+      "score": 87,
+      "length": 90,
+      "steps": 1985,
+      "is_success": true,
+      "reason": "win",
+      "occupancy": 1.0,
+      "return": 96.0
+    },
+    {
+      "seed": 20005,
+      "score": 87,
+      "length": 90,
+      "steps": 1747,
+      "is_success": true,
+      "reason": "win",
+      "occupancy": 1.0,
+      "return": 96.0
+    },
+    {
+      "seed": 20006,
+      "score": 87,
+      "length": 90,
+      "steps": 2108,
+      "is_success": true,
+      "reason": "win",
+      "occupancy": 1.0,
+      "return": 96.0
+    },
+    {
+      "seed": 20007,
+      "score": 87,
+      "length": 90,
+      "steps": 1952,
+      "is_success": true,
+      "reason": "win",
+      "occupancy": 1.0,
+      "return": 96.0
+    },
+    {
+      "seed": 20008,
+      "score": 87,
+      "length": 90,
+      "steps": 1854,
+      "is_success": true,
+      "reason": "win",
+      "occupancy": 1.0,
+      "return": 96.0
+    },
+    {
+      "seed": 20009,
+      "score": 87,
+      "length": 90,
+      "steps": 2110,
+      "is_success": true,
+      "reason": "win",
+      "occupancy": 1.0,
+      "return": 96.0
+    },
+    {
+      "seed": 20010,
+      "score": 87,
+      "length": 90,
+      "steps": 2068,
+      "is_success": true,
+      "reason": "win",
+      "occupancy": 1.0,
+      "return": 96.0
+    },
+    {
+      "seed": 20011,
+      "score": 87,
+      "length": 90,
+      "steps": 1899,
+      "is_success": true,
+      "reason": "win",
+      "occupancy": 1.0,
+      "return": 96.0
+    },
+    {
+      "seed": 20012,
+      "score": 87,
+      "length": 90,
+      "steps": 2185,
+      "is_success": true,
+      "reason": "win",
+      "occupancy": 1.0,
+      "return": 96.0
+    },
+    {
+      "seed": 20013,
+      "score": 87,
+      "length": 90,
+      "steps": 1897,
+      "is_success": true,
+      "reason": "win",
+      "occupancy": 1.0,
+      "return": 96.0
+    },
+    {
+      "seed": 20014,
+      "score": 87,
+      "length": 90,
+      "steps": 1983,
+      "is_success": true,
+      "reason": "win",
+      "occupancy": 1.0,
+      "return": 96.0
+    },
+    {
+      "seed": 20015,
+      "score": 87,
+      "length": 90,
+      "steps": 1857,
+      "is_success": true,
+      "reason": "win",
+      "occupancy": 1.0,
+      "return": 96.0
+    },
+    {
+      "seed": 20016,
+      "score": 87,
+      "length": 90,
+      "steps": 1837,
+      "is_success": true,
+      "reason": "win",
+      "occupancy": 1.0,
+      "return": 96.0
+    },
+    {
+      "seed": 20017,
+      "score": 87,
+      "length": 90,
+      "steps": 2171,
+      "is_success": true,
+      "reason": "win",
+      "occupancy": 1.0,
+      "return": 96.0
+    },
+    {
+      "seed": 20018,
+      "score": 87,
+      "length": 90,
+      "steps": 1998,
+      "is_success": true,
+      "reason": "win",
+      "occupancy": 1.0,
+      "return": 96.0
+    },
+    {
+      "seed": 20019,
+      "score": 87,
+      "length": 90,
+      "steps": 1924,
+      "is_success": true,
+      "reason": "win",
+      "occupancy": 1.0,
+      "return": 96.0
+    },
+    {
+      "seed": 20020,
+      "score": 87,
+      "length": 90,
+      "steps": 2108,
+      "is_success": true,
+      "reason": "win",
+      "occupancy": 1.0,
+      "return": 96.0
+    },
+    {
+      "seed": 20021,
+      "score": 87,
+      "length": 90,
+      "steps": 2031,
+      "is_success": true,
+      "reason": "win",
+      "occupancy": 1.0,
+      "return": 96.0
+    },
+    {
+      "seed": 20022,
+      "score": 87,
+      "length": 90,
+      "steps": 1952,
+      "is_success": true,
+      "reason": "win",
+      "occupancy": 1.0,
+      "return": 96.0
+    },
+    {
+      "seed": 20023,
+      "score": 87,
+      "length": 90,
+      "steps": 1840,
+      "is_success": true,
+      "reason": "win",
+      "occupancy": 1.0,
+      "return": 96.0
+    },
+    {
+      "seed": 20024,
+      "score": 87,
+      "length": 90,
+      "steps": 1942,
+      "is_success": true,
+      "reason": "win",
+      "occupancy": 1.0,
+      "return": 96.0
+    },
+    {
+      "seed": 20025,
+      "score": 87,
+      "length": 90,
+      "steps": 1903,
+      "is_success": true,
+      "reason": "win",
+      "occupancy": 1.0,
+      "return": 96.0
+    },
+    {
+      "seed": 20026,
+      "score": 87,
+      "length": 90,
+      "steps": 1854,
+      "is_success": true,
+      "reason": "win",
+      "occupancy": 1.0,
+      "return": 96.0
+    },
+    {
+      "seed": 20027,
+      "score": 87,
+      "length": 90,
+      "steps": 2119,
+      "is_success": true,
+      "reason": "win",
+      "occupancy": 1.0,
+      "return": 96.0
+    },
+    {
+      "seed": 20028,
+      "score": 87,
+      "length": 90,
+      "steps": 1955,
+      "is_success": true,
+      "reason": "win",
+      "occupancy": 1.0,
+      "return": 96.0
+    },
+    {
+      "seed": 20029,
+      "score": 87,
+      "length": 90,
+      "steps": 1993,
+      "is_success": true,
+      "reason": "win",
+      "occupancy": 1.0,
+      "return": 96.0
+    },
+    {
+      "seed": 20030,
+      "score": 87,
+      "length": 90,
+      "steps": 2121,
+      "is_success": true,
+      "reason": "win",
+      "occupancy": 1.0,
+      "return": 96.0
+    },
+    {
+      "seed": 20031,
+      "score": 87,
+      "length": 90,
+      "steps": 1957,
+      "is_success": true,
+      "reason": "win",
+      "occupancy": 1.0,
+      "return": 96.0
+    },
+    {
+      "seed": 20032,
+      "score": 87,
+      "length": 90,
+      "steps": 1987,
+      "is_success": true,
+      "reason": "win",
+      "occupancy": 1.0,
+      "return": 96.0
+    },
+    {
+      "seed": 20033,
+      "score": 87,
+      "length": 90,
+      "steps": 2002,
+      "is_success": true,
+      "reason": "win",
+      "occupancy": 1.0,
+      "return": 96.0
+    },
+    {
+      "seed": 20034,
+      "score": 87,
+      "length": 90,
+      "steps": 1698,
+      "is_success": true,
+      "reason": "win",
+      "occupancy": 1.0,
+      "return": 96.0
+    },
+    {
+      "seed": 20035,
+      "score": 87,
+      "length": 90,
+      "steps": 1898,
+      "is_success": true,
+      "reason": "win",
+      "occupancy": 1.0,
+      "return": 96.0
+    },
+    {
+      "seed": 20036,
+      "score": 87,
+      "length": 90,
+      "steps": 1924,
+      "is_success": true,
+      "reason": "win",
+      "occupancy": 1.0,
+      "return": 96.0
+    },
+    {
+      "seed": 20037,
+      "score": 87,
+      "length": 90,
+      "steps": 2031,
+      "is_success": true,
+      "reason": "win",
+      "occupancy": 1.0,
+      "return": 96.0
+    },
+    {
+      "seed": 20038,
+      "score": 87,
+      "length": 90,
+      "steps": 2007,
+      "is_success": true,
+      "reason": "win",
+      "occupancy": 1.0,
+      "return": 96.0
+    },
+    {
+      "seed": 20039,
+      "score": 87,
+      "length": 90,
+      "steps": 2026,
+      "is_success": true,
+      "reason": "win",
+      "occupancy": 1.0,
+      "return": 96.0
+    },
+    {
+      "seed": 20040,
+      "score": 87,
+      "length": 90,
+      "steps": 1640,
+      "is_success": true,
+      "reason": "win",
+      "occupancy": 1.0,
+      "return": 96.0
+    },
+    {
+      "seed": 20041,
+      "score": 87,
+      "length": 90,
+      "steps": 2032,
+      "is_success": true,
+      "reason": "win",
+      "occupancy": 1.0,
+      "return": 96.0
+    },
+    {
+      "seed": 20042,
+      "score": 87,
+      "length": 90,
+      "steps": 2141,
+      "is_success": true,
+      "reason": "win",
+      "occupancy": 1.0,
+      "return": 96.0
+    },
+    {
+      "seed": 20043,
+      "score": 87,
+      "length": 90,
+      "steps": 2029,
+      "is_success": true,
+      "reason": "win",
+      "occupancy": 1.0,
+      "return": 96.0
+    },
+    {
+      "seed": 20044,
+      "score": 87,
+      "length": 90,
+      "steps": 1691,
+      "is_success": true,
+      "reason": "win",
+      "occupancy": 1.0,
+      "return": 96.0
+    },
+    {
+      "seed": 20045,
+      "score": 87,
+      "length": 90,
+      "steps": 1834,
+      "is_success": true,
+      "reason": "win",
+      "occupancy": 1.0,
+      "return": 96.0
+    },
+    {
+      "seed": 20046,
+      "score": 87,
+      "length": 90,
+      "steps": 2173,
+      "is_success": true,
+      "reason": "win",
+      "occupancy": 1.0,
+      "return": 96.0
+    },
+    {
+      "seed": 20047,
+      "score": 87,
+      "length": 90,
+      "steps": 1948,
+      "is_success": true,
+      "reason": "win",
+      "occupancy": 1.0,
+      "return": 96.0
+    },
+    {
+      "seed": 20048,
+      "score": 87,
+      "length": 90,
+      "steps": 1834,
+      "is_success": true,
+      "reason": "win",
+      "occupancy": 1.0,
+      "return": 96.0
+    },
+    {
+      "seed": 20049,
+      "score": 87,
+      "length": 90,
+      "steps": 2106,
+      "is_success": true,
+      "reason": "win",
+      "occupancy": 1.0,
+      "return": 96.0
+    },
+    {
+      "seed": 20050,
+      "score": 87,
+      "length": 90,
+      "steps": 1859,
+      "is_success": true,
+      "reason": "win",
+      "occupancy": 1.0,
+      "return": 96.0
+    },
+    {
+      "seed": 20051,
+      "score": 87,
+      "length": 90,
+      "steps": 1882,
+      "is_success": true,
+      "reason": "win",
+      "occupancy": 1.0,
+      "return": 96.0
+    },
+    {
+      "seed": 20052,
+      "score": 87,
+      "length": 90,
+      "steps": 2138,
+      "is_success": true,
+      "reason": "win",
+      "occupancy": 1.0,
+      "return": 96.0
+    },
+    {
+      "seed": 20053,
+      "score": 87,
+      "length": 90,
+      "steps": 1977,
+      "is_success": true,
+      "reason": "win",
+      "occupancy": 1.0,
+      "return": 96.0
+    },
+    {
+      "seed": 20054,
+      "score": 87,
+      "length": 90,
+      "steps": 2057,
+      "is_success": true,
+      "reason": "win",
+      "occupancy": 1.0,
+      "return": 96.0
+    },
+    {
+      "seed": 20055,
+      "score": 87,
+      "length": 90,
+      "steps": 2029,
+      "is_success": true,
+      "reason": "win",
+      "occupancy": 1.0,
+      "return": 96.0
+    },
+    {
+      "seed": 20056,
+      "score": 87,
+      "length": 90,
+      "steps": 2016,
+      "is_success": true,
+      "reason": "win",
+      "occupancy": 1.0,
+      "return": 96.0
+    },
+    {
+      "seed": 20057,
+      "score": 87,
+      "length": 90,
+      "steps": 2158,
+      "is_success": true,
+      "reason": "win",
+      "occupancy": 1.0,
+      "return": 96.0
+    },
+    {
+      "seed": 20058,
+      "score": 87,
+      "length": 90,
+      "steps": 1790,
+      "is_success": true,
+      "reason": "win",
+      "occupancy": 1.0,
+      "return": 96.0
+    },
+    {
+      "seed": 20059,
+      "score": 87,
+      "length": 90,
+      "steps": 1848,
+      "is_success": true,
+      "reason": "win",
+      "occupancy": 1.0,
+      "return": 96.0
+    },
+    {
+      "seed": 20060,
+      "score": 87,
+      "length": 90,
+      "steps": 1926,
+      "is_success": true,
+      "reason": "win",
+      "occupancy": 1.0,
+      "return": 96.0
+    },
+    {
+      "seed": 20061,
+      "score": 87,
+      "length": 90,
+      "steps": 1868,
+      "is_success": true,
+      "reason": "win",
+      "occupancy": 1.0,
+      "return": 96.0
+    },
+    {
+      "seed": 20062,
+      "score": 87,
+      "length": 90,
+      "steps": 1905,
+      "is_success": true,
+      "reason": "win",
+      "occupancy": 1.0,
+      "return": 96.0
+    },
+    {
+      "seed": 20063,
+      "score": 87,
+      "length": 90,
+      "steps": 2071,
+      "is_success": true,
+      "reason": "win",
+      "occupancy": 1.0,
+      "return": 96.0
+    },
+    {
+      "seed": 20064,
+      "score": 87,
+      "length": 90,
+      "steps": 1866,
+      "is_success": true,
+      "reason": "win",
+      "occupancy": 1.0,
+      "return": 96.0
+    },
+    {
+      "seed": 20065,
+      "score": 87,
+      "length": 90,
+      "steps": 1898,
+      "is_success": true,
+      "reason": "win",
+      "occupancy": 1.0,
+      "return": 96.0
+    },
+    {
+      "seed": 20066,
+      "score": 87,
+      "length": 90,
+      "steps": 2062,
+      "is_success": true,
+      "reason": "win",
+      "occupancy": 1.0,
+      "return": 96.0
+    },
+    {
+      "seed": 20067,
+      "score": 87,
+      "length": 90,
+      "steps": 1892,
+      "is_success": true,
+      "reason": "win",
+      "occupancy": 1.0,
+      "return": 96.0
+    },
+    {
+      "seed": 20068,
+      "score": 87,
+      "length": 90,
+      "steps": 1807,
+      "is_success": true,
+      "reason": "win",
+      "occupancy": 1.0,
+      "return": 96.0
+    },
+    {
+      "seed": 20069,
+      "score": 87,
+      "length": 90,
+      "steps": 1904,
+      "is_success": true,
+      "reason": "win",
+      "occupancy": 1.0,
+      "return": 96.0
+    },
+    {
+      "seed": 20070,
+      "score": 87,
+      "length": 90,
+      "steps": 1877,
+      "is_success": true,
+      "reason": "win",
+      "occupancy": 1.0,
+      "return": 96.0
+    },
+    {
+      "seed": 20071,
+      "score": 87,
+      "length": 90,
+      "steps": 1997,
+      "is_success": true,
+      "reason": "win",
+      "occupancy": 1.0,
+      "return": 96.0
+    },
+    {
+      "seed": 20072,
+      "score": 87,
+      "length": 90,
+      "steps": 1979,
+      "is_success": true,
+      "reason": "win",
+      "occupancy": 1.0,
+      "return": 96.0
+    },
+    {
+      "seed": 20073,
+      "score": 87,
+      "length": 90,
+      "steps": 2099,
+      "is_success": true,
+      "reason": "win",
+      "occupancy": 1.0,
+      "return": 96.0
+    },
+    {
+      "seed": 20074,
+      "score": 87,
+      "length": 90,
+      "steps": 1961,
+      "is_success": true,
+      "reason": "win",
+      "occupancy": 1.0,
+      "return": 96.0
+    },
+    {
+      "seed": 20075,
+      "score": 87,
+      "length": 90,
+      "steps": 1700,
+      "is_success": true,
+      "reason": "win",
+      "occupancy": 1.0,
+      "return": 96.0
+    },
+    {
+      "seed": 20076,
+      "score": 87,
+      "length": 90,
+      "steps": 2000,
+      "is_success": true,
+      "reason": "win",
+      "occupancy": 1.0,
+      "return": 96.0
+    },
+    {
+      "seed": 20077,
+      "score": 87,
+      "length": 90,
+      "steps": 2150,
+      "is_success": true,
+      "reason": "win",
+      "occupancy": 1.0,
+      "return": 96.0
+    },
+    {
+      "seed": 20078,
+      "score": 87,
+      "length": 90,
+      "steps": 1971,
+      "is_success": true,
+      "reason": "win",
+      "occupancy": 1.0,
+      "return": 96.0
+    },
+    {
+      "seed": 20079,
+      "score": 87,
+      "length": 90,
+      "steps": 1987,
+      "is_success": true,
+      "reason": "win",
+      "occupancy": 1.0,
+      "return": 96.0
+    },
+    {
+      "seed": 20080,
+      "score": 87,
+      "length": 90,
+      "steps": 1891,
+      "is_success": true,
+      "reason": "win",
+      "occupancy": 1.0,
+      "return": 96.0
+    },
+    {
+      "seed": 20081,
+      "score": 87,
+      "length": 90,
+      "steps": 2135,
+      "is_success": true,
+      "reason": "win",
+      "occupancy": 1.0,
+      "return": 96.0
+    },
+    {
+      "seed": 20082,
+      "score": 87,
+      "length": 90,
+      "steps": 1941,
+      "is_success": true,
+      "reason": "win",
+      "occupancy": 1.0,
+      "return": 96.0
+    },
+    {
+      "seed": 20083,
+      "score": 87,
+      "length": 90,
+      "steps": 1795,
+      "is_success": true,
+      "reason": "win",
+      "occupancy": 1.0,
+      "return": 96.0
+    },
+    {
+      "seed": 20084,
+      "score": 87,
+      "length": 90,
+      "steps": 1790,
+      "is_success": true,
+      "reason": "win",
+      "occupancy": 1.0,
+      "return": 96.0
+    },
+    {
+      "seed": 20085,
+      "score": 87,
+      "length": 90,
+      "steps": 1810,
+      "is_success": true,
+      "reason": "win",
+      "occupancy": 1.0,
+      "return": 96.0
+    },
+    {
+      "seed": 20086,
+      "score": 87,
+      "length": 90,
+      "steps": 2144,
+      "is_success": true,
+      "reason": "win",
+      "occupancy": 1.0,
+      "return": 96.0
+    },
+    {
+      "seed": 20087,
+      "score": 87,
+      "length": 90,
+      "steps": 1995,
+      "is_success": true,
+      "reason": "win",
+      "occupancy": 1.0,
+      "return": 96.0
+    },
+    {
+      "seed": 20088,
+      "score": 87,
+      "length": 90,
+      "steps": 1932,
+      "is_success": true,
+      "reason": "win",
+      "occupancy": 1.0,
+      "return": 96.0
+    },
+    {
+      "seed": 20089,
+      "score": 87,
+      "length": 90,
+      "steps": 1883,
+      "is_success": true,
+      "reason": "win",
+      "occupancy": 1.0,
+      "return": 96.0
+    },
+    {
+      "seed": 20090,
+      "score": 87,
+      "length": 90,
+      "steps": 1969,
+      "is_success": true,
+      "reason": "win",
+      "occupancy": 1.0,
+      "return": 96.0
+    },
+    {
+      "seed": 20091,
+      "score": 87,
+      "length": 90,
+      "steps": 2011,
+      "is_success": true,
+      "reason": "win",
+      "occupancy": 1.0,
+      "return": 96.0
+    },
+    {
+      "seed": 20092,
+      "score": 87,
+      "length": 90,
+      "steps": 1893,
+      "is_success": true,
+      "reason": "win",
+      "occupancy": 1.0,
+      "return": 96.0
+    },
+    {
+      "seed": 20093,
+      "score": 87,
+      "length": 90,
+      "steps": 1976,
+      "is_success": true,
+      "reason": "win",
+      "occupancy": 1.0,
+      "return": 96.0
+    },
+    {
+      "seed": 20094,
+      "score": 87,
+      "length": 90,
+      "steps": 1876,
+      "is_success": true,
+      "reason": "win",
+      "occupancy": 1.0,
+      "return": 96.0
+    },
+    {
+      "seed": 20095,
+      "score": 87,
+      "length": 90,
+      "steps": 1773,
+      "is_success": true,
+      "reason": "win",
+      "occupancy": 1.0,
+      "return": 96.0
+    },
+    {
+      "seed": 20096,
+      "score": 87,
+      "length": 90,
+      "steps": 1770,
+      "is_success": true,
+      "reason": "win",
+      "occupancy": 1.0,
+      "return": 96.0
+    },
+    {
+      "seed": 20097,
+      "score": 87,
+      "length": 90,
+      "steps": 1979,
+      "is_success": true,
+      "reason": "win",
+      "occupancy": 1.0,
+      "return": 96.0
+    },
+    {
+      "seed": 20098,
+      "score": 87,
+      "length": 90,
+      "steps": 1748,
+      "is_success": true,
+      "reason": "win",
+      "occupancy": 1.0,
+      "return": 96.0
+    },
+    {
+      "seed": 20099,
+      "score": 87,
+      "length": 90,
+      "steps": 1928,
+      "is_success": true,
+      "reason": "win",
+      "occupancy": 1.0,
+      "return": 96.0
+    }
+  ]
+}

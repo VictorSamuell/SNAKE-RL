@@ -1,0 +1,28 @@
+{
+  "model_sha256": "4ccfecacbee6425cce5fa4377e959a7a9f4200005eda1aedce017e70b03be7a2",
+  "training_config": {
+    "algorithm": "DQN",
+    "size": 4,
+    "seed": 42,
+    "width": 4,
+    "height": 4,
+    "preset": null,
+    "requested_steps": 200000,
+    "learning_starts": 2000,
+    "threads": 1,
+    "device": "cpu",
+    "created_at": "2026-11-22T20:38:46.972419+00:00",
+    "python": "3.13.14",
+    "versions": {
+      "snake-rl-lab": "0.1.0",
+      "numpy": "2.5.5",
+      "gymnasium": "1.4.0",
+      "stable-baselines3": "2.9.2",
+      "torch": "2.15.0"
+    },
+    "status": "completed",
+    "actual_steps": 200000
+  },
+  "evaluation": "benchmarks/dqn-4-200k-holdout.json",
+  "training_monitor_sha256": "546500862fd037285d4e941a5f2e99724ca50703f8c3e0855b3671ad58d2f6f4"
+}
