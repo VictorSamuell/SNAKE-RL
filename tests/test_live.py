@@ -107,6 +107,7 @@ class LiveTests(unittest.TestCase):
         for field, value in (("speed", "fast"), ("max_gap", -1),
                              ("min_turn_interval", float("nan")),
                              ("min_turn_progress", -1), ("position_lead", .8),
+                             ("moving_offset", "invalid"), ("moving_offset", float("nan")),
                              ("max_recovery_steps", 7), ("agent", "dqn"),
                              ("initial_body", [[0, 0], [0, 0], [0, 1]])):
             config = copy.deepcopy(self.config)

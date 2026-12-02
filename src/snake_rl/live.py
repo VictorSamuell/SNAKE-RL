@@ -65,6 +65,10 @@ class VisualPilot:
         self.last_key_time = -math.inf
         self.min_turn_progress = config.get("min_turn_progress", .5)
         self.position_lead = config.get("position_lead", .025)
+        self.moving_offset = config.get("moving_offset")
+        if self.moving_offset is not None and (type(self.moving_offset) not in (int, float)
+                or not math.isfinite(self.moving_offset) or not -1.2 <= self.moving_offset <= -.5):
+            raise ValueError("moving_offset precisa estar entre -1.2 e -0.5.")
         for name, value, upper in (("min_turn_interval", self.min_turn_interval, .5),
                                    ("min_turn_progress", self.min_turn_progress, 1),
                                    ("position_lead", self.position_lead, .5)):
@@ -198,7 +202,8 @@ class VisualPilot:
             head = self.body[0]
             changed = True
         else:
-            position = center-self.offset[0]*forward-self.offset[1]*side-.5
+            offset = self.offset[0] if self.moving_offset is None else self.moving_offset
+            position = center-offset*forward-self.offset[1]*side-.5
             axis = 0 if forward[0] else 1
             other = 1-axis
             head_values = [0, 0]
