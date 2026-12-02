@@ -2,7 +2,41 @@
 
 from collections import deque
 
-from snake_rl.core import DIRECTIONS
+from snake_rl.core import DIRECTIONS, hamiltonian_cycle
+
+
+class GoogleCyclePlanner:
+    """Entra no ciclo a partir da posição inicial conhecida do mapa pequeno.
+
+    Primeiro segue até a coluna direita. Depois percorre o ciclo invertido.
+    A entrada ainda exige checar o corpo; a garantia matemática do ciclo só
+    vale após todos os segmentos estarem alinhados ao percurso.
+    """
+
+    def __init__(self, board):
+        """Fixa o percurso para o mapa 10×9 usado na calibração do navegador."""
+        if (board.width, board.height) != (10, 9):
+            raise ValueError("Entrada no ciclo calibrada somente para 10x9.")
+        route = list(reversed(hamiltonian_cycle(board=board)))
+        self.successors = dict(zip(route, route[1:]+route[:1]))
+        self.joining = True
+
+    def choose(self, body, food, direction):
+        """Recusa uma entrada incompatível ou colisão; não supõe alinhamento inicial."""
+        head = body[0]
+        if self.joining and head[0] == 9:
+            self.joining = False
+        if self.joining:
+            if head[1] != 4 or direction != 1:
+                return None, "cycle_entry_mismatch"
+            target = (head[0]+1, head[1])
+        else:
+            target = self.successors[head]
+        candidate = DIRECTIONS.index((target[0]-head[0], target[1]-head[1]))
+        if (candidate-direction) % 4 == 2 or advance(body, target, food) is None:
+            return None, "cycle_entry_or_tracking_collision"
+        aligned = all(self.successors[b] == a for a, b in zip(body, body[1:]))
+        return candidate, "hamiltonian_cycle" if aligned else "joining_hamiltonian_cycle"
 
 
 def shortest_path(start, target, blocked, board):

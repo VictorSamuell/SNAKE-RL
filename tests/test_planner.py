@@ -4,11 +4,29 @@ import unittest
 
 from snake_rl.boards import Board
 from snake_rl.core import DIRECTIONS, SnakeGame, TURNS
-from snake_rl.planner import advance, choose_direction, shortest_path
+from snake_rl.planner import advance, choose_direction, shortest_path, GoogleCyclePlanner
 
 
 class PlannerTests(unittest.TestCase):
     """Verifica regras independentes da animação e sem alegar vitória garantida."""
+
+    def test_google_cycle_enters_and_fills_small_board(self):
+        """Verifica entrada e ciclo em cinco sorteios, sem confundir com teste no Google."""
+        for seed in range(5):
+            game = SnakeGame(board=Board(10, 9))
+            game.reset(seed)
+            game.snake = [(3, 4), (2, 4), (1, 4)]
+            game.direction, game.food = 1, (7, 4)
+            agent = GoogleCyclePlanner(game.board)
+            for _ in range(10000):
+                direction, reason = agent.choose(game.snake, game.food, game.direction)
+                self.assertIsNotNone(direction, reason)
+                action = {0: 0, 3: 1, 1: 2}[(direction-game.direction) % 4]
+                result = game.step(action)
+                if result.terminated or result.truncated:
+                    break
+            self.assertEqual(game.reason, "win")
+            self.assertEqual(game.score, 87)
 
     def test_shortest_path_detour_and_unreachable(self):
         """A barreira obriga um desvio de seis passos; fechá-la remove toda rota."""
