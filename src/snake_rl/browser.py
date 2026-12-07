@@ -5,6 +5,7 @@ pelo menu; nenhuma leitura de variáveis internas do jogo é necessária.
 """
 
 import argparse
+import base64
 from datetime import datetime, timezone
 from io import BytesIO
 import hashlib
@@ -21,7 +22,7 @@ from snake_rl.live import VisualPilot
 
 
 def run_session(capture, press, config, profile, out, *, seconds=60, clock=time.monotonic,
-                save_every=1, observation_clock=None, progress=None):
+                save_every=1, observation_clock=None, progress=None, capture_details=None):
     """Executa um transporte injetável e guarda evidência, inclusive das interrupções.
 
     capture retorna bytes de JPEG/PNG; press recebe uma tecla. Testes usam um
@@ -57,27 +58,33 @@ def run_session(capture, press, config, profile, out, *, seconds=60, clock=time.
                 capture_start = clock()
                 payload = capture()
                 capture_end = clock()
+                details = capture_details() if capture_details is not None else {}
+                frame_age = details.get("render_age_seconds", 0.0)
+                if not math.isfinite(frame_age) or frame_age < 0:
+                    raise ValueError("Idade do frame invalida.")
                 elapsed = capture_end-start
                 with Image.open(BytesIO(payload)) as screenshot:
                     rgb = np.asarray(screenshot.convert("RGB"))
                     extension = ".png" if screenshot.format == "PNG" else ".jpg"
                 image_name = f"{frame:05}{extension}"
-                observed_at = observation_clock() if observation_clock is not None else capture_end-start
+                observed_at = observation_clock() if observation_clock is not None else capture_end-start-frame_age
                 result = pilot.process(rgb, observed_at)
-                # Uma decisão velha não deve entrar na fila depois de uma captura lenta.
-                if (observation_clock is None and clock()-capture_start > pilot.max_gap
+                # O screencast informa quando a imagem foi renderizada. Esperar
+                # pelo próximo quadro não torna esse quadro novo uma decisão velha.
+                # Sem timestamp do compositor, usamos todo o custo da captura.
+                decision_age = (clock()-capture_end+frame_age if capture_details is not None
+                                else clock()-capture_start)
+                if (observation_clock is None and decision_age > pilot.max_gap
                         and result.get("key") != "Escape"):
                     result = pilot.stop("stale_decision")
                 # Amostra as duplicatas, mas preserva toda tecla, mudança de
                 # placar e parada. A leitura continua acontecendo em cada frame.
                 keep = (frame % save_every == 0 or bool(result.get("key"))
                         or result.get("score") != previous_score or result["status"] == "stopped")
-                if keep:
-                    (out/image_name).write_bytes(payload)
-                    saved += 1
-                last_payload, last_image, last_saved = payload, image_name, keep
+                last_payload, last_image, last_saved = payload, image_name, False
                 previous_score = result.get("score")
                 event = {**result, "frame": frame, "image": image_name if keep else None,
+                         "capture_details": details,
                          "observation_time": observed_at,
                          "capture_start": capture_start-start,
                          "capture_end": capture_end-start, "key_sent": False}
@@ -89,6 +96,12 @@ def run_session(capture, press, config, profile, out, *, seconds=60, clock=time.
                         commands += int(result["key"] != "Escape")
                 finally:
                     # Mesmo uma falha do teclado deixa a decisão e a captura auditáveis.
+                    # Arquivar depois da tecla tira a escrita em disco do caminho
+                    # crítico da curva, sem perder o print anterior ao comando.
+                    if keep:
+                        (out/image_name).write_bytes(payload)
+                        saved += 1
+                        last_saved = True
                     log.write(json.dumps(event, allow_nan=False)+"\n")
                     log.flush()
                 frame += 1
@@ -147,6 +160,59 @@ class SteppedCapture:
         return self.page.screenshot(type="jpeg", quality=80, full_page=False)
 
 
+class StreamingCapture:
+    """Recebe JPEGs do compositor do Chromium, descartando frames ultrapassados.
+
+    O screencast transporta a imagem renderizada, não variáveis privadas do
+    jogo. A confirmação rápida de cada frame evita acumular imagens antigas.
+    """
+
+    def __init__(self, page, width, height):
+        """Inicia o fluxo na resolução calibrada; guarda apenas o quadro mais novo."""
+        self.page = page
+        self.client = page.context.new_cdp_session(page)
+        self.latest = None
+        self.sequence, self.consumed = 0, -1
+        self.last_metadata = {}
+        self.client.on("Page.screencastFrame", self._receive)
+        self.client.send("Page.startScreencast", {"format": "jpeg", "quality": 80,
+                         "maxWidth": width, "maxHeight": height, "everyNthFrame": 1})
+
+    def _receive(self, event):
+        """Publica imagem/metadados juntos e libera o próximo quadro no navegador."""
+        self.latest = (event["data"], event["metadata"])
+        self.sequence += 1
+        self.client.send("Page.screencastFrameAck", {"sessionId": event["sessionId"]})
+
+    def __call__(self):
+        """Drena os eventos pendentes antes de escolher o quadro mais recente."""
+        deadline = time.monotonic()+1
+        while True:
+            self.page.wait_for_timeout(1)
+            if self.latest is not None and self.sequence != self.consumed:
+                data, metadata = self.latest
+                self.consumed = self.sequence
+                self.last_metadata = dict(metadata)
+                return base64.b64decode(data)
+            if time.monotonic() >= deadline:
+                raise TimeoutError("O fluxo do navegador ficou um segundo sem frame novo.")
+
+    def details(self):
+        """Mede a idade da imagem pelo timestamp do compositor, não pela chegada."""
+        stamp = self.last_metadata.get("timestamp")
+        if not isinstance(stamp, (int, float)) or not math.isfinite(stamp):
+            raise ValueError("Frame do screencast sem timestamp valido.")
+        return {"backend": "screencast", "render_timestamp": stamp,
+                "render_age_seconds": max(0.0, time.time()-stamp),
+                "sequence": self.consumed}
+
+    def close(self):
+        """Encerra o fluxo antes de fechar a janela dedicada."""
+        self.client.remove_listener("Page.screencastFrame", self._receive)
+        self.client.send("Page.stopScreencast")
+        self.client.detach()
+
+
 def main():
     """Abre uma janela dedicada e prepara a partida pelo menu, ou aguarda o usuário."""
     parser = argparse.ArgumentParser(description="Google Snake: piloto visual experimental")
@@ -158,6 +224,8 @@ def main():
     parser.add_argument("--agent", choices=("bfs", "cycle"), default="cycle")
     parser.add_argument("--clock-mode", choices=("realtime", "stepped"), default="stepped",
                         help="stepped pausa o relógio do jogo entre capturas; não é tempo real")
+    parser.add_argument("--capture-backend", choices=("auto", "screenshot", "screencast"), default="auto",
+                        help="auto usa fluxo contínuo em tempo real e prints no modo assistido")
     parser.add_argument("--frame-ms", type=int, default=64,
                         help="Intervalo virtual do modo stepped (16 a 80 ms)")
     parser.add_argument("--save-every", type=int, default=10,
@@ -179,6 +247,15 @@ def main():
     config = json.loads(args.config.read_text(encoding="utf-8"))
     config["agent"] = args.agent
     config["clock_mode"] = args.clock_mode
+    backend = args.capture_backend
+    if backend == "auto":
+        backend = "screencast" if args.clock_mode == "realtime" else "screenshot"
+    if args.clock_mode == "stepped" and backend == "screencast":
+        parser.error("O modo assistido usa screenshot; screencast exige realtime.")
+    config["capture_backend"] = backend
+    if backend == "screencast":
+        config["moving_offset"] = -.8
+        config["position_lead"] = .05
     if args.clock_mode == "stepped":
         config["position_lead"] = 0.0
         config["moving_offset"] = -.8
@@ -191,6 +268,7 @@ def main():
     width, height = config["viewport"]
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch(headless=False)
+        stream = None
         try:
             page = browser.new_page(viewport={"width": width, "height": height},
                                     device_scale_factor=1, locale="pt-BR")
@@ -216,6 +294,10 @@ def main():
             print(f"Piloto {args.agent} iniciado. Ctrl+C encerra. Registros: {out}", flush=True)
             capture = lambda: page.screenshot(type="jpeg", quality=80, full_page=False)
             observation_clock = None
+            capture_details = None
+            if backend == "screencast":
+                stream = StreamingCapture(page, width, height)
+                capture, capture_details = stream, stream.details
             if args.clock_mode == "stepped":
                 page.clock.pause_at(datetime(2026, 1, 2, tzinfo=timezone.utc))
                 capture = SteppedCapture(page, args.frame_ms)
@@ -234,12 +316,16 @@ def main():
                 capture,
                 page.keyboard.press, config, profile, out, seconds=args.seconds,
                 save_every=args.save_every, observation_clock=observation_clock,
-                progress=show_progress)
+                progress=show_progress, capture_details=capture_details)
             print(json.dumps(summary, indent=2))
             print(f"Capturas, decisoes e resumo: {out.resolve()}")
         finally:
             # Escape depende do jogo; fechar a janela própria garante o fim da sessão.
-            browser.close()
+            try:
+                if stream is not None:
+                    stream.close()
+            finally:
+                browser.close()
     return 0
 
 

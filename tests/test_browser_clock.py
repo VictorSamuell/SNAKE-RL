@@ -58,6 +58,25 @@ class BrowserClockTests(unittest.TestCase):
                                 {**self.config, "clock_mode": mode}, self.profile,
                                 Path(directory)/mode, observation_clock=observer)
 
+    def test_render_age_distinguishes_old_frame_from_wait_for_new_frame(self):
+        """Uma resposta rápida pode trazer pixels antigos; uma espera pode trazer novos."""
+        for capture_delay, age, expected in ((.01, .6, "stale_decision"),
+                                            (.6, .01, "duration_limit")):
+            wall, keys = [0.0], []
+
+            def capture():
+                """Separa o tempo de transporte da idade real dos pixels."""
+                wall[0] += capture_delay
+                return self.payload
+
+            with tempfile.TemporaryDirectory() as directory:
+                result = run_session(capture, keys.append, self.config, self.profile,
+                                     Path(directory)/"trial", seconds=capture_delay/2,
+                                     clock=lambda: wall[0],
+                                     capture_details=lambda: {"render_age_seconds": age})
+                self.assertEqual(result["reason"], expected)
+                self.assertEqual("ArrowRight" in keys, expected == "duration_limit")
+
 
 if __name__ == "__main__":
     unittest.main()
