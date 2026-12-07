@@ -63,6 +63,36 @@ class LiveMarkerTests(unittest.TestCase):
         self.pilot.last_time = 1.0
         self.assertEqual(self.pilot.process(self.frame("start.jpg"), 1.1)["reason"], "motion_stalled")
 
+    def test_stationary_start_pose_waits_for_motion_but_has_a_deadline(self):
+        """A calibração de movimento não transforma a pose inicial em colisão."""
+        self.pilot.moving_offset = -.8
+        self.pilot.position_lead = .05
+        original_body = self.pilot.body
+        for tick in range(1, 11):
+            event = self.pilot.process(self.frame("start.jpg"), tick/10)
+            self.assertEqual(event["status"], "waiting_for_start")
+            self.assertIsNone(event["key"])
+            self.assertEqual(self.pilot.body, original_body)
+        self.assertEqual(self.pilot.process(self.frame("start.jpg"), 1.1)["reason"], "motion_stalled")
+
+    def test_eating_animation_cannot_reverse_a_confirmed_growth(self):
+        """No JPEG real, o placar já é 3 mas os olhos ainda sugerem a casa anterior."""
+        before = json.loads((self.base/"before-growth-pose.json").read_text())
+        pilot = self.pilot
+        pilot.body = tuple(map(tuple, before["body"]))
+        pilot.direction = pilot.last_command = before["direction"]
+        pilot.score, pilot.moves = before["score"], before["moves"]
+        pilot.food = None
+        pilot.moving_offset, pilot.position_lead = -.8, .05
+        body = pilot.body
+        for tick in range(1, 11):
+            event = pilot.process(self.frame("after-growth.jpg"), tick/10)
+            self.assertEqual(event["status"], "waiting_for_animation")
+            self.assertIsNone(event["key"])
+            self.assertEqual(pilot.body, body)
+            self.assertEqual(pilot.score, 3)
+        self.assertEqual(pilot.process(self.frame("after-growth.jpg"), 1.1)["reason"], "motion_stalled")
+
 
 if __name__ == "__main__":
     unittest.main()

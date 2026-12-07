@@ -224,6 +224,14 @@ class VisualPilot:
                     return {"status": "waiting_for_turn", "key": None, "score": score}
                 return self.stop("uncalibrated_turn")
             head = tuple(head_values)
+            if (direction == self.direction == self.last_command
+                    and head == self.body[1]):
+                # A pose inicial e a animação após comer podem ficar uma casa
+                # atrás do estado já confirmado. A cobra não pode andar de ré.
+                # Aguarda sem alterar corpo/teclas; o watchdog de um segundo
+                # continua contando desde o último movimento confirmado.
+                return {"status": "waiting_for_start" if self.moves == 0 else "waiting_for_animation",
+                        "key": None, "score": score}
             changed = head != self.body[0]
             if changed:
                 delta = (head[0]-self.body[0][0], head[1]-self.body[0][1])
