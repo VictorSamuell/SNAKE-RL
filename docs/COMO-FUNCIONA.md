@@ -9,6 +9,9 @@ exibir ou registrar uma partida. Trocar um jogador não muda as regras.
    `step()`. Veja quando a cabeça entra, quando a cauda sai e como termina a partida.
 2. Ainda em `core.py`, leia `hamiltonian_cycle()` e `CycleAgent.act()`. Esse
    jogador consulta a próxima casa de um percurso, sem aprender e sem procurar a fruta.
+   Depois veja `ShortcutCycleAgent.act()`: ele encurta o percurso sem passar
+   a cauda ou a comida na ordem circular. A [comparação medida](RESULTADOS-LAB.md)
+   mostra onde isso ajudou e onde não trouxe ganho.
 3. [`env.py`](../src/snake_rl/env.py): observe como o estado vira um vetor numérico
    e como o resultado de um movimento é traduzido para o formato Gymnasium.
 4. [`cli.py`](../src/snake_rl/cli.py): `make_policy()` escolhe o jogador;
@@ -25,7 +28,14 @@ nos blocos explicam decisões, convenções e casos especiais.
 `SnakeGame` e `SnakeEnv` continuam aceitando `size=8` para os exemplos antigos;
 um `Board` explícito permite retângulos. Se só a altura for par, a construção do
 ciclo é transposta e a cobra começa na direção correta. Com dois lados ímpares,
-o jogo é válido, mas o jogador `cycle` não é oferecido.
+o jogo é válido, mas os jogadores `cycle` e `shortcut` não são oferecidos.
+
+O navegador é uma camada separada. Em [`browser.py`](../src/snake_rl/browser.py),
+`SteppedCapture` controla o relógio da página, captura um print e deixa o jogo
+parado durante a decisão. [`live.py`](../src/snake_rl/live.py) interpreta pixels,
+mantém a hipótese do corpo e consulta o planejador. A rede DQN não participa
+desse fluxo. Os tempos virtual e real são registrados separadamente, e as
+[vitórias assistidas](PILOTO-GOOGLE.md) não são apresentadas como tempo real.
 
 ## Um movimento do começo ao fim
 

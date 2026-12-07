@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "snake-rl-lab"
-version = "0.1.0"
+version = "0.2.0"
 description = "A reproducible Snake reinforcement learning laboratory"
 requires-python = ">=3.11"
 # NumPy representa observações; Gymnasium padroniza o ambiente; SB3 fornece DQN

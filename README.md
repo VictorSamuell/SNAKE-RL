@@ -4,21 +4,27 @@ Um laboratório de aprendizado por reforço: construir um Snake confiável, trei
 
 Para estudar a implementação, siga o [guia de leitura do código](docs/COMO-FUNCIONA.md). Funções, classes, testes e configurações possuem comentários explicativos em português.
 
-O [piloto visual no Google Snake real](docs/PILOTO-GOOGLE.md) abre sua própria
-janela e joga usando prints e setas. Nos ensaios de desenvolvimento, chegou a
-**26 maçãs com ciclo** e **25 com BFS**. Reconhece os dígitos **0–9**, com
-49/49 capturas corretas numa avaliação independente do leitor de placar.
-**É experimental: ainda há falhas de sincronização e nenhuma partida completa
-vencida no Google.** Os agentes são programados, sem usar o DQN.
+O [piloto visual no Google Snake real](docs/PILOTO-GOOGLE.md) já preencheu o
+tabuleiro pequeno: **87 maçãs e 90 casas ocupadas**, usando ciclo programado.
+O modo padrão é **assistido**: o relógio da página pausa enquanto o bot lê o
+print e decide, avançando em intervalos de 64 ms. **Isso não é execução em tempo
+real.** O modo sem pausas continua experimental e ainda apresentou falhas.
+
+O laboratório também inclui **ciclo com atalhos** e um **DQN treinado no 4×4**,
+com [comparação em 100 partidas por agente](docs/RESULTADOS-LAB.md). O DQN não é
+o jogador do navegador e não aprendeu a vencer consistentemente.
 
 Com as dependências opcionais instaladas, execute na pasta do projeto:
 
 ```powershell
-.\.venv\Scripts\snake-google.exe --auto-setup --agent cycle --seconds 60
+.\.venv\Scripts\snake-google.exe --auto-setup
 ```
 
 O menu é configurado automaticamente para mapa pequeno, tartaruga e aparência
-pixel. `--seconds` limita a duração; **não é quantidade de treino**. Ctrl+C encerra.
+pixel. O padrão usa ciclo, modo assistido e até 600 segundos de tempo real.
+`--seconds` limita a duração; **não é quantidade de treino**. Ctrl+C encerra.
+
+![Google Snake preenchido pelo ciclo no modo assistido](docs/images/google/release/stepped-cycle-02/last.jpg)
 
 Para experimentar, siga as [instruções do piloto](docs/PILOTO-GOOGLE.md#executar-no-windows).
 O DQN continua sendo treinado e avaliado no simulador local.
@@ -88,10 +94,10 @@ reservadas e repita o treino com sementes diferentes antes de aumentar o mapa.
 
 | Preset | Colunas × linhas | Casas | Frutas para preencher, começando com 3 segmentos | Agentes disponíveis |
 | --- | --- | --- | --- | --- |
-| `lab-8` (padrão) | 8×8 | 64 | 61 | `cycle`, `random`, `dqn` |
-| `google-small` | 10×9 | 90 | 87 | `cycle`, `random`, `dqn` |
+| `lab-8` (padrão) | 8×8 | 64 | 61 | `cycle`, `shortcut`, `random`, `dqn` |
+| `google-small` | 10×9 | 90 | 87 | `cycle`, `shortcut`, `random`, `dqn` |
 | `google-normal` | 17×15 | 255 | 252 | `random`, `dqn` |
-| `google-large` | 24×21 | 504 | 501 | `cycle`, `random`, `dqn` |
+| `google-large` | 24×21 | 504 | 501 | `cycle`, `shortcut`, `random`, `dqn` |
 
 Dimensões conferidas na documentação do projeto comunitário
 [Google Snake Wall Solver](https://github.com/DarkSnakeGang/GoogleSnakeWallSolver/blob/main/README.md#board-sizes).
@@ -109,8 +115,9 @@ uma partida do jogo do Google.
 **O Normal é ímpar × ímpar:** não existe ciclo Hamiltoniano nesse retângulo com
 essas regras. O jogo e o treino funcionam, mas o agente `cycle` é recusado com
 uma explicação. Preencher 255 casas por outro percurso é possível; ainda não
-demonstramos um agente que faça isso consistentemente. O planejador BFS já existe como referência do piloto visual; atalhos seguros
-no ciclo continuam como próximos experimentos.
+demonstramos um agente que faça isso consistentemente. O planejador BFS é uma
+alternativa do piloto visual. O agente `shortcut` já implementa atalhos que
+preservam a ordem circular no simulador; veja a [comparação](docs/RESULTADOS-LAB.md).
 
 Para iniciar um experimento no Normal, depois de entender o laboratório menor:
 
