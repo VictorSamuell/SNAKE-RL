@@ -19,21 +19,48 @@ from snake_rl.google_adapter import inspect_arena
 from snake_rl.tracking import Frame, SnakeTracker, TrackingLost
 
 
-def _components(mask):
-    """Separa regiões brancas conectadas por quatro vizinhos, sem exigir OpenCV."""
-    remaining = set(zip(*np.nonzero(mask)))
-    height, width = mask.shape
-    while remaining:
-        stack = [remaining.pop()]
-        points = []
-        while stack:
-            y, x = stack.pop()
-            points.append((y, x))
-            for point in ((y - 1, x), (y + 1, x), (y, x - 1), (y, x + 1)):
-                if 0 <= point[0] < height and 0 <= point[1] < width and point in remaining:
-                    remaining.remove(point)
-                    stack.append(point)
-        yield np.asarray(points)
+def _components(mask, *, max_pixels=None):
+    """Une faixas horizontais por quatro vizinhos, sem visitar cada pixel em Python.
+
+    Um corpo escuro grande pode parecer parte da máscara das narinas. Faixas
+    sobrepostas em linhas adjacentes pertencem à mesma região; contato diagonal
+    não conecta. O limite de área descarta regiões inteiras, sem recortá-las.
+    """
+    edges = np.diff(np.pad(mask.astype(np.int8), ((0, 0), (1, 1))), axis=1)
+    rows, starts = np.nonzero(edges == 1)
+    _, ends = np.nonzero(edges == -1)
+    runs = list(zip(rows.tolist(), starts.tolist(), ends.tolist()))
+    parents = list(range(len(runs)))
+
+    def root(index):
+        """Comprime caminhos para unir faixas já conectadas por outra linha."""
+        while parents[index] != index:
+            parents[index] = parents[parents[index]]
+            index = parents[index]
+        return index
+
+    previous, current, last_row, cursor = [], [], -2, 0
+    for index, (row, left, right) in enumerate(runs):
+        if row != last_row:
+            previous = current if row == last_row+1 else []
+            current, last_row, cursor = [], row, 0
+        while cursor < len(previous) and runs[previous[cursor]][2] <= left:
+            cursor += 1
+        neighbor = cursor
+        while neighbor < len(previous) and runs[previous[neighbor]][1] < right:
+            parents[root(index)] = root(previous[neighbor])
+            neighbor += 1
+        current.append(index)
+    groups = {}
+    for index, run in enumerate(runs):
+        groups.setdefault(root(index), []).append(run)
+    for group in groups.values():
+        area = sum(right-left for _, left, right in group)
+        if max_pixels is not None and area > max_pixels:
+            continue
+        # Só materializa coordenadas das regiões que o detector pode aceitar.
+        yield np.concatenate([np.column_stack((np.full(right-left, row), np.arange(left, right)))
+                              for row, left, right in group])
 
 
 def _eye_pairs(arena, cell_width, cell_height):
@@ -48,7 +75,7 @@ def _eye_pairs(arena, cell_width, cell_height):
     snake = (blue > 140) & (blue > red * 1.3) & (blue > green * 1.2)
     cell = min(cell_width, cell_height)
     eyes = []
-    for points in _components(white):
+    for points in _components(white, max_pixels=.12 * cell**2):
         if not .025 * cell**2 <= len(points) <= .12 * cell**2:
             continue
         top, left = points.min(axis=0)
@@ -108,7 +135,7 @@ def _pixel_nose_pairs(arena, cell_width, cell_height):
     snake = (blue > 140) & (blue > red*1.3) & (blue > green*1.2)
     cell = min(cell_width, cell_height)
     marks = []
-    for points in _components(dark):
+    for points in _components(dark, max_pixels=.016*cell**2):
         top, left = points.min(axis=0)
         bottom, right = points.max(axis=0)+1
         width, height = right-left, bottom-top
