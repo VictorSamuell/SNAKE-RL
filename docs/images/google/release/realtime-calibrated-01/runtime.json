@@ -1,0 +1,15 @@
+{
+  "python": "3.13.14",
+  "versions": {
+    "numpy": "2.5.5",
+    "pillow": "13.0.0"
+  },
+  "source_sha256": {
+    "browser.py": "c8f79ac9a9da0262ce1e10707fc5f35fb28107846c6a85469cc8b9fb526b17f6",
+    "live.py": "d71d73f9eb40645f3d4ba240531569c20fb77b633147efda025d291a8480bebc",
+    "vision.py": "9838ea08cbc0c9e5e619c5fc0ae0aa7e5b65e9968247ebe5cb9fdedc0637b49b",
+    "scoreboard.py": "d1d2eaed7b666348f89b156644dff88e41e451f3dc14b91e2b986121f8c982e1",
+    "planner.py": "f0b4de6c25a2bad8cb46c62572133e34ec87eaa0f118b25336cc5aefd208c677",
+    "core.py": "9225c25495352cf9f96dca4cb961f694beea2ee4f927db78c2b7f704a74db489"
+  }
+}

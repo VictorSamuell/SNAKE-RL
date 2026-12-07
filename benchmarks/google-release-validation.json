@@ -1,0 +1,379 @@
+{
+  "schema_version": 1,
+  "report_date": "2026-12-07",
+  "scope": "Google real em Chromium próprio, usando pixels e teclas; sem DQN.",
+  "clock_modes": {
+    "stepped": "Relógio pausado entre capturas; 64 ms nas partidas completas e 32 ms na calibração inicial. Não é tempo real.",
+    "realtime": "Relógio normal da página; permanece experimental."
+  },
+  "record_policy": "Os logs originais são completos; só a imagem final é copiada aqui. Outras imagens referenciadas permanecem na pasta local runs.",
+  "limitation": "A amostra pequena e o layout fixo não garantem sucesso em qualquer máquina ou versão do Google.",
+  "runs": [
+    {
+      "id": "stepped-cycle-01",
+      "role": "calibration",
+      "summary": {
+        "status": "stopped",
+        "reason": "motion_stalled",
+        "frames": 224,
+        "last_confirmed_score": 1,
+        "moves_hypothesis": 34,
+        "elapsed_seconds": 11.336560899999313,
+        "commands_sent": 9,
+        "saved_images": 224,
+        "last_image": "00223.jpg",
+        "save_every": 1,
+        "agent": "cycle",
+        "clock_mode": "stepped"
+      },
+      "config": {
+        "preset": "google-small",
+        "rect": [
+          263,
+          221,
+          580,
+          522
+        ],
+        "initial_body": [
+          [
+            3,
+            4
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            1,
+            4
+          ]
+        ],
+        "max_gap": 0.25,
+        "max_blind": 1.0,
+        "max_recovery_steps": 6,
+        "anticipate_one_cell": false,
+        "min_turn_interval": 0.0,
+        "min_turn_progress": 0.2,
+        "position_lead": 0.0,
+        "calibration_basis": "Mapa pequeno, tartaruga e aparencia pixel. Olhos atras do estado logico: offset medido no inicio; margem de 0.1 casa para captura/processamento/tecla. Calibracao especifica deste layout; a hipotese de corpo exige validacao em partidas completas.",
+        "viewport": [
+          1105,
+          893
+        ],
+        "speed": "slow",
+        "appearance": "pixel",
+        "agent": "cycle",
+        "clock_mode": "stepped",
+        "frame_ms": 32
+      },
+      "observation_elapsed_seconds": 7.1360000000000054,
+      "full_board_verified_in_pixels": false,
+      "final_pixel_check": {
+        "score": 1,
+        "score_accepted": true,
+        "blue_cells_at_least_55_percent": 4,
+        "food_candidates": [
+          [
+            5,
+            5
+          ]
+        ]
+      },
+      "events_sha256": "526f1fc6e37496b89464c14abeaca58dab2274053df31f54f038091abbde9280",
+      "last_image_sha256": "5d650270e7b09851b301575cb7a9c4d6c5751be4518267fe623e834cb737aa1f",
+      "last_image_original_name": "00223.jpg",
+      "evidence_directory": "docs/images/google/release/stepped-cycle-01"
+    },
+    {
+      "id": "stepped-cycle-02",
+      "role": "first_complete_trial",
+      "summary": {
+        "status": "completed",
+        "reason": "board_filled",
+        "frames": 5831,
+        "last_confirmed_score": 87,
+        "moves_hypothesis": 2078,
+        "elapsed_seconds": 307.6506993999974,
+        "commands_sent": 462,
+        "saved_images": 1106,
+        "last_image": "05830.jpg",
+        "save_every": 10,
+        "agent": "cycle",
+        "clock_mode": "stepped"
+      },
+      "config": {
+        "preset": "google-small",
+        "rect": [
+          263,
+          221,
+          580,
+          522
+        ],
+        "initial_body": [
+          [
+            3,
+            4
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            1,
+            4
+          ]
+        ],
+        "max_gap": 0.25,
+        "max_blind": 1.0,
+        "max_recovery_steps": 6,
+        "anticipate_one_cell": false,
+        "min_turn_interval": 0.0,
+        "min_turn_progress": 0.2,
+        "position_lead": 0.0,
+        "calibration_basis": "Mapa pequeno, tartaruga e aparencia pixel. Olhos atras do estado logico: offset medido no inicio; margem de 0.1 casa para captura/processamento/tecla. Calibracao especifica deste layout; a hipotese de corpo exige validacao em partidas completas.",
+        "viewport": [
+          1105,
+          893
+        ],
+        "speed": "slow",
+        "appearance": "pixel",
+        "agent": "cycle",
+        "clock_mode": "stepped",
+        "moving_offset": -0.8,
+        "frame_ms": 64
+      },
+      "observation_elapsed_seconds": 373.120000000018,
+      "full_board_verified_in_pixels": true,
+      "final_pixel_check": {
+        "score": 87,
+        "score_accepted": true,
+        "blue_cells_at_least_55_percent": 90,
+        "food_candidates": []
+      },
+      "events_sha256": "2956a3b4e1ebd7642e2aa0bca04401610847553fbc5e845fbbce126c662792b2",
+      "last_image_sha256": "3eb633386f30ea500d5ee38fae48fac01967b3f77fa9b077f4b909c2d2aac5f0",
+      "last_image_original_name": "05830.jpg",
+      "evidence_directory": "docs/images/google/release/stepped-cycle-02"
+    },
+    {
+      "id": "stepped-validation-01",
+      "role": "validation",
+      "summary": {
+        "status": "completed",
+        "reason": "board_filled",
+        "frames": 5467,
+        "last_confirmed_score": 87,
+        "moves_hypothesis": 1948,
+        "elapsed_seconds": 334.628778899998,
+        "commands_sent": 434,
+        "saved_images": 1038,
+        "last_image": "05466.jpg",
+        "save_every": 10,
+        "agent": "cycle",
+        "clock_mode": "stepped",
+        "observation_elapsed_seconds": 349.82400000001024
+      },
+      "config": {
+        "preset": "google-small",
+        "rect": [
+          263,
+          221,
+          580,
+          522
+        ],
+        "initial_body": [
+          [
+            3,
+            4
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            1,
+            4
+          ]
+        ],
+        "max_gap": 0.25,
+        "max_blind": 1.0,
+        "max_recovery_steps": 6,
+        "anticipate_one_cell": false,
+        "min_turn_interval": 0.0,
+        "min_turn_progress": 0.2,
+        "position_lead": 0.0,
+        "calibration_basis": "Mapa pequeno, tartaruga e aparencia pixel. Olhos atras do estado logico: offset medido no inicio; margem de 0.1 casa para captura/processamento/tecla. Calibracao especifica deste layout; a hipotese de corpo exige validacao em partidas completas.",
+        "viewport": [
+          1105,
+          893
+        ],
+        "speed": "slow",
+        "appearance": "pixel",
+        "agent": "cycle",
+        "clock_mode": "stepped",
+        "moving_offset": -0.8,
+        "frame_ms": 64
+      },
+      "observation_elapsed_seconds": 349.82400000001024,
+      "full_board_verified_in_pixels": true,
+      "final_pixel_check": {
+        "score": 87,
+        "score_accepted": true,
+        "blue_cells_at_least_55_percent": 90,
+        "food_candidates": []
+      },
+      "events_sha256": "a700e2b3a6f9f62c34e7b78cc4f2a2684ccbe6e7cf756ba0188c63538d0b36db",
+      "last_image_sha256": "d1e285d83d9d9d14922bc888e000442091c06f49bdb62bb7ce05486f357067a9",
+      "last_image_original_name": "05466.jpg",
+      "evidence_directory": "docs/images/google/release/stepped-validation-01"
+    },
+    {
+      "id": "stepped-validation-02",
+      "role": "validation",
+      "summary": {
+        "status": "completed",
+        "reason": "board_filled",
+        "frames": 5857,
+        "last_confirmed_score": 87,
+        "moves_hypothesis": 2087,
+        "elapsed_seconds": 337.02908039999966,
+        "commands_sent": 464,
+        "saved_images": 1111,
+        "last_image": "05856.jpg",
+        "save_every": 10,
+        "agent": "cycle",
+        "clock_mode": "stepped",
+        "observation_elapsed_seconds": 374.7840000000186
+      },
+      "config": {
+        "preset": "google-small",
+        "rect": [
+          263,
+          221,
+          580,
+          522
+        ],
+        "initial_body": [
+          [
+            3,
+            4
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            1,
+            4
+          ]
+        ],
+        "max_gap": 0.25,
+        "max_blind": 1.0,
+        "max_recovery_steps": 6,
+        "anticipate_one_cell": false,
+        "min_turn_interval": 0.0,
+        "min_turn_progress": 0.2,
+        "position_lead": 0.0,
+        "calibration_basis": "Mapa pequeno, tartaruga e aparencia pixel. Olhos atras do estado logico: offset medido no inicio; margem de 0.1 casa para captura/processamento/tecla. Calibracao especifica deste layout; a hipotese de corpo exige validacao em partidas completas.",
+        "viewport": [
+          1105,
+          893
+        ],
+        "speed": "slow",
+        "appearance": "pixel",
+        "agent": "cycle",
+        "clock_mode": "stepped",
+        "moving_offset": -0.8,
+        "frame_ms": 64
+      },
+      "observation_elapsed_seconds": 374.7840000000186,
+      "full_board_verified_in_pixels": true,
+      "final_pixel_check": {
+        "score": 87,
+        "score_accepted": true,
+        "blue_cells_at_least_55_percent": 90,
+        "food_candidates": []
+      },
+      "events_sha256": "e8575aea67b0344e3828d6af8dd9852a3297288a6d5123cf605d90292d93d5dd",
+      "last_image_sha256": "13793b893fc1953c51079374d6a665a3e705c8312a03ae9e7a35b267a588077d",
+      "last_image_original_name": "05856.jpg",
+      "evidence_directory": "docs/images/google/release/stepped-validation-02"
+    },
+    {
+      "id": "realtime-calibrated-01",
+      "role": "validation",
+      "summary": {
+        "status": "stopped",
+        "reason": "motion_stalled",
+        "frames": 1625,
+        "last_confirmed_score": 9,
+        "moves_hypothesis": 402,
+        "elapsed_seconds": 73.4493838999988,
+        "commands_sent": 91,
+        "saved_images": 251,
+        "last_image": "01624.jpg",
+        "save_every": 10,
+        "agent": "cycle",
+        "clock_mode": "realtime",
+        "observation_elapsed_seconds": 73.4493838999988
+      },
+      "config": {
+        "preset": "google-small",
+        "rect": [
+          263,
+          221,
+          580,
+          522
+        ],
+        "initial_body": [
+          [
+            3,
+            4
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            1,
+            4
+          ]
+        ],
+        "max_gap": 0.25,
+        "max_blind": 1.0,
+        "max_recovery_steps": 6,
+        "anticipate_one_cell": false,
+        "min_turn_interval": 0.0,
+        "min_turn_progress": 0.2,
+        "position_lead": 0.1,
+        "calibration_basis": "Mapa pequeno, tartaruga e aparencia pixel. Olhos atras do estado logico: offset medido no inicio; margem de 0.1 casa para captura/processamento/tecla. Calibracao especifica deste layout; a hipotese de corpo exige validacao em partidas completas.",
+        "viewport": [
+          1105,
+          893
+        ],
+        "speed": "slow",
+        "appearance": "pixel",
+        "moving_offset": -0.8,
+        "agent": "cycle",
+        "clock_mode": "realtime"
+      },
+      "observation_elapsed_seconds": 73.4493838999988,
+      "full_board_verified_in_pixels": false,
+      "final_pixel_check": {
+        "score": 9,
+        "score_accepted": true,
+        "blue_cells_at_least_55_percent": 12,
+        "food_candidates": [
+          [
+            4,
+            7
+          ]
+        ]
+      },
+      "events_sha256": "4197a262325d3c15d028a037a221834e1f1dcb8d166721ae1f6bd3561d6a807d",
+      "last_image_sha256": "8104e72e49e13b6bf3380c3b2e797c0b17907ef4880bc400ea0523d3e276390c",
+      "last_image_original_name": "01624.jpg",
+      "evidence_directory": "docs/images/google/release/realtime-calibrated-01"
+    }
+  ]
+}

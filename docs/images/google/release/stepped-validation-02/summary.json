@@ -1,0 +1,15 @@
+{
+  "status": "completed",
+  "reason": "board_filled",
+  "frames": 5857,
+  "last_confirmed_score": 87,
+  "moves_hypothesis": 2087,
+  "elapsed_seconds": 337.02908039999966,
+  "commands_sent": 464,
+  "saved_images": 1111,
+  "last_image": "05856.jpg",
+  "save_every": 10,
+  "agent": "cycle",
+  "clock_mode": "stepped",
+  "observation_elapsed_seconds": 374.7840000000186
+}

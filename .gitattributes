@@ -1,0 +1,3 @@
+# Evidências têm hashes dos bytes originais. Não converter finais de linha
+# ao clonar no Windows/Linux, inclusive nos logs JSONL e perfis arquivados.
+docs/images/google/release/** -text whitespace=cr-at-eol
