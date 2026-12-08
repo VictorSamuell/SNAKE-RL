@@ -10,11 +10,13 @@ e o avança em intervalos de 64 ms. Continua lendo pixels e enviando setas,
 mas **não é uma partida executada em tempo real**. Essa diferença faz parte
 do modo de funcionamento, não é um resultado omitido da avaliação.
 
-O modo `realtime` mantém o relógio normal e continua experimental. Seu último
-ensaio parou com 9 maçãs por ausência de movimento. Não há garantia universal
-para outras máquinas, tamanhos, aparências ou futuras versões do Google.
+O modo `realtime` mantém o relógio normal e agora tem **duas partidas completas
+de 87 maçãs**, incluindo uma repetição com o código fixo. A integração continua
+limitada à configuração calibrada; duas vitórias não garantem sucesso em toda
+partida, máquina ou futura versão do Google. As falhas de desenvolvimento
+também estão arquivadas.
 
-![Google Snake completo, 87 maçãs no modo assistido](images/google/release/stepped-cycle-02/last.jpg)
+![Google Snake completo, 87 maçãs em tempo real](images/google/stream-validation/stream-validation-01/last.jpg)
 
 ## Executar no Windows
 
@@ -43,10 +45,10 @@ tamanho ou controles durante a sessão. Outros layouts não estão calibrados.
 
 **Ctrl+C encerra.** A janela dedicada fecha ao terminar. `--seconds` é o limite
 em segundos **reais**, não treino nem número de partidas. Para testar sem
-controlar o relógio da página (modo experimental):
+controlar o relógio da página:
 
 ```powershell
-.\.venv\Scripts\snake-google.exe --auto-setup --clock-mode realtime --seconds 60
+.\.venv\Scripts\snake-google.exe --auto-setup --clock-mode realtime --seconds 600
 ```
 
 | Opção | Uso |
@@ -54,7 +56,9 @@ controlar o relógio da página (modo experimental):
 | `--agent cycle` | Percurso Hamiltoniano, com entrada a partir do início do Google |
 | `--agent bfs` | Caminho curto até a comida, simulação de crescimento e busca de fuga |
 | `--clock-mode stepped` | Padrão assistido: pausa o jogo entre capturas |
-| `--clock-mode realtime` | Relógio normal, ainda experimental |
+| `--clock-mode realtime` | Relógio normal, duas vitórias na configuração calibrada |
+| `--capture-backend auto` | Fluxo contínuo de imagens em tempo real; prints no assistido |
+| `--capture-backend screenshot` | Capturas individuais, inclusive para comparar com o fluxo |
 | `--frame-ms 64` | Avanço do relógio no modo assistido; outros valores não têm a mesma validação |
 | `--seconds 60` | Encerra ao atingir o prazo, sem contar isso como vitória |
 | `--out runs/minha-partida` | Pasta nova para os registros; não sobrescreve outra execução |
@@ -74,7 +78,7 @@ nesse grid; este cliente ainda não joga os outros tamanhos.
 | Leitor de placar | Dez dígitos, 49/49 capturas independentes corretas, incluindo dezenas | Mesmo layout e escala; não é OCR universal |
 | Ciclo no simulador | Cinco sorteios com o início do Google, preenchendo 90 casas | Não mede sincronização no navegador |
 | Cliente assistido | Partidas completas, com placar 87 e 90 células azuis no print final | Relógio controlado, mapa e aparência fixos |
-| Cliente em tempo real | Captura → decisão → tecla, com falhas registradas | Ainda não demonstrou vitória completa |
+| Cliente em tempo real | Duas partidas de 87 maçãs, confirmadas nos pixels finais | Amostra pequena; depende de latência e layout |
 | Curvas e piscadas | Regressões com JPEGs reais e parada por movimento ausente | Replay não equivale a uma nova partida |
 
 O [relatório do placar](../benchmarks/google-score-validation.json) separa
@@ -104,6 +108,25 @@ O [relatório anterior](../benchmarks/google-browser-validation.json) preserva
 as tentativas com erros, inclusive os máximos de 26 maçãs com ciclo e 25 com BFS
 em tempo real. Esses máximos não são a taxa de sucesso da versão atual.
 
+### Partidas sem pausas no relógio
+
+O [desenvolvimento do fluxo contínuo](../benchmarks/google-stream-development.json)
+registra cinco tentativas, com ajustes entre elas: 0, 21, 3, 12 e 87 maçãs.
+Não é uma avaliação de cinco partidas com a mesma versão. Depois da primeira
+vitória, uma [nova partida com código fixo](../benchmarks/google-stream-validation.json)
+também preencheu o tabuleiro.
+
+| Ensaio em tempo real | Frutas | Movimentos | Tempo real |
+| --- | ---: | ---: | ---: |
+| Primeira partida completa após as correções | 87 | 1787 | 321,0 s |
+| Repetição com código fixo | 87 | 1841 | 330,6 s |
+
+Os dois prints finais mostram placar 87, 90 células predominantemente azuis e
+nenhuma fruta restante. Os logs completos estão comprimidos em `events.jsonl.gz`;
+os relatórios guardam o SHA-256 dos bytes descomprimidos e das imagens finais.
+As duas partidas usaram os mesmos hashes de código, ciclo, mapa pequeno,
+tartaruga, aparência pixel e limite de 250 ms entre observações.
+
 ## Como o controle funciona
 
 ```mermaid
@@ -130,6 +153,21 @@ conhecida se houver exatamente uma rota curta compatível. A configuração acei
 até seis passos de recuperação; isso não prova que o caminho inteiro foi observado.
 A fruta nova é lida mesmo enquanto a curva está pendente.
 
+Após comer, o placar pode confirmar o crescimento antes de a animação da
+cabeça terminar. Uma imagem que parece recuar para o pescoço não desfaz o
+corpo confirmado: o piloto aguarda sem enviar outra seta. A espera continua
+limitada pelo watchdog de um segundo sem movimento.
+
+Em tempo real, o transporte padrão usa o
+[screencast do Chromium](https://chromedevtools.github.io/devtools-protocol/tot/Page/#method-startScreencast).
+Ele recebe JPEGs continuamente e consome apenas o mais recente, sem acumular
+uma fila de imagens antigas. O timestamp do compositor permite medir a idade
+dos pixels, separadamente do tempo gasto esperando uma nova imagem. O modo
+assistido mantém as capturas individuais e seu relógio controlado.
+A gravação do print acontece depois de enviar a tecla, preservando os bytes
+capturados antes dela. A busca de olhos/narinas une faixas de pixels adjacentes
+e descarta componentes grandes antes de expandir suas coordenadas.
+
 No modo em tempo real, o cliente interrompe com capturas separadas por mais de
 250 ms ou decisões velhas. No assistido, o jogo está pausado durante a leitura:
 os limites de movimento usam o tempo virtual, enquanto `--seconds` usa o tempo
@@ -153,7 +191,7 @@ um modelo treinado; este comando não produz pesos de rede neural.
 | `score-profile.json` | Perfil de leitura usado naquela tentativa |
 | `runtime.json` | Versões e hashes dos módulos usados |
 | `00000.jpg`, … | Capturas originais selecionadas |
-| `events.jsonl` | Todas as decisões e horários; `image: null` quando o print não foi arquivado |
+| `events.jsonl` | Decisões, horários e metadados da captura; `image: null` quando o print não foi arquivado |
 | `summary.json` | Motivo, modo de relógio, tempos real/virtual, placar, movimentos e imagens salvas |
 
 `capture_gap` / `stale_decision` indicam atraso; `score_unreadable`, leitura
@@ -173,10 +211,11 @@ por arquivos e não envia teclas. O cliente completo é `snake_rl.browser`.
 ```
 
 A suíte cobre simulador, treino/salvamento, busca, visão, placar, relógios,
-transporte, atalhos e regressões reais. A entrega suporta o modo assistido na
-configuração validada. Para tornar o modo em tempo real confiável ainda é
-necessário lidar com a variação dos atrasos sem perder curvas. A integração
-do DQN ao Google e outros tabuleiros continuam fora desta versão.
+transporte, atalhos, integridade dos registros e regressões reais. A entrega
+tem vitórias verificadas nos modos assistido e em tempo real, na configuração
+documentada. Uma avaliação maior em outras máquinas ainda é necessária para
+estimar robustez. A integração do DQN ao Google e outros tabuleiros continuam
+fora desta versão.
 
 Referências: [capturas Playwright](https://playwright.dev/python/docs/screenshots),
 [teclado](https://playwright.dev/python/docs/api/class-keyboard) e

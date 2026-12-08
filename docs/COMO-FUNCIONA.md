@@ -36,6 +36,11 @@ parado durante a decisão. [`live.py`](../src/snake_rl/live.py) interpreta pixel
 mantém a hipótese do corpo e consulta o planejador. A rede DQN não participa
 desse fluxo. Os tempos virtual e real são registrados separadamente, e as
 [vitórias assistidas](PILOTO-GOOGLE.md) não são apresentadas como tempo real.
+`StreamingCapture` recebe o fluxo contínuo de imagens do Chromium no modo
+sem pausas. Guarda apenas o quadro mais recente e registra sua idade; receber
+rapidamente uma imagem antiga não a torna uma observação atual. Em `vision.py`,
+`_components()` une faixas de pixels vizinhas para localizar marcadores sem
+percorrer todo o corpo pixel a pixel em Python.
 
 ## Um movimento do começo ao fim
 

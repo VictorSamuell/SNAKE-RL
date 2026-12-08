@@ -4,11 +4,11 @@ Um laboratório de aprendizado por reforço: construir um Snake confiável, trei
 
 Para estudar a implementação, siga o [guia de leitura do código](docs/COMO-FUNCIONA.md). Funções, classes, testes e configurações possuem comentários explicativos em português.
 
-O [piloto visual no Google Snake real](docs/PILOTO-GOOGLE.md) já preencheu o
-tabuleiro pequeno: **87 maçãs e 90 casas ocupadas**, usando ciclo programado.
-O modo padrão é **assistido**: o relógio da página pausa enquanto o bot lê o
-print e decide, avançando em intervalos de 64 ms. **Isso não é execução em tempo
-real.** O modo sem pausas continua experimental e ainda apresentou falhas.
+O [piloto visual no Google Snake real](docs/PILOTO-GOOGLE.md) completou
+**duas partidas em tempo real: 87 maçãs e 90 casas ocupadas**, usando ciclo
+programado, leitura de imagens e setas. Os tempos foram 5min21s e 5min31s.
+Funciona na configuração calibrada: mapa pequeno, tartaruga e aparência pixel.
+Essa amostra não garante vitória em toda partida ou máquina.
 
 O laboratório também inclui **ciclo com atalhos** e um **DQN treinado no 4×4**,
 com [comparação em 100 partidas por agente](docs/RESULTADOS-LAB.md). O DQN não é
@@ -17,14 +17,17 @@ o jogador do navegador e não aprendeu a vencer consistentemente.
 Com as dependências opcionais instaladas, execute na pasta do projeto:
 
 ```powershell
-.\.venv\Scripts\snake-google.exe --auto-setup
+.\.venv\Scripts\snake-google.exe --auto-setup --clock-mode realtime
 ```
 
 O menu é configurado automaticamente para mapa pequeno, tartaruga e aparência
-pixel. O padrão usa ciclo, modo assistido e até 600 segundos de tempo real.
+pixel. Sem `--clock-mode realtime`, o padrão continua sendo o **modo assistido**:
+pausa o relógio da página entre capturas e o avança em intervalos de 64 ms.
+Esse modo tem três vitórias completas arquivadas e não é execução em tempo real.
+Ambos usam ciclo e um limite padrão de 600 segundos de tempo real.
 `--seconds` limita a duração; **não é quantidade de treino**. Ctrl+C encerra.
 
-![Google Snake preenchido pelo ciclo no modo assistido](docs/images/google/release/stepped-cycle-02/last.jpg)
+![Google Snake preenchido pelo ciclo em tempo real, com 87 maçãs](docs/images/google/stream-validation/stream-validation-01/last.jpg)
 
 Para experimentar, siga as [instruções do piloto](docs/PILOTO-GOOGLE.md#executar-no-windows).
 O DQN continua sendo treinado e avaliado no simulador local.
