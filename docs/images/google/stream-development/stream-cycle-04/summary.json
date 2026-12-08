@@ -1,0 +1,15 @@
+{
+  "status": "stopped",
+  "reason": "motion_stalled",
+  "frames": 3398,
+  "last_confirmed_score": 12,
+  "moves_hypothesis": 476,
+  "elapsed_seconds": 86.70682789999955,
+  "commands_sent": 107,
+  "saved_images": 442,
+  "last_image": "03397.jpg",
+  "save_every": 10,
+  "agent": "cycle",
+  "clock_mode": "realtime",
+  "observation_elapsed_seconds": 86.65139629561418
+}

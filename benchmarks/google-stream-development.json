@@ -1,0 +1,337 @@
+{
+  "schema_version": 1,
+  "report_date": "2026-12-07",
+  "purpose": "Development attempts with changes between runs; not an independent success-rate estimate.",
+  "runs": [
+    {
+      "name": "stream-cycle-01",
+      "evidence_directory": "docs/images/google/stream-development/stream-cycle-01",
+      "summary": {
+        "status": "stopped",
+        "reason": "body_collision",
+        "frames": 2,
+        "last_confirmed_score": 0,
+        "moves_hypothesis": 0,
+        "elapsed_seconds": 0.07231080000019574,
+        "commands_sent": 1,
+        "saved_images": 2,
+        "last_image": "00001.jpg",
+        "save_every": 10,
+        "agent": "cycle",
+        "clock_mode": "realtime",
+        "observation_elapsed_seconds": 0.058435077115063905
+      },
+      "config": {
+        "preset": "google-small",
+        "rect": [
+          263,
+          221,
+          580,
+          522
+        ],
+        "initial_body": [
+          [
+            3,
+            4
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            1,
+            4
+          ]
+        ],
+        "max_gap": 0.25,
+        "max_blind": 1.0,
+        "max_recovery_steps": 6,
+        "anticipate_one_cell": false,
+        "min_turn_interval": 0.0,
+        "min_turn_progress": 0.2,
+        "position_lead": 0.05,
+        "calibration_basis": "Mapa pequeno, tartaruga e aparencia pixel. Olhos atras do estado logico: offset medido no inicio; margem de 0.1 casa para captura/processamento/tecla. Calibracao especifica deste layout; a hipotese de corpo exige validacao em partidas completas.",
+        "viewport": [
+          1105,
+          893
+        ],
+        "speed": "slow",
+        "appearance": "pixel",
+        "agent": "cycle",
+        "clock_mode": "realtime",
+        "capture_backend": "screencast",
+        "moving_offset": -0.8
+      },
+      "events_uncompressed_sha256": "6ceb3a152dc75d5dc234b655175386c4f8d33c9af2e9baecccf373ed588c2dc6",
+      "last_image_sha256": "e1103d170ff277d0781e684dacaac293b62a82bd0a9698a3b0545102f2351788",
+      "last_image_score": 0,
+      "last_image_blue_cells": 3,
+      "full_board_verified_in_pixels": false,
+      "image_to_key_seconds_p95": 0.07220357975165825
+    },
+    {
+      "name": "stream-cycle-02",
+      "evidence_directory": "docs/images/google/stream-development/stream-cycle-02",
+      "summary": {
+        "status": "stopped",
+        "reason": "capture_gap",
+        "frames": 4873,
+        "last_confirmed_score": 21,
+        "moves_hypothesis": 680,
+        "elapsed_seconds": 123.5068355000003,
+        "commands_sent": 153,
+        "saved_images": 635,
+        "last_image": "04872.jpg",
+        "save_every": 10,
+        "agent": "cycle",
+        "clock_mode": "realtime",
+        "observation_elapsed_seconds": 123.49523834347565
+      },
+      "config": {
+        "preset": "google-small",
+        "rect": [
+          263,
+          221,
+          580,
+          522
+        ],
+        "initial_body": [
+          [
+            3,
+            4
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            1,
+            4
+          ]
+        ],
+        "max_gap": 0.25,
+        "max_blind": 1.0,
+        "max_recovery_steps": 6,
+        "anticipate_one_cell": false,
+        "min_turn_interval": 0.0,
+        "min_turn_progress": 0.2,
+        "position_lead": 0.05,
+        "calibration_basis": "Mapa pequeno, tartaruga e aparencia pixel. Olhos atras do estado logico: offset medido no inicio; margem de 0.1 casa para captura/processamento/tecla. Calibracao especifica deste layout; a hipotese de corpo exige validacao em partidas completas.",
+        "viewport": [
+          1105,
+          893
+        ],
+        "speed": "slow",
+        "appearance": "pixel",
+        "agent": "cycle",
+        "clock_mode": "realtime",
+        "capture_backend": "screencast",
+        "moving_offset": -0.8
+      },
+      "events_uncompressed_sha256": "d93b8a2b2110febf46f04c1e68eea09fc9c00bc1124f3ecd86525c1c425a1cc2",
+      "last_image_sha256": "056d8a8d5578a2aa6bc4410b2f13ab9d0f0d00d2fb7f837a6a5a4fb372fcb55f",
+      "last_image_score": 21,
+      "last_image_blue_cells": 24,
+      "full_board_verified_in_pixels": false,
+      "image_to_key_seconds_p95": 0.06881638817139908
+    },
+    {
+      "name": "stream-cycle-03",
+      "evidence_directory": "docs/images/google/stream-development/stream-cycle-03",
+      "summary": {
+        "status": "stopped",
+        "reason": "body_collision",
+        "frames": 758,
+        "last_confirmed_score": 3,
+        "moves_hypothesis": 99,
+        "elapsed_seconds": 17.872847799999363,
+        "commands_sent": 22,
+        "saved_images": 100,
+        "last_image": "00757.jpg",
+        "save_every": 10,
+        "agent": "cycle",
+        "clock_mode": "realtime",
+        "observation_elapsed_seconds": 17.855364327175266
+      },
+      "config": {
+        "preset": "google-small",
+        "rect": [
+          263,
+          221,
+          580,
+          522
+        ],
+        "initial_body": [
+          [
+            3,
+            4
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            1,
+            4
+          ]
+        ],
+        "max_gap": 0.4,
+        "max_blind": 1.0,
+        "max_recovery_steps": 6,
+        "anticipate_one_cell": false,
+        "min_turn_interval": 0.0,
+        "min_turn_progress": 0.2,
+        "position_lead": 0.05,
+        "calibration_basis": "Mapa pequeno, tartaruga e aparencia pixel. Olhos atras do estado logico: offset medido no inicio; margem de 0.1 casa para captura/processamento/tecla. Calibracao especifica deste layout; a hipotese de corpo exige validacao em partidas completas.",
+        "viewport": [
+          1105,
+          893
+        ],
+        "speed": "slow",
+        "appearance": "pixel",
+        "agent": "cycle",
+        "clock_mode": "realtime",
+        "capture_backend": "screencast",
+        "moving_offset": -0.8
+      },
+      "events_uncompressed_sha256": "b5f9641daae3bfaa89c45779d2af60956862b3dc1f479519a70bca7846347d4a",
+      "last_image_sha256": "65b9ab5ed0e97b62ce4973f17d6cf36d6a94b36b69853deaeca84cc99951d7f3",
+      "last_image_score": 3,
+      "last_image_blue_cells": 6,
+      "full_board_verified_in_pixels": false,
+      "image_to_key_seconds_p95": 0.04581059553856903
+    },
+    {
+      "name": "stream-cycle-04",
+      "evidence_directory": "docs/images/google/stream-development/stream-cycle-04",
+      "summary": {
+        "status": "stopped",
+        "reason": "motion_stalled",
+        "frames": 3398,
+        "last_confirmed_score": 12,
+        "moves_hypothesis": 476,
+        "elapsed_seconds": 86.70682789999955,
+        "commands_sent": 107,
+        "saved_images": 442,
+        "last_image": "03397.jpg",
+        "save_every": 10,
+        "agent": "cycle",
+        "clock_mode": "realtime",
+        "observation_elapsed_seconds": 86.65139629561418
+      },
+      "config": {
+        "preset": "google-small",
+        "rect": [
+          263,
+          221,
+          580,
+          522
+        ],
+        "initial_body": [
+          [
+            3,
+            4
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            1,
+            4
+          ]
+        ],
+        "max_gap": 0.4,
+        "max_blind": 1.0,
+        "max_recovery_steps": 6,
+        "anticipate_one_cell": false,
+        "min_turn_interval": 0.0,
+        "min_turn_progress": 0.2,
+        "position_lead": 0.05,
+        "calibration_basis": "Mapa pequeno, tartaruga e aparencia pixel. Olhos atras do estado logico: offset medido no inicio; margem de 0.1 casa para captura/processamento/tecla. Calibracao especifica deste layout; a hipotese de corpo exige validacao em partidas completas.",
+        "viewport": [
+          1105,
+          893
+        ],
+        "speed": "slow",
+        "appearance": "pixel",
+        "agent": "cycle",
+        "clock_mode": "realtime",
+        "capture_backend": "screencast",
+        "moving_offset": -0.8
+      },
+      "events_uncompressed_sha256": "6b22fa8f1e897c9f29fa8a2cbddf19fe8af08f65e79029e8f9031e18ade642c1",
+      "last_image_sha256": "aaa0e6558a3c9fd87e9bb112fe39d5bd7de4a155dc052276b1023d1d981ccf57",
+      "last_image_score": 12,
+      "last_image_blue_cells": 15,
+      "full_board_verified_in_pixels": false,
+      "image_to_key_seconds_p95": 0.06466544527029315
+    },
+    {
+      "name": "stream-cycle-05",
+      "evidence_directory": "docs/images/google/stream-development/stream-cycle-05",
+      "summary": {
+        "status": "completed",
+        "reason": "board_filled",
+        "frames": 12715,
+        "last_confirmed_score": 87,
+        "moves_hypothesis": 1787,
+        "elapsed_seconds": 320.96587399999953,
+        "commands_sent": 400,
+        "saved_images": 1700,
+        "last_image": "12714.jpg",
+        "save_every": 10,
+        "agent": "cycle",
+        "clock_mode": "realtime",
+        "observation_elapsed_seconds": 320.9285638765559
+      },
+      "config": {
+        "preset": "google-small",
+        "rect": [
+          263,
+          221,
+          580,
+          522
+        ],
+        "initial_body": [
+          [
+            3,
+            4
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            1,
+            4
+          ]
+        ],
+        "max_gap": 0.25,
+        "max_blind": 1.0,
+        "max_recovery_steps": 6,
+        "anticipate_one_cell": false,
+        "min_turn_interval": 0.0,
+        "min_turn_progress": 0.2,
+        "position_lead": 0.05,
+        "calibration_basis": "Mapa pequeno, tartaruga e aparencia pixel. Olhos atras do estado logico: offset medido no inicio; margem de 0.1 casa para captura/processamento/tecla. Calibracao especifica deste layout; a hipotese de corpo exige validacao em partidas completas.",
+        "viewport": [
+          1105,
+          893
+        ],
+        "speed": "slow",
+        "appearance": "pixel",
+        "agent": "cycle",
+        "clock_mode": "realtime",
+        "capture_backend": "screencast",
+        "moving_offset": -0.8
+      },
+      "events_uncompressed_sha256": "99921276e40f3fcc8b5ac2cd97125e5cd34985524a5e3a6ea0fb268a220b3eb2",
+      "last_image_sha256": "90b2e504b096c0ff069ddff01a341b159498d4829efd3f564e409bdd54881d03",
+      "last_image_score": 87,
+      "last_image_blue_cells": 90,
+      "full_board_verified_in_pixels": true,
+      "image_to_key_seconds_p95": 0.05163881660237164
+    }
+  ]
+}

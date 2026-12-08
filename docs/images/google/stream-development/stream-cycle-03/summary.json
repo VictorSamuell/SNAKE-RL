@@ -1,0 +1,15 @@
+{
+  "status": "stopped",
+  "reason": "body_collision",
+  "frames": 758,
+  "last_confirmed_score": 3,
+  "moves_hypothesis": 99,
+  "elapsed_seconds": 17.872847799999363,
+  "commands_sent": 22,
+  "saved_images": 100,
+  "last_image": "00757.jpg",
+  "save_every": 10,
+  "agent": "cycle",
+  "clock_mode": "realtime",
+  "observation_elapsed_seconds": 17.855364327175266
+}

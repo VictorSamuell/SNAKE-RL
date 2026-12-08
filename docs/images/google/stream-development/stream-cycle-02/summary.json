@@ -1,0 +1,15 @@
+{
+  "status": "stopped",
+  "reason": "capture_gap",
+  "frames": 4873,
+  "last_confirmed_score": 21,
+  "moves_hypothesis": 680,
+  "elapsed_seconds": 123.5068355000003,
+  "commands_sent": 153,
+  "saved_images": 635,
+  "last_image": "04872.jpg",
+  "save_every": 10,
+  "agent": "cycle",
+  "clock_mode": "realtime",
+  "observation_elapsed_seconds": 123.49523834347565
+}

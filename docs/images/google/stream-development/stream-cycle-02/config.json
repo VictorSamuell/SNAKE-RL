@@ -1,0 +1,41 @@
+{
+  "preset": "google-small",
+  "rect": [
+    263,
+    221,
+    580,
+    522
+  ],
+  "initial_body": [
+    [
+      3,
+      4
+    ],
+    [
+      2,
+      4
+    ],
+    [
+      1,
+      4
+    ]
+  ],
+  "max_gap": 0.25,
+  "max_blind": 1.0,
+  "max_recovery_steps": 6,
+  "anticipate_one_cell": false,
+  "min_turn_interval": 0.0,
+  "min_turn_progress": 0.2,
+  "position_lead": 0.05,
+  "calibration_basis": "Mapa pequeno, tartaruga e aparencia pixel. Olhos atras do estado logico: offset medido no inicio; margem de 0.1 casa para captura/processamento/tecla. Calibracao especifica deste layout; a hipotese de corpo exige validacao em partidas completas.",
+  "viewport": [
+    1105,
+    893
+  ],
+  "speed": "slow",
+  "appearance": "pixel",
+  "agent": "cycle",
+  "clock_mode": "realtime",
+  "capture_backend": "screencast",
+  "moving_offset": -0.8
+}
