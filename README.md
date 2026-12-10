@@ -2,6 +2,9 @@
 
 Um laboratório de aprendizado por reforço: construir um Snake confiável, treinar uma rede neural e medir o que ela realmente aprendeu.
 
+O [manual completo de uso](docs/MANUAL.md) reúne instalação, comandos, treino,
+avaliação, Google Snake, análise de imagens, arquivos gerados e solução de problemas.
+
 Para estudar a implementação, siga o [guia de leitura do código](docs/COMO-FUNCIONA.md). Funções, classes, testes e configurações possuem comentários explicativos em português.
 
 O [piloto visual no Google Snake real](docs/PILOTO-GOOGLE.md) completou
