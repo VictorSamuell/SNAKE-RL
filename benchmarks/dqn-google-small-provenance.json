@@ -1,0 +1,29 @@
+{
+  "model": "models/dqn-google-small-seed42-200k.zip",
+  "model_sha256": "42e1a26635caf3981baf4273e108f6c15ba022f55f325b577be298a6b3177be8",
+  "training_config": {
+    "algorithm": "DQN",
+    "size": null,
+    "seed": 42,
+    "width": 10,
+    "height": 9,
+    "preset": "google-small",
+    "requested_steps": 200000,
+    "learning_starts": 2000,
+    "threads": 1,
+    "device": "cpu",
+    "created_at": "2026-12-10T01:29:11.157546+00:00",
+    "python": "3.13.14",
+    "versions": {
+      "snake-rl-lab": "0.2.0",
+      "numpy": "2.5.5",
+      "gymnasium": "1.4.0",
+      "stable-baselines3": "2.9.2",
+      "torch": "2.15.0"
+    },
+    "status": "completed",
+    "actual_steps": 200000
+  },
+  "evaluation": "benchmarks/dqn-google-small-200k-holdout.json",
+  "training_initial_state": "standard lab reset, not Google initial pose or food generator"
+}

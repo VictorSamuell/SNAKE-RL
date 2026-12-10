@@ -1,0 +1,23 @@
+{
+  "algorithm": "DQN",
+  "size": null,
+  "seed": 42,
+  "width": 10,
+  "height": 9,
+  "preset": "google-small",
+  "requested_steps": 200000,
+  "learning_starts": 2000,
+  "threads": 1,
+  "device": "cpu",
+  "created_at": "2026-12-10T01:29:11.157546+00:00",
+  "python": "3.13.14",
+  "versions": {
+    "snake-rl-lab": "0.2.0",
+    "numpy": "2.5.5",
+    "gymnasium": "1.4.0",
+    "stable-baselines3": "2.9.2",
+    "torch": "2.15.0"
+  },
+  "status": "completed",
+  "actual_steps": 200000
+}
