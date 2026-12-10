@@ -1,5 +1,9 @@
 # Rastreamento e reprodução de decisões
 
+> Registro da etapa de replay offline. O modelo distribuído atualmente fica em
+> `models/dqn-4-seed42-200k.zip`. Consulte o [manual](MANUAL.md) para comandos
+> atuais e o [piloto Google](PILOTO-GOOGLE.md) para as partidas no navegador.
+
 Para a reconstrução a partir de sequências de pixels, veja também a
 [leitura temporal calibrada](LEITURA-TEMPORAL.md), com replay das capturas reais
 e testes de espera, curvas e crescimento em imagens sintéticas.

@@ -1,5 +1,9 @@
 # Teste real com maçã e curva
 
+> Registro histórico desta coleta. Os perfis e pendências descritos aqui não
+> representam toda a versão atual. Consulte o [manual](MANUAL.md) e as
+> [partidas completas do piloto](PILOTO-GOOGLE.md).
+
 Continuação implementada: a [leitura no próprio print](PLACAR-NO-PRINT.md)
 reconhece os dígitos 0 e 1 desta coleta e distingue o placar visual do posterior.
 As medições e o relato abaixo documentam o experimento original.

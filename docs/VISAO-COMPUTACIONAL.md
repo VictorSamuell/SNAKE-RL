@@ -1,5 +1,9 @@
 # Dos pixels ao rastreador
 
+> Registro histórico do detector estrito por imagem. As recusas abaixo pertencem
+> a essa abordagem e coleta. O [piloto atual](PILOTO-GOOGLE.md) usa acompanhamento
+> temporal e já completou partidas; veja os comandos no [manual](MANUAL.md).
+
 Continuação: a [leitura temporal calibrada](LEITURA-TEMPORAL.md) processa esses
 prints em sequência e reconstrói um movimento sob uma hipótese inicial explícita.
 A [sequência real com curva](CAPTURA-CONTINUA.md) levou à correção da direção:

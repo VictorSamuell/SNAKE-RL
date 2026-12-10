@@ -1,5 +1,9 @@
 # Leitura do corpo entre capturas
 
+> Registro histórico do replay temporal. Para executar o cliente completo e
+> consultar os resultados atuais, use o [manual](MANUAL.md) e o
+> [guia do piloto](PILOTO-GOOGLE.md).
+
 O replay também aceita `--score-profile` para obter o
 [placar nos pixels da própria imagem](PLACAR-NO-PRINT.md). Sem essa opção,
 continua usando o placar fornecido no manifesto, como no experimento original.

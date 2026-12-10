@@ -103,8 +103,9 @@ exatamente o problema de vencer com o menor número de passos.
 | Aleatório | Sim | Sorteia uma das três ações |
 | Ciclo Hamiltoniano | Sim | Vai à próxima casa do percurso fixo |
 | DQN | Sim | Consulta a rede salva ou aprende durante o treino |
-| BFS/A* com simulação da cobra | Não | Proposta de busca e checagem posterior |
-| Ciclo com atalhos seguros | Não | Proposta de preservar a ordem circular ao encurtar trajetos |
+| BFS com simulação da cobra | Sim, no piloto visual | Busca comida e verifica possibilidades de fuga |
+| A* | Não | Alternativa de busca ainda não implementada |
+| Ciclo com atalhos seguros | Sim, no simulador | Preserva a ordem circular ao encurtar trajetos |
 
 BFS encontra caminhos mínimos num grafo sem pesos. A* pode reduzir a busca com
 uma heurística apropriada; não é automaticamente mais rápido em todo tabuleiro.
@@ -112,9 +113,9 @@ Uma busca que trata o corpo atual como paredes resolve esse mapa estático, não
 todo o problema dinâmico do Snake. Simular o percurso e verificar acesso à cauda
 é uma heurística útil, mas não garante completar o tabuleiro.
 
-O ciclo atual parte de um corpo alinhado ao percurso. Um futuro agente de
-atalhos precisa preservar uma condição de segurança ao crescer e continuar
-alcançando as frutas. Não basta verificar se a próxima casa está vazia ou
+O ciclo atual parte de um corpo alinhado ao percurso. O agente de atalhos
+preserva a ordem circular do corpo e não ultrapassa a cauda ou a comida no
+percurso. Não basta verificar se a próxima casa está vazia ou
 decidir voltar ao ciclo quando a ocupação atingir uma porcentagem fixa.
 
 O preset `google-normal` tem 17×15 casas, portanto não admite o ciclo. A vitória
@@ -143,6 +144,7 @@ o nome inclui data e agente dentro de `runs/evaluations/`. A função Python
 de escrita exclusivo impede sobrescrever outro experimento por acidente.
 
 Os 100 sucessos do ciclo registrados em `benchmarks/` pertencem à estratégia
-programada. O treino DQN inicial só validou a integração; não demonstrou um
-modelo competente. O próximo marco de aprendizado continua sendo superar o
-aleatório de maneira consistente em avaliações reservadas.
+programada. O DQN de 200 mil passos obteve 9,07 frutas em média e 1 vitória
+em 100 partidas 4×4, contra 0,23 frutas e nenhuma vitória do aleatório nesse
+conjunto. Ainda não é um jogador consistentemente vencedor. Consulte a
+[comparação publicada](RESULTADOS-LAB.md) e o [manual de comandos](MANUAL.md).

@@ -1,5 +1,9 @@
 # Integração com Google Snake: primeira validação
 
+> Registro histórico da primeira etapa. Para executar a versão atual, que já
+> completou partidas no Google, consulte o [manual](MANUAL.md) e o
+> [piloto atual](PILOTO-GOOGLE.md). Os trabalhos pendentes abaixo descrevem aquela etapa.
+
 Teste realizado em 22/11/2026 no jogo real:
 [Google Snake](https://www.google.com/fbx?fbx=snake_arcade).
 
