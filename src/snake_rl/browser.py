@@ -22,7 +22,7 @@ from snake_rl.live import VisualPilot
 
 
 def run_session(capture, press, config, profile, out, *, seconds=60, clock=time.monotonic,
-                save_every=1, observation_clock=None, progress=None, capture_details=None):
+                save_every=1, observation_clock=None, progress=None, capture_details=None, policy=None):
     """Executa um transporte injetável e guarda evidência, inclusive das interrupções.
 
     capture retorna bytes de JPEG/PNG; press recebe uma tecla. Testes usam um
@@ -37,7 +37,7 @@ def run_session(capture, press, config, profile, out, *, seconds=60, clock=time.
     mode = config.get("clock_mode", "realtime")
     if mode not in ("realtime", "stepped") or (mode == "stepped") != (observation_clock is not None):
         raise ValueError("Modo de relogio e fonte do tempo de observacao precisam corresponder.")
-    pilot = VisualPilot(config, profile)
+    pilot = VisualPilot(config, profile, policy=policy)
     out = Path(out)
     out.mkdir(parents=True, exist_ok=False)
     for name, data in (("config", config), ("score-profile", profile)):
@@ -46,7 +46,8 @@ def run_session(capture, press, config, profile, out, *, seconds=60, clock=time.
     runtime = {"python": platform.python_version(),
                "versions": {name: version(name) for name in ("numpy", "pillow")},
                "source_sha256": {name: hashlib.sha256(Path(__file__).with_name(name).read_bytes()).hexdigest()
-                                 for name in ("browser.py", "live.py", "vision.py", "scoreboard.py", "planner.py", "core.py")}}
+                                 for name in ("browser.py", "live.py", "vision.py", "scoreboard.py", "planner.py", "core.py",
+                                              "observation.py", "google_dqn.py", "cli.py")}}
     (out/"runtime.json").write_text(json.dumps(runtime, indent=2), encoding="utf-8")
     start, frame = clock(), 0
     elapsed, observed_at, previous_score, commands, saved = 0.0, 0.0, None, 0, 0
@@ -221,7 +222,9 @@ def main():
     parser.add_argument("--out", type=Path)
     parser.add_argument("--seconds", type=float, default=600,
                         help="Limite de tempo real da sessão (padrão: 600 segundos)")
-    parser.add_argument("--agent", choices=("bfs", "cycle"), default="cycle")
+    parser.add_argument("--agent", choices=("bfs", "cycle", "dqn"), default="cycle")
+    parser.add_argument("--model", type=Path,
+                        help="Arquivo .zip treinado para google-small (10x9), obrigatório com --agent dqn")
     parser.add_argument("--clock-mode", choices=("realtime", "stepped"), default="stepped",
                         help="stepped pausa o relógio do jogo entre capturas; não é tempo real")
     parser.add_argument("--capture-backend", choices=("auto", "screenshot", "screencast"), default="auto",
@@ -233,6 +236,8 @@ def main():
     parser.add_argument("--auto-setup", action="store_true",
                         help="Configura mapa pequeno/tartaruga no layout calibrado e inicia")
     args = parser.parse_args()
+    if (args.agent == "dqn") != (args.model is not None):
+        parser.error("Use --agent dqn junto de --model; outros agentes nao recebem modelo.")
     if not math.isfinite(args.seconds) or args.seconds <= 0:
         parser.error("--seconds precisa ser positivo e finito")
     if args.save_every < 1:
@@ -261,7 +266,14 @@ def main():
         config["moving_offset"] = -.8
         config["frame_ms"] = args.frame_ms
     profile = json.loads(args.score_profile.read_text(encoding="utf-8"))
-    VisualPilot(config, profile)  # Valida antes de abrir uma janela.
+    policy = None
+    if args.agent == "dqn":
+        from snake_rl.google_dqn import load_google_policy
+        try:
+            policy, config["model"] = load_google_policy(args.model)
+        except (ValueError, OSError) as error:
+            parser.error(str(error))
+    VisualPilot(config, profile, policy=policy)  # Valida antes de abrir uma janela.
     out = args.out or Path("runs/google")/datetime.now().strftime("%Y%m%d-%H%M%S-%f")
     if out.exists():
         parser.error(f"Pasta de resultados ja existe: {out}")
@@ -316,7 +328,7 @@ def main():
                 capture,
                 page.keyboard.press, config, profile, out, seconds=args.seconds,
                 save_every=args.save_every, observation_clock=observation_clock,
-                progress=show_progress, capture_details=capture_details)
+                progress=show_progress, capture_details=capture_details, policy=policy)
             print(json.dumps(summary, indent=2))
             print(f"Capturas, decisoes e resumo: {out.resolve()}")
         finally:

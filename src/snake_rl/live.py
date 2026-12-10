@@ -14,7 +14,8 @@ import time
 import numpy as np
 
 from snake_rl.boards import PRESETS
-from snake_rl.core import DIRECTIONS
+from snake_rl.core import DIRECTIONS, TURNS
+from snake_rl.observation import encode_observation
 from snake_rl.google_adapter import KEYS, inspect_arena
 from snake_rl.planner import advance, choose_direction, GoogleCyclePlanner
 from snake_rl.scoreboard import read_score
@@ -24,7 +25,7 @@ from snake_rl.vision import _eye_pairs, _pixel_nose_pairs
 class VisualPilot:
     """Mantém corpo lógico com calibração explícita do atraso do desenho da cabeça."""
 
-    def __init__(self, config, score_profile):
+    def __init__(self, config, score_profile, *, policy=None):
         """Exige configuração inicial registrada; não infere uma partida em andamento."""
         self.board = PRESETS[config["preset"]]
         self.rect = config["rect"]
@@ -52,6 +53,7 @@ class VisualPilot:
             raise ValueError("Aparencia precisa ser standard ou pixel.")
         self.last_command = self.direction
         self.moves = 0
+        self.idle_steps = 0
         self.stopped = False
         self.max_gap = config.get("max_gap", .25)
         self.max_blind = config.get("max_blind", .35)
@@ -78,8 +80,11 @@ class VisualPilot:
         if type(self.max_recovery_steps) is not int or not 1 <= self.max_recovery_steps <= 6:
             raise ValueError("Recuperacao precisa estar entre 1 e 6 passos.")
         self.agent = config.get("agent", "bfs")
-        if self.agent not in ("bfs", "cycle"):
-            raise ValueError("Agente visual precisa ser bfs ou cycle.")
+        if self.agent not in ("bfs", "cycle", "dqn"):
+            raise ValueError("Agente visual precisa ser bfs, cycle ou dqn.")
+        if (self.agent == "dqn") != callable(policy):
+            raise ValueError("O agente dqn exige uma politica carregada; bfs/cycle nao recebem modelo.")
+        self.policy = policy
         self.cycle = GoogleCyclePlanner(self.board) if self.agent == "cycle" else None
 
     def stop(self, reason, **extra):
@@ -137,6 +142,7 @@ class VisualPilot:
                 return self.stop("ambiguous_growth_path", observed_score=score)
             self.body, steps = candidates[0]
             self.moves += len(steps)
+            self.idle_steps = 0  # Esta recuperação termina exatamente na fruta.
             self.direction = DIRECTIONS.index(steps[-1])
             self.score = score
             self.food = None
@@ -250,9 +256,11 @@ class VisualPilot:
                 if not 0 <= head[0] < self.board.width or not 0 <= head[1] < self.board.height:
                     return self.stop("head_outside_board")
                 body, expected_score = self.body, self.score
+                idle_steps = self.idle_steps
                 for step in steps:
                     target = (body[0][0]+step[0], body[0][1]+step[1])
                     expected_score += int(target == self.food)
+                    idle_steps = 0 if target == self.food else idle_steps+1
                     body = advance(body, target, self.food)
                     if body is None:
                         return self.stop("body_collision")
@@ -269,6 +277,7 @@ class VisualPilot:
                 self.body = body
                 self.score = score
                 self.moves += distance
+                self.idle_steps = idle_steps
                 self.direction = DIRECTIONS.index(step)
             elif score != self.score:
                 # O cabeçalho pode mudar antes da animação; não decide até a posição acompanhar.
@@ -285,6 +294,8 @@ class VisualPilot:
             self.last_move_time = timestamp
         if len(self.body) == self.board.area:
             return self.stop("board_filled")
+        if self.agent == "dqn" and self.idle_steps >= 4*self.board.area:
+            return self.stop("model_idle_limit", idle_steps=self.idle_steps)
         self.decision_pending = self.decision_pending or changed
         foods = [p for p in inspection["food_candidates"] if tuple(p) not in self.body]
         food_pending = len(foods) != 1
@@ -293,7 +304,9 @@ class VisualPilot:
                 self.food_missing_since = timestamp
             if timestamp-self.food_missing_since > self.max_blind:
                 return self.stop("food_unavailable")
-            if self.moves == 0 or not self.decision_pending:
+            if self.agent == "dqn" or self.moves == 0 or not self.decision_pending:
+                # A rede foi treinada com fruta conhecida. Não inventa a
+                # observação nem troca silenciosamente a política por uma busca.
                 return {"status": "waiting_for_food", "key": None, "score": score}
             # A maçã nasce com animação. Esperar por ela na borda deixa a cobra
             # bater na parede; usa uma saída legal já, sem inventar a próxima fruta.
@@ -303,15 +316,35 @@ class VisualPilot:
             self.food = tuple(foods[0])
         if not self.decision_pending:
             return {"status": "duplicate", "key": None, "score": score, "moves": self.moves}
-        candidate, reason = (self.cycle.choose(self.body, self.food, self.direction) if self.cycle
-                             else choose_direction(self.body, self.food, self.direction, self.board))
+        model_action = None
+        if self.agent == "dqn":
+            observation = encode_observation(self.board, self.body, self.food,
+                                             self.direction, self.idle_steps)
+            model_action = self.policy(observation)
+            if (isinstance(model_action, (bool, np.bool_))
+                    or not isinstance(model_action, (int, np.integer)) or model_action not in (0, 1, 2)):
+                return self.stop("invalid_model_action")
+            model_action = int(model_action)
+            candidate, reason = (self.direction+TURNS[model_action]) % 4, "dqn_prediction"
+            dx, dy = DIRECTIONS[candidate]
+            target = (head[0]+dx, head[1]+dy)
+            if (not 0 <= target[0] < self.board.width or not 0 <= target[1] < self.board.height
+                    or advance(self.body, target, self.food) is None):
+                # Para ao detectar uma escolha fatal; não salva a rede com outra
+                # estratégia. O relatório atribui a interrupção à ação do modelo.
+                return self.stop("model_proposed_collision", model_action=model_action,
+                                 chosen_direction=candidate, head=list(head), body=list(self.body),
+                                 food=list(self.food), direction=self.direction, idle_steps=self.idle_steps)
+        else:
+            candidate, reason = (self.cycle.choose(self.body, self.food, self.direction) if self.cycle
+                                 else choose_direction(self.body, self.food, self.direction, self.board))
         if food_pending:
             reason = "food_pending_"+reason
         # A animação está atrás da atualização lógica. Planeja a curva para a
         # próxima casa enquanto a tecla ainda pode entrar na fila do jogo.
         dx, dy = DIRECTIONS[self.direction]
         ahead = (self.body[0][0]+dx, self.body[0][1]+dy)
-        if (not self.cycle and self.anticipate_one_cell and 0 <= ahead[0] < self.board.width
+        if (self.agent == "bfs" and self.anticipate_one_cell and 0 <= ahead[0] < self.board.width
                 and 0 <= ahead[1] < self.board.height):
             predicted = advance(self.body, ahead, self.food)
             if predicted is not None and ahead != self.food:
@@ -333,7 +366,8 @@ class VisualPilot:
         if send:
             self.last_key_time = timestamp
         return {"status": "decision", "key": key if send else None,
-                "policy": "hamiltonian_cycle" if self.cycle else "bfs_tail_escape",
+                "policy": "dqn" if self.agent == "dqn" else "hamiltonian_cycle" if self.cycle else "bfs_tail_escape",
+                "model_action": model_action, "idle_steps": self.idle_steps,
                 "reason": reason, "head": list(head), "body": [list(p) for p in self.body],
                 "food": list(self.food) if self.food is not None else None,
                 "direction": self.direction, "chosen_direction": candidate,

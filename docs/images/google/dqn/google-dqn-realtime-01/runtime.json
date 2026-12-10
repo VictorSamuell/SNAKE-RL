@@ -1,0 +1,18 @@
+{
+  "python": "3.13.14",
+  "versions": {
+    "numpy": "2.5.5",
+    "pillow": "13.0.0"
+  },
+  "source_sha256": {
+    "browser.py": "07431143cc17734983bcee58137bcfc58359a875350f97eabc5c7b72bc007a53",
+    "live.py": "834630baa61c77f2677cf05a12704584c141c7b379bd6748824f047eabb8e12b",
+    "vision.py": "73e13dce8b2ea728972a63c71fe84446c71e41c9dc352255c37128737d6e9ad4",
+    "scoreboard.py": "d1d2eaed7b666348f89b156644dff88e41e451f3dc14b91e2b986121f8c982e1",
+    "planner.py": "f0b4de6c25a2bad8cb46c62572133e34ec87eaa0f118b25336cc5aefd208c677",
+    "core.py": "9225c25495352cf9f96dca4cb961f694beea2ee4f927db78c2b7f704a74db489",
+    "observation.py": "f6f3a02d55a562e1cdd922a7d261aa4ac7506c2bbb4e0aaf3d521e418218c170",
+    "google_dqn.py": "d6d59bdce608451a6b88826cb5e655298a57bdeb5ab04f80c847c4990a26d75a",
+    "cli.py": "5c51945d0921d99508544f835cfeb89feaa445ed3ceffa0e8876815feecbd4e9"
+  }
+}

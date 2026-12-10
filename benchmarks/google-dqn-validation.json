@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "report_date": "2026-12-09",
+  "scope": "Two integration trials with fixed weights; not a success-rate estimate.",
+  "model_sha256": "42e1a26635caf3981baf4273e108f6c15ba022f55f325b577be298a6b3177be8",
+  "runs": [
+    {
+      "name": "google-dqn-stepped-01",
+      "evidence_directory": "docs/images/google/dqn/google-dqn-stepped-01",
+      "summary": {
+        "status": "stopped",
+        "reason": "model_proposed_collision",
+        "frames": 513,
+        "last_confirmed_score": 13,
+        "moves_hypothesis": 182,
+        "elapsed_seconds": 25.253181599999152,
+        "commands_sent": 67,
+        "saved_images": 122,
+        "last_image": "00512.jpg",
+        "save_every": 10,
+        "agent": "dqn",
+        "clock_mode": "stepped",
+        "observation_elapsed_seconds": 32.76800000000002
+      },
+      "model_decisions_reproduced": 183,
+      "last_image_score": 13,
+      "last_image_sha256": "c508f3330b32506dcb8293475dc5811fe0f0187f8c980fae8ae03f7df5bc66fb",
+      "events_uncompressed_sha256": "2a601dd7ad77ba9f896f0a9bcade776cb4037d7632b68e76a13ae53ad6cb125c"
+    },
+    {
+      "name": "google-dqn-realtime-01",
+      "evidence_directory": "docs/images/google/dqn/google-dqn-realtime-01",
+      "summary": {
+        "status": "stopped",
+        "reason": "model_proposed_collision",
+        "frames": 162,
+        "last_confirmed_score": 2,
+        "moves_hypothesis": 29,
+        "elapsed_seconds": 5.289306799999395,
+        "commands_sent": 19,
+        "saved_images": 36,
+        "last_image": "00161.jpg",
+        "save_every": 10,
+        "agent": "dqn",
+        "clock_mode": "realtime",
+        "observation_elapsed_seconds": 5.282199780574956
+      },
+      "model_decisions_reproduced": 30,
+      "last_image_score": 2,
+      "last_image_sha256": "93272c7d63c6eeb72575cecb1cc23213a588242679428a3806c3d1c4b705479c",
+      "events_uncompressed_sha256": "d7793359db2a4f518f4e810fac583ada708433a250dbf629befa0bd8c8ef5c3c"
+    }
+  ]
+}

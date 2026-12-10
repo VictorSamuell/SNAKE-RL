@@ -1,0 +1,15 @@
+{
+  "status": "stopped",
+  "reason": "model_proposed_collision",
+  "frames": 162,
+  "last_confirmed_score": 2,
+  "moves_hypothesis": 29,
+  "elapsed_seconds": 5.289306799999395,
+  "commands_sent": 19,
+  "saved_images": 36,
+  "last_image": "00161.jpg",
+  "save_every": 10,
+  "agent": "dqn",
+  "clock_mode": "realtime",
+  "observation_elapsed_seconds": 5.282199780574956
+}
