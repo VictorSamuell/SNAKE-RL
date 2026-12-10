@@ -14,8 +14,11 @@ Funciona na configuração calibrada: mapa pequeno, tartaruga e aparência pixel
 Essa amostra não garante vitória em toda partida ou máquina.
 
 O laboratório também inclui **ciclo com atalhos** e um **DQN treinado no 4×4**,
-com [comparação em 100 partidas por agente](docs/RESULTADOS-LAB.md). O DQN não é
-o jogador do navegador e não aprendeu a vencer consistentemente.
+com [comparação em 100 partidas por agente](docs/RESULTADOS-LAB.md). O modelo
+4×4 não é compatível com o navegador. Há também um
+[DQN experimental 10×9 para jogar no Google](docs/DQN-GOOGLE.md): ele escolhe
+as próprias ações, mas ainda não aprendeu a vencer consistentemente. As
+vitórias de 87 maçãs acima pertencem ao ciclo programado.
 
 Com as dependências opcionais instaladas, execute na pasta do projeto:
 
@@ -33,7 +36,8 @@ Ambos usam ciclo e um limite padrão de 600 segundos de tempo real.
 ![Google Snake preenchido pelo ciclo em tempo real, com 87 maçãs](docs/images/google/stream-validation/stream-validation-01/last.jpg)
 
 Para experimentar, siga as [instruções do piloto](docs/PILOTO-GOOGLE.md#executar-no-windows).
-O DQN continua sendo treinado e avaliado no simulador local.
+O DQN é treinado no simulador local. O modelo 10×9 também pode ser executado
+no Google, sem atualizar pesos durante a partida; veja o [guia da rede no navegador](docs/DQN-GOOGLE.md).
 
 O módulo de replay permite [rastrear estados e reproduzir decisões do modelo](docs/RASTREAMENTO.md)
 sem enviar teclas, com bloqueio em caso de inconsistência entre capturas.

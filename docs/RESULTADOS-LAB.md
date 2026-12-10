@@ -12,6 +12,7 @@ Os dados por partida estão nos JSONs de `benchmarks/`.
 | 4×4 | Ciclo com atalhos | 100/100 | 13 | 52,90 |
 | 10×9 | Ciclo | 100/100 | 87 | 1947,81 |
 | 10×9 | Ciclo com atalhos | 100/100 | 87 | 1811,04 |
+| 10×9 | DQN, 200 mil passos | 0/100 | 3,53 | 181,98 |
 
 No 10×9, os atalhos reduziram a média de movimentos em **7,02%**, mantendo as
 100 vitórias observadas. No 4×4, não houve ganho: a média foi ligeiramente maior.
@@ -19,8 +20,9 @@ Não alegamos que toda seed ficará mais rápida. Trajetórias diferentes altera
 as casas livres e, portanto, as frutas sorteadas, mesmo usando a mesma seed.
 
 Poucos movimentos também podem significar morrer cedo: compare movimentos
-sempre junto de vitórias e frutas. Os números do DQN não equivalem a uma
-comparação no 10×9; o modelo disponibilizado só foi treinado para 4×4.
+sempre junto de vitórias e frutas. As linhas DQN representam modelos diferentes,
+treinados separadamente para 4×4 e 10×9. O novo modelo 10×9 é compatível com a
+[conexão ao Google](DQN-GOOGLE.md), mas ainda não aprendeu a vencer.
 
 ## Por que os atalhos são seguros no simulador
 
@@ -46,6 +48,7 @@ o piloto do navegador usa ciclo puro ou BFS.
 - [DQN 4×4](../benchmarks/dqn-4-200k-holdout.json) e [modelo](../models/README.md)
 - [Ciclo 4×4](../benchmarks/cycle-4-release.json) / [atalhos 4×4](../benchmarks/shortcut-4-release.json)
 - [Ciclo 10×9](../benchmarks/cycle-google-small-release.json) / [atalhos 10×9](../benchmarks/shortcut-google-small-release.json)
+- [DQN 10×9](../benchmarks/dqn-google-small-200k-holdout.json) e [procedência](../benchmarks/dqn-google-small-provenance.json)
 
 Os testes verificam partidas completas em quadrados e retângulos, crescimento,
 ordem circular e rejeição de configurações incompatíveis. As 100 vitórias

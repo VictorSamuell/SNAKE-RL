@@ -4,8 +4,9 @@ Este repositório permite observar agentes jogando Snake, treinar uma rede neura
 comparar resultados e executar um bot visual no Google Snake. Os exemplos abaixo
 usam PowerShell no Windows, sempre a partir da pasta `snake-rl`.
 
-O jogador que venceu no Google usa um ciclo programado. O DQN é a rede neural
-do laboratório: aprende no simulador, mas não controla o Google nesta versão.
+O jogador que venceu no Google usa um ciclo programado. O DQN aprende no
+simulador e pode ser executado no navegador com um modelo 10×9 compatível.
+Essa opção é experimental e não tem as vitórias publicadas do ciclo.
 
 ## Índice
 
@@ -90,6 +91,7 @@ validadas no Windows, no layout documentado.
 | Medir várias partidas sem treinar | `snake-rl evaluate` |
 | Jogar no Google em tempo real | `snake-google --auto-setup --clock-mode realtime` |
 | Jogar no Google com relógio assistido | `snake-google --auto-setup` |
+| Usar a rede neural no Google | `snake-google --auto-setup --agent dqn --model models/dqn-google-small-seed42-200k.zip --clock-mode realtime` |
 | Investigar imagens e falhas | Módulos de análise descritos neste manual |
 
 Esses comandos são escritos de forma curta na tabela; os exemplos completos
@@ -292,7 +294,8 @@ dedicada fecha ao terminar. O bot não treina nem melhora os pesos enquanto joga
 | Opção de `snake-google` | Padrão | Uso |
 | --- | --- | --- |
 | `--auto-setup` | Desativado | Preparar menu e iniciar automaticamente |
-| `--agent` | `cycle` | `cycle` ou `bfs`; DQN e `shortcut` não são opções aqui |
+| `--agent` | `cycle` | `cycle`, `bfs` ou `dqn`; `shortcut` não é opção aqui |
+| `--model` | Sem modelo | Obrigatório somente para `dqn`; exige rede 10×9 |
 | `--clock-mode` | `stepped` | `realtime` ou `stepped` |
 | `--seconds` | 600 | Limite de tempo real da sessão, em segundos |
 | `--capture-backend` | `auto` | `screencast` em tempo real; `screenshot` no assistido |
@@ -329,11 +332,22 @@ e tartaruga. Não há `--preset` nem `--fps` no comando do Google.
 
 Leia [Piloto Google](PILOTO-GOOGLE.md) para detalhes de sincronização e evidências.
 
+Para colocar a rede neural no navegador:
+
+```powershell
+.\.venv\Scripts\snake-google.exe --auto-setup --agent dqn --model models/dqn-google-small-seed42-200k.zip --clock-mode realtime
+```
+
+O modelo 4×4 anterior é incompatível e será recusado. O novo 10×9 ainda erra:
+o controlador para se a rede propõe colisão, sem trocar a decisão por BFS ou
+ciclo. Para testar com relógio assistido, troque `realtime` por `stepped`.
+Veja [DQN no Google](DQN-GOOGLE.md) para treino, avaliação e resultados.
+
 ## Encontrar modelos e resultados
 
 | Local ou arquivo | Conteúdo |
 | --- | --- |
-| `models/` | Modelo 4×4 incluído e sua procedência |
+| `models/` | Modelos 4×4 e 10×9 incluídos, com procedência |
 | `runs/dqn-<data-hora>/` ou `train --out` | Execução de treino |
 | `model.zip` | Rede salva para `watch`, `evaluate` e replay |
 | `config.json` do treino | Seeds, dimensões, versões, estado e passos efetivos |
@@ -562,7 +576,7 @@ resultado na aba Actions do repositório. A `.venv`, caches e `runs/` são ignor
 | Chromium não encontrado | Execute `.\.venv\Scripts\python.exe -m playwright install chromium` |
 | Ambiente existente aponta para Python removido | Crie outro ambiente com o Python instalado e reinstale as dependências |
 | Tkinter ausente | Instale o suporte Tk da distribuição Python; afeta `watch`, não treino sem janela |
-| Modelo incompatível | Use o tamanho e geometria originais; o modelo incluído exige `--size 4` |
+| Modelo incompatível | Use o tamanho original; o modelo `dqn-4` exige 4×4, e o `dqn-google-small` exige 10×9 |
 | Ciclo recusado no Normal | É a limitação ímpar × ímpar; escolha mapa compatível ou outro agente |
 | Arquivo ou pasta de saída já existe | Escolha outro `--out`; não sobrescreva o histórico |
 | Janela parece parada | Confira se `watch` foi pausado com Espaço ou se a partida terminou |
@@ -572,6 +586,8 @@ resultado na aba Actions do repositório. A `.venv`, caches e `runs/` são ignor
 | `motion_stalled` | O piloto ficou um segundo sem confirmar movimento; examine os últimos prints |
 | `missed_move` / `turn_alignment_lost` | O controlador perdeu a hipótese de deslocamento ou da curva |
 | `duration_limit` | O tempo máximo foi atingido; não é vitória |
+| `model_proposed_collision` | A rede escolheu uma colisão; a sessão para sem substituir sua ação por outro jogador |
+| `model_idle_limit` | O DQN atingiu 360 movimentos sem comida, limite usado no treino 10×9 |
 | Código 2 numa análise offline | Uma leitura, sequência ou cadência foi recusada; abra o JSON com os motivos |
 | Google encerrou com código 0, mas não venceu | O cliente registra o resultado em `summary.json`; código 0 sozinho não comprova vitória |
 
@@ -599,7 +615,7 @@ com o Python do ambiente instalado.
 
 | Disponível nesta versão | Ainda não disponível |
 | --- | --- |
-| DQN no simulador, ciclo, atalhos e referência aleatória | DQN controlando o Google em tempo real |
+| DQN no simulador e conexão experimental ao Google pequeno | DQN que vença consistentemente no Google |
 | Google pequeno com ciclo ou BFS, na configuração calibrada | Google Normal/Grande ou aparências arbitrárias no piloto |
 | Avaliações locais em várias seeds | Comando de avaliação automática de várias partidas no Google |
 | Checkpoints e salvamento ao interromper o treino | Retomada exata pela CLI, com replay buffer |

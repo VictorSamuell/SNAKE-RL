@@ -1,4 +1,4 @@
-# Modelo DQN de referência
+# Modelos DQN de referência
 
 `dqn-4-seed42-200k.zip` é a rede treinada no simulador **4×4** por 200 mil
 movimentos, com seed 42. O arquivo tem cerca de 402 KiB. A configuração original
@@ -24,3 +24,20 @@ Para repetir o protocolo de treinamento em uma pasta nova:
 Versões, plataforma e operações numéricas podem mudar os pesos finais. A seed
 ajuda na reprodução, mas não promete igualdade entre todas as plataformas.
 Modelos para outros tamanhos precisam de um treinamento próprio.
+
+## Modelo Google pequeno 10×9
+
+`dqn-google-small-seed42-200k.zip` foi treinado por 200 mil movimentos em CPU,
+com seed 42. Em 100 partidas reservadas do simulador, fez 3,53 frutas em média
+e não venceu. Ele é compatível com o piloto visual, mas ainda é experimental.
+
+```powershell
+.\.venv\Scripts\snake-rl.exe watch --agent dqn --preset google-small --model models/dqn-google-small-seed42-200k.zip
+.\.venv\Scripts\snake-google.exe --auto-setup --agent dqn --model models/dqn-google-small-seed42-200k.zip --clock-mode realtime
+```
+
+A configuração está em `dqn-google-small-seed42-200k.training.json`; consulte
+[procedência](../benchmarks/dqn-google-small-provenance.json),
+[avaliação](../benchmarks/dqn-google-small-200k-holdout.json) e
+[ensaios no Google](../docs/DQN-GOOGLE.md). A rede não é substituída pelo ciclo
+quando erra, e as vitórias do ciclo não são atribuídas a este modelo.

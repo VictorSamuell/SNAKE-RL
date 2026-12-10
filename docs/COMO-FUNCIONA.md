@@ -33,8 +33,10 @@ o jogo é válido, mas os jogadores `cycle` e `shortcut` não são oferecidos.
 O navegador é uma camada separada. Em [`browser.py`](../src/snake_rl/browser.py),
 `SteppedCapture` controla o relógio da página, captura um print e deixa o jogo
 parado durante a decisão. [`live.py`](../src/snake_rl/live.py) interpreta pixels,
-mantém a hipótese do corpo e consulta o planejador. A rede DQN não participa
-desse fluxo. Os tempos virtual e real são registrados separadamente, e as
+mantém a hipótese do corpo e consulta o planejador ou, com `--agent dqn`, uma
+rede 10×9 carregada por `google_dqn.py`. Ela recebe o mesmo vetor do treino,
+incluindo os movimentos confirmados sem comer, e não atualiza pesos durante
+a partida. Os tempos virtual e real são registrados separadamente, e as
 [vitórias assistidas](PILOTO-GOOGLE.md) não são apresentadas como tempo real.
 `StreamingCapture` recebe o fluxo contínuo de imagens do Chromium no modo
 sem pausas. Guarda apenas o quadro mais recente e registra sua idade; receber

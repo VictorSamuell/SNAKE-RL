@@ -1,8 +1,9 @@
 # Piloto visual no Google Snake
 
 O cliente abre o **Google Snake real em uma janela própria**, configura o menu,
-lê prints e envia setas. Não acessa variáveis internas do jogo. Usa estratégias
-programadas; não executa nem treina o modelo DQN durante a partida.
+lê prints e envia setas. Não acessa variáveis internas do jogo. O padrão usa
+ciclo programado; `--agent dqn --model ...` permite executar uma
+[rede compatível 10×9](DQN-GOOGLE.md), sem treinar durante a partida.
 
 **Modo assistido:** o ciclo já completou partidas de **87 maçãs**, preenchendo
 as 90 casas do mapa pequeno. O cliente pausa o relógio da página entre capturas
@@ -55,6 +56,7 @@ controlar o relógio da página:
 | --- | --- |
 | `--agent cycle` | Percurso Hamiltoniano, com entrada a partir do início do Google |
 | `--agent bfs` | Caminho curto até a comida, simulação de crescimento e busca de fuga |
+| `--agent dqn --model arquivo.zip` | Rede treinada para 10×9; não usa ajuda do ciclo/BFS |
 | `--clock-mode stepped` | Padrão assistido: pausa o jogo entre capturas |
 | `--clock-mode realtime` | Relógio normal, duas vitórias na configuração calibrada |
 | `--capture-backend auto` | Fluxo contínuo de imagens em tempo real; prints no assistido |
@@ -214,8 +216,8 @@ A suíte cobre simulador, treino/salvamento, busca, visão, placar, relógios,
 transporte, atalhos, integridade dos registros e regressões reais. A entrega
 tem vitórias verificadas nos modos assistido e em tempo real, na configuração
 documentada. Uma avaliação maior em outras máquinas ainda é necessária para
-estimar robustez. A integração do DQN ao Google e outros tabuleiros continuam
-fora desta versão.
+estimar robustez. O [DQN no Google](DQN-GOOGLE.md) é uma opção experimental
+separada das vitórias do ciclo. Outros tabuleiros continuam fora do piloto.
 
 Referências: [capturas Playwright](https://playwright.dev/python/docs/screenshots),
 [teclado](https://playwright.dev/python/docs/api/class-keyboard) e
