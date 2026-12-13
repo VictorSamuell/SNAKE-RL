@@ -226,11 +226,10 @@ devem ser promovidos a `benchmarks/`.
 
 ## Estrutura
 
-Integração visual em andamento: [detector por pixels](docs/VISAO-COMPUTACIONAL.md)
-e [reconstrução temporal calibrada](docs/LEITURA-TEMPORAL.md). O novo replay
-reconstrói um movimento nas capturas reais, condicionado a uma hipótese inicial
-declarada. Esse replay histórico não representa uma partida autônoma; o
-ensaio posterior com controle está documentado em [Piloto Google](docs/PILOTO-GOOGLE.md).
+O [piloto do Google](docs/PILOTO-GOOGLE.md) lê a tela, acompanha a cobra e envia
+setas. Os estudos do [detector por pixels](docs/VISAO-COMPUTACIONAL.md) e da
+[reconstrução temporal](docs/LEITURA-TEMPORAL.md) mostram como a leitura da
+arena evoluiu até o controle de partidas completas.
 
 O [teste real com maçã e curva](docs/CAPTURA-CONTINUA.md) acrescenta 27 prints,
 correção da direção pelo pescoço e auditoria dos intervalos e do placar.
@@ -246,25 +245,34 @@ src/snake_rl/boards.py   Dimensões, presets e compatibilidade com ciclos
 src/snake_rl/env.py      Interface Gymnasium e observações
 src/snake_rl/cli.py      Treinamento, avaliação e comandos
 src/snake_rl/viewer.py   Visualização em Tkinter
-tests/                  Regras, determinismo e integração Gymnasium
+src/snake_rl/browser.py  Captura e controle da janela do Google
+src/snake_rl/live.py     Rastreamento visual e decisões do piloto
+src/snake_rl/planner.py  Ciclo e busca em largura no navegador
+src/snake_rl/google_dqn.py  Carregamento da rede 10×9 para o Google
+tests/                  Regras, treino, visão, controle e evidências
 .github/workflows/      Testes e treino curto no GitHub Actions
 ```
 
-## Próximos marcos
+## Resultados desta versão
 
-Validação inicial local: **14 testes passaram**. Nas sementes de avaliação 10000–10099, o agente aleatório fez 0,07 fruta por partida e 0/100 vitórias no 8×8; o ciclo fez 61 frutas e 100/100 vitórias. O treino DQN de integração (1200 passos, 4×4) fez 0,05 fruta por partida e 0/20 vitórias. Os tamanhos são diferentes: esses números do DQN verificam a integração, não constituem uma comparação com os agentes no 8×8. Resultados por partida e versões estão em [benchmarks/initial-validation.json](benchmarks/initial-validation.json).
+| Ambiente | Jogador | Resultado observado |
+| --- | --- | --- |
+| [Simulador 10×9](docs/RESULTADOS-LAB.md) | Ciclo e ciclo com atalhos | Cada agente venceu 100 de 100 partidas. Os atalhos reduziram a média de movimentos em 7,02%. |
+| [Simulador 4×4 e 10×9](docs/RESULTADOS-LAB.md) | DQN treinado separadamente por tamanho | Em 100 partidas por modelo, houve 1 vitória no 4×4 e nenhuma no 10×9. |
+| [Google pequeno](docs/PILOTO-GOOGLE.md) | Ciclo programado | Duas vitórias em tempo real e três no modo assistido, com 87 maçãs cada. |
+| [Google pequeno](docs/DQN-GOOGLE.md) | DQN 10×9 | A rede fez 2 maçãs em tempo real e 13 no modo assistido. As duas sessões terminaram quando ela propôs uma colisão. |
 
-- [x] Simulador sem gráficos, seeds e testes dos casos críticos.
-- [x] Agentes aleatório e ciclo seguro para comparação.
-- [x] Interface DQN, avaliação em JSON e visualizador.
-- [x] Presets locais de tamanhos do Google Snake e relatórios automáticos separados.
-- [ ] Demonstrar aprendizado consistente no 4×4 com três sementes de treino.
-- [ ] Publicar curvas de aprendizado e resultados, incluindo falhas.
-- [ ] Evoluir para 6×6 e 8×8 e investigar onde o DQN falha.
-- [ ] Comparar observações e algoritmos sem misturar regras ou sementes de teste.
-- [ ] Preparar uma demonstração curta e uma versão publicada no GitHub.
+As partidas no navegador demonstram o funcionamento na configuração calibrada.
+Ainda há poucas partidas para estimar uma taxa de vitória no Google. A
+[validação inicial](benchmarks/initial-validation.json) permanece disponível
+para acompanhar a evolução do projeto.
 
-A meta de engenharia desta etapa é ter uma experiência reproduzível de ponta a ponta. O critério de aprendizado seguinte é superar o agente aleatório de forma consistente em sementes reservadas. A taxa de preenchimento completo será medida separadamente.
+### Estudos futuros
+
+O próximo experimento de aprendizado seria repetir os treinos com sementes
+diferentes, publicar as curvas de aprendizado e investigar as falhas do DQN
+em outros tamanhos. O [manual](docs/MANUAL.md) mostra como usar os modelos
+incluídos e reproduzir as avaliações atuais.
 
 ## GitHub
 

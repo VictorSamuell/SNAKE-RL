@@ -35,7 +35,7 @@ sem crescimento. Essa regra preserva a saída seguinte pelo ciclo.
 O início do simulador já respeita a ordem do percurso. Corpos incompatíveis
 são recusados. O algoritmo exige pelo menos um lado par; não resolve o
 tabuleiro Normal 17×15. Os atalhos são um agente do **simulador** nesta entrega;
-o piloto do navegador usa ciclo puro ou BFS.
+o piloto do navegador aceita ciclo puro, BFS ou o [DQN 10×9](DQN-GOOGLE.md).
 
 ```powershell
 .\.venv\Scripts\snake-rl.exe watch --preset google-small --agent shortcut
